@@ -866,6 +866,67 @@ label.feld small{font-weight:400;color:var(--text-3)}
 }
 @media print{#seitenleiste,.kopf .aktionen,.werkzeugleiste{display:none}#app{display:block}}
 
+/* Schemazeichnungen */
+.schema{width:100%;height:100%;display:block;--b-blatt:#7fb069;--b-blatt-rand:#3e6b35;--b-ader:#3e6b35;--b-holz:#8a6a4a;--b-hut:#b5774b;--b-stiel:#efe4cf;--b-tier:#5a4a3a;--b-text:#56605a;--b-papier:#fffdf6}
+@media (prefers-color-scheme: dark){.schema{--b-blatt:#5f8f52;--b-blatt-rand:#a9d18e;--b-ader:#cfe6bd;--b-stiel:#d8ccb4;--b-tier:#c9b8a3;--b-text:#a9b4ac;--b-papier:#e9e4d6}}
+.schema .blatt{fill:var(--b-blatt);stroke:var(--b-blatt-rand);stroke-width:1.2;stroke-linejoin:round}
+.schema .ader{fill:none;stroke:var(--b-ader);stroke-width:.7;opacity:.8}.schema .ader.dick{stroke-width:2;opacity:.6}
+.schema .stiel,.schema .zweig{stroke:var(--b-holz);stroke-width:2.4;stroke-linecap:round;fill:none}
+.schema .knoten{fill:var(--b-holz)}.schema .holz{fill:var(--b-holz)}
+.schema .nadel{stroke:#2f6b45;stroke-width:2.2;stroke-linecap:round;fill:none}.schema .nadel.weich{stroke:#8fbf5a;stroke-width:1.4}.schema .nadel.steif{stroke:#1f4a32;stroke-width:2.8}
+.schema .nadelquer{fill:#2f6b45}.schema .nadel-flaeche{fill:#3c7a50;stroke:#1f4a32}.schema .wachs{fill:#f4f8f0}
+.schema .beere.blau{fill:#4f6fa0}.schema .beere.rot{fill:#d1403a}.schema .samen{fill:#3a2d22}
+.schema .zapfen{fill:#9a6b45;stroke:#5e3f27}.schema .braktee{stroke:#e9d9a8;stroke-width:1.6;fill:none}
+.schema .lineal{stroke:var(--b-text);stroke-width:1;stroke-dasharray:2 2}
+.schema .beschr{font:8px -apple-system,sans-serif;fill:var(--b-text)}
+.schema .dorn{stroke:#6b4f3a;stroke-width:2;stroke-linecap:round}.schema .wimper{stroke:#3e6b35;stroke-width:.8}
+.schema .bart.braun{fill:#8a5a2b}.schema .bart.weiss{fill:#fff;stroke:#999;stroke-width:.4}.schema .druese{fill:#b33}.schema .kerbe{fill:none;stroke:var(--b-blatt-rand)}
+.schema .hut{fill:var(--b-hut);stroke:#6e4428;stroke-width:1}.schema .hut.rot{fill:#d1403a}.schema .hut.gelb{fill:#e8b740}.schema .hut.honig{fill:#c99a4a}.schema .hut.weisslich{fill:#e9e2d0}.schema .hut.orange{fill:#e08a3c}.schema .hut.grau{fill:#9a9690}.schema .hut.braun{fill:#8a5a3a}
+.schema .pstiel{fill:var(--b-stiel);stroke:#a8957a;stroke-width:1}.schema .pstiel.weiss{fill:#f6f2e8}
+.schema .unten{fill:#efe2c8}.schema .lamelle{stroke:#8a6a4a;stroke-width:.8}.schema .pore{fill:#a07b3a}.schema .stachel{fill:#d9b98a;stroke:#9a7a4a;stroke-width:.4}
+.schema .leiste{fill:none;stroke:#b8862b;stroke-width:1.1}.schema .roehrenschicht{fill:#e2c46a;stroke:#a8892c;stroke-width:.6}
+.schema .pilzhell{fill:#efe8d6;stroke:#b0a184}.schema .pilzhell.gelb{fill:#d9c27a;stroke:#9a8240}.schema .pilzdunkel{fill:#8a7a62}
+.schema .warze{fill:#c9b991}.schema .oeffnung{fill:#5a4a36}
+.schema .rinde{fill:#6e5a46}.schema .konsole{fill:#a8896a;stroke:#5e4632}.schema .zuwachs{fill:none;stroke:#5e4632;stroke-width:.8}
+.schema .koralle{stroke:#e2b65a;stroke-linecap:round;fill:none}.schema .gallert{fill:#7a3e2e;opacity:.9;stroke:#4a2216}
+.schema .becher{fill:#e08a3c;stroke:#9a5520}.schema .becher.innen{fill:#f0a35a}.schema .becher.rot{fill:#c8302a}
+.schema .morchel{fill:#c9a06a;stroke:#7a5a32}.schema .wabe{fill:#6e5030}.schema .lorchel{fill:#7a3e22;stroke:#4a2410}
+.schema .hexenei{fill:#f1ece0;stroke:#b0a184}.schema .gleba{fill:#4a5a2a}
+.schema .papier{fill:var(--b-papier);stroke:#ccc}
+.schema .ring{fill:#f6f2e8;stroke:#a8957a;stroke-width:.8}.schema .ring.dunkel{stroke:#2b2b2b;stroke-width:2;fill:none}
+.schema .volva{fill:#f6f2e8;stroke:#a8957a}.schema .flocke{fill:#fff}.schema .schuppe{fill:#7a5a3a}
+.schema .bruch{stroke:#c33;stroke-width:1.2;stroke-dasharray:2 1.5}.schema .natterzeichnung{stroke:#8a6a4a;stroke-width:1.2}
+.schema .milch{fill:#fff;stroke:#ddd;stroke-width:.6}.schema .kruste{fill:#c98f5a;opacity:.9}.schema .kante{fill:none;stroke:#f2d2a8;stroke-width:2}
+.schema .schnitt{fill:#2b2230}.schema .marmor{fill:none;stroke:#d6cfe0;stroke-width:1}.schema .riss{stroke:#7a6430;stroke-width:1}
+.schema .tier{fill:var(--b-tier);stroke:#2b2b2b;stroke-width:.6}.schema .tier.dunkel{fill:#3a3430}.schema .tier.gelb{fill:#e8c030}.schema .tier.blau{fill:#3d7fbf}.schema .tier.gruen{fill:#6fa84a}.schema .tier.braun{fill:#7a5236}.schema .tier.grau{fill:#8a8a8a}.schema .tier.rot{fill:#c0392b}.schema .tier.rosa{fill:#d98c8c}.schema .tier.orange{fill:#d9762b}.schema .tier.gelbbraun{fill:#c9a66a}.schema .tier.strich{stroke:#3a3430;stroke-width:3}
+.schema .bein{stroke:#2b2b2b;stroke-width:1.4;fill:none;stroke-linecap:round}.schema .bein.duenn{stroke-width:.8}.schema .bein.dick{stroke-width:3}
+.schema .fuehler{stroke:#2b2b2b;stroke-width:1;fill:none}.schema .naht{stroke:#1a1a1a;stroke-width:.8}
+.schema .fluegel{fill:#e8f1f6;stroke:#7a9aaa;stroke-width:.7;opacity:.95}.schema .fluegel.bunt{fill:#e8873a;stroke:#5a2e10}.schema .fluegel.bunt2{fill:#f2b05a;stroke:#5a2e10}.schema .fluegel.netz{fill:#eaf6e4}
+.schema .haeutig{fill:#e8f1f6;opacity:.8}.schema .ruessel{stroke:#1a1a1a;stroke-width:1.4}.schema .auge{fill:#7a2a2a}.schema .auge.gold{fill:#d4a017}.schema .schwinge{fill:#ccc}
+.schema .zange{stroke:#4a2e1a;stroke-width:2.2;fill:none;stroke-linecap:round}
+.schema .haus{fill:#c98f5a;stroke:#6e4428}.schema .spirale{fill:none;stroke:#6e4428;stroke-width:1.2}.schema .mantel{fill:#c0602a}
+.schema .guertel{fill:#c46a6a}.schema .guertel2{fill:#b85a5a}.schema .wurmkoerper{fill:none;stroke:#d98c8c;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.schema .druese2{fill:#7a5a2a;opacity:.55}.schema .saugnapf{fill:#2a2420}
+.schema .fellgrund{fill:#a07850}.schema .haar{stroke:#6e4c2c;stroke-width:1.2;fill:none}
+.schema .feder{stroke:#555;stroke-width:1.6}.schema .fahne{fill:#cfd8e0;stroke:#8a9aa8}
+.schema .haut.reptil{fill:#8a9a5a}.schema .schuppe2{fill:none;stroke:#4a5a2a;stroke-width:1}.schema .haut.amphib{fill:#a6884a}.schema .glanz{stroke:#fff;opacity:.5;stroke-width:2;fill:none}
+.schema .flosse{fill:none;stroke:#2a5a8a;stroke-width:1.5}
+.schema .knochen{stroke:#d9d2c2;stroke-width:3}.schema .wirbel{fill:#efe8d6;stroke:#9a8f7a}.schema .rippe{stroke:#d9d2c2;stroke-width:1.5;fill:none}.schema .gelenk{fill:#fff;stroke:#333}
+.schluessel-schritt.mit-bild{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.schluessel-schritt.mit-bild .option{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;padding:10px 14px 10px 10px}
+.option-bild{width:120px;height:90px;border-radius:10px;background:var(--flechte-2);padding:4px}
+.option-bild:empty{display:none}
+.option-bild.gross{width:180px;height:135px;flex:none}
+.ergebnis-kopf{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.referenz-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.referenz{margin:0}.referenz img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--linie)}
+.referenz figcaption{font-size:10.5px;color:var(--text-3);margin-top:3px;line-height:1.3}
+.tafel{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.tafel-eintrag{margin:0;background:var(--papier);border:1px solid var(--linie);border-radius:12px;padding:8px}
+.tafel-eintrag .schema{height:110px}
+.tafel-eintrag figcaption{font-size:12.5px;margin-top:6px;display:flex;flex-direction:column;gap:1px}
+.tafel-eintrag figcaption span{color:var(--text-3);font-size:11.5px}
+@media (max-width:760px){.schluessel-schritt.mit-bild .option{grid-template-columns:96px 1fr}.option-bild{width:96px;height:72px}}
+
 </style>
 </head>
 <body>
@@ -2656,10 +2717,11 @@ let bestimmPfad = null;
 ANSICHTEN.bestimmung = el => {
   const tab = D.einstellungen.bestimmTab || 'gehoelze';
   el.innerHTML = seite('Bestimmung', 'Interaktive Grobschlüssel, Messwerkzeuge und Verweise auf etablierte Bestimmungsdienste.', '',
-    `<div class="tabs">${[...Object.entries(SCHLUESSEL).map(([k, s]) => [k, s.titel]), ['werkzeuge', 'Werkzeuge & Rechner'], ['dienste', 'Externe Dienste & Literatur']].map(([k, n]) => `<button class="tab ${k === tab ? 'an' : ''}" data-tab="${k}">${n}</button>`).join('')}</div><div id="bs-inhalt"></div>`);
+    `<div class="tabs">${[...Object.entries(SCHLUESSEL).map(([k, s]) => [k, s.titel]), ['tafeln', 'Bildtafeln'], ['werkzeuge', 'Werkzeuge & Rechner'], ['dienste', 'Externe Dienste & Literatur']].map(([k, n]) => `<button class="tab ${k === tab ? 'an' : ''}" data-tab="${k}">${n}</button>`).join('')}</div><div id="bs-inhalt"></div>`);
   $$('[data-tab]').forEach(b => b.onclick = () => { D.einstellungen.bestimmTab = b.dataset.tab; bestimmPfad = null; speichern('einstellungen'); ansichtNeuZeichnen(); });
   const ziel = $('#bs-inhalt');
   if (SCHLUESSEL[tab]) schluesselZeichnen(ziel, tab);
+  else if (tab === 'tafeln') bildtafelnZeichnen(ziel);
   else if (tab === 'werkzeuge') werkzeugeZeichnen(ziel);
   else dienstZeichnen(ziel);
 };
@@ -2673,24 +2735,27 @@ function schluesselZeichnen(ziel, id) {
     ${s.warnung ? `<div class="warnung"><b>Achtung:</b> ${esc(s.warnung)}</div>` : ''}
     <div class="pfad">${bestimmPfad.wahl.map(w => `<span>${esc(w)}</span>`).join('') || '<span>Start</span>'}</div>
     ${erg ? `<div class="ergebnis"><div class="grau" style="font-size:12px;text-transform:uppercase;letter-spacing:1px">Ergebnis</div>
-        <h2 style="font:600 24px var(--serif);margin:4px 0">${esc(erg.name)}</h2>${erg.wiss ? `<div class="wiss" style="font-size:16px">${esc(erg.wiss)}</div>` : ''}
+        <div class="ergebnis-kopf">${bestimmPfad.bild ? `<div class="option-bild gross">${bestimmPfad.bild}</div>` : ''}<div>
+        <h2 style="font:600 24px var(--serif);margin:4px 0">${esc(erg.name)}</h2>${erg.wiss ? `<div class="wiss" style="font-size:16px">${esc(erg.wiss)}</div>` : ''}</div></div>
         ${erg.hinweis ? `<p>${esc(erg.hinweis)}</p>` : ''}${erg.warnung ? `<div class="warnung">${esc(erg.warnung)}</div>` : ''}
+        ${erg.wiss ? `<h3 style="font:600 15px var(--serif);margin:14px 0 6px">Referenzfotos</h3><div data-referenz></div>` : ''}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
           <button class="knopf primaer" data-erfassen>${icon('plus')} Als Beobachtung erfassen</button>
           ${erg.wiss ? `<a class="knopf" target="_blank" rel="noopener" href="https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(erg.wiss.split(/[\/(]/)[0].trim())}">iNaturalist</a>` : ''}
           <button class="knopf" data-zurueck>↶ Schritt zurück</button><button class="knopf" data-neu>Neu beginnen</button></div>
         <p class="grau" style="font-size:12.5px;margin-top:12px">Ergebnis eines Grobschlüssels – bitte mit Fachliteratur gegenprüfen und die Bestimmungssicherheit entsprechend setzen.</p></div>`
-      : `<h2 style="font:600 22px var(--serif);margin:0 0 12px">${esc(k.frage)}</h2><div class="schluessel-schritt">${k.o.map((o, i) => `<button class="option" data-o="${i}"><b>${esc(o.t)}</b>${o.i ? `<span>${esc(o.i)}</span>` : ''}</button>`).join('')}</div>
+      : `<h2 style="font:600 22px var(--serif);margin:0 0 12px">${esc(k.frage)}</h2><div class="schluessel-schritt mit-bild">${k.o.map((o, i) => `<button class="option" data-o="${i}"><div class="option-bild">${bildFuer(id, knotenId, i)}</div><div><b>${esc(o.t)}</b>${o.i ? `<span>${esc(o.i)}</span>` : ''}</div></button>`).join('')}</div>
         ${bestimmPfad.schritte.length > 1 ? `<div style="margin-top:12px"><button class="knopf" data-zurueck>↶ Schritt zurück</button></div>` : ''}`}
     </div><aside class="kachel"><h3>${esc(s.titel)}</h3><p class="dt">${esc(s.text)}</p><div class="trenn"></div>
       <p class="dt">Schritt ${bestimmPfad.schritte.length}${erg ? ' · fertig' : ''}</p></aside></div>`;
   $$('[data-o]', ziel).forEach(b => b.onclick = () => {
     const o = k.o[+b.dataset.o]; bestimmPfad.wahl.push(o.t);
-    if (o.ergebnis) bestimmPfad.ergebnis = o.ergebnis; else bestimmPfad.schritte.push(o.z);
+    if (o.ergebnis) { bestimmPfad.ergebnis = o.ergebnis; bestimmPfad.bild = bildFuer(id, knotenId, +b.dataset.o); } else bestimmPfad.schritte.push(o.z);
     schluesselZeichnen(ziel, id);
   });
   const zb = $('[data-zurueck]', ziel);
   if (zb) zb.onclick = () => { if (bestimmPfad.ergebnis) bestimmPfad.ergebnis = null; else bestimmPfad.schritte.pop(); bestimmPfad.wahl.pop(); schluesselZeichnen(ziel, id); };
+  if (erg?.wiss) referenzFotosZeigen($('[data-referenz]', ziel), erg.wiss);
   const nb = $('[data-neu]', ziel); if (nb) nb.onclick = () => { bestimmPfad = null; schluesselZeichnen(ziel, id); };
   const eb = $('[data-erfassen]', ziel);
   if (eb) eb.onclick = async () => {
@@ -2730,6 +2795,16 @@ function dienstZeichnen(ziel) {
       ['Herpetofaunistische Datenbank (NHM Wien)', 'https://www.nhm-wien.ac.at/en/research/1_zoology_vertebrates/herpetological_collection/funde_melden', 'Fundmeldungen von Amphibien und Reptilien; Datenbank seit 1982']]]];
   ziel.innerHTML = `<div class="raster r2">${L_.map(([t, l]) => `<div class="kachel"><h3>${t}</h3>${l.map(([n, u, b]) => `<div style="padding:7px 0;border-bottom:1px solid var(--linie)">${u ? `<a href="${u}" target="_blank" rel="noopener"><b>${esc(n)}</b></a>` : `<b>${esc(n)}</b>`}<div class="dt">${esc(b)}</div></div>`).join('')}</div>`).join('')}</div>
     <div class="hinweis">Tipp: Funde mit Foto zusätzlich auf naturbeobachtung.at oder iNaturalist melden – Fachleute bestätigen die Bestimmung, und die Daten fließen in die Biodiversitätsforschung ein. Genaue Fundorte seltener Arten dort bei Bedarf verschleiern.</div>`;
+}
+
+/* Bildtafeln: alle Merkmalszeichnungen eines Schlüssels als Übersicht (Merkmal → Ergebnis bzw. nächster Schritt) */
+function bildtafelnZeichnen(ziel) {
+  const wahl = D.einstellungen.tafelSchluessel || 'gehoelze';
+  const s = SCHLUESSEL[wahl];
+  ziel.innerHTML = `<div class="werkzeugleiste"><select class="kompakt" id="tafel-wahl">${optionen(Object.entries(SCHLUESSEL).map(([k, x]) => [k, x.titel]), wahl)}</select>
+    <span class="grau">Schemazeichnungen der Merkmale – zum Nachschlagen und Vergleichen im Gelände.</span></div>
+    ${Object.entries(s.knoten).map(([kid, k]) => `<div class="kachel" style="margin-bottom:14px"><h3>${esc(k.frage)}</h3><div class="tafel">${k.o.map((o, i) => `<figure class="tafel-eintrag" ${o.ergebnis ? `data-tafel="${esc(o.ergebnis.wiss || '')}"` : ''}>${bildFuer(wahl, kid, i)}<figcaption><b>${esc(o.ergebnis ? o.ergebnis.name : o.t)}</b>${o.ergebnis?.wiss ? `<i>${esc(o.ergebnis.wiss)}</i>` : ''}<span>${esc(o.ergebnis ? o.t : o.i || '')}</span></figcaption></figure>`).join('')}</div></div>`).join('')}`;
+  $('#tafel-wahl', ziel).onchange = e => { D.einstellungen.tafelSchluessel = e.target.value; speichern('einstellungen'); bildtafelnZeichnen(ziel); };
 }
 
 /* =====================================================================
@@ -3100,6 +3175,303 @@ async function beispieldatenLaden() {
   const dh = await dbLesen('zugriffe', 'datenordner').catch(() => null);
   if (dh && (await dh.queryPermission({ mode: 'readwrite' })) !== 'granted') { D._ordnerGesperrt = true; sicherungsStatusZeigen(); }
 })();
+
+/* =====================================================================
+   Schemazeichnungen für die Bestimmungsschlüssel (eigene, generierte SVGs)
+   Alle Bilder: viewBox 0 0 120 90. Farben über CSS-Klassen (hell/dunkel).
+   ===================================================================== */
+const SVG = (inner, titel = '') => `<svg class="schema" viewBox="0 0 120 90" role="img" aria-label="${esc(titel)}">${inner}</svg>`;
+const r1 = v => Math.round(v * 10) / 10;
+const pfad = pkte => 'M' + pkte.map(p => r1(p[0]) + ' ' + r1(p[1])).join('L') + 'Z';
+const frac = x => x - Math.floor(x);
+const zufall = k => frac(Math.sin(k * 12.9898 + 4.1) * 43758.5453);
+let clipNr = 0;
+
+/* ---------- Blatt-Generator ----------
+   form: oval | eifoermig | lanzett | rund | herz | raute | elliptisch
+   rand: glatt | gesaegt | doppelt | stachel | gewellt | gelappt | spitzlappig | tief
+   asym: 0..0.25 (verschobener Blattgrund rechts), stiel: Länge, adern: parallel | bogig | fieder */
+function blattPfad({ form = 'oval', breite = 22, rand = 'glatt', asym = 0, zaehne = 14, lappen = 4.5, cx = 60, y0 = 80, y1 = 10, oehrchen = false }) {
+  const N = 220, L = [], R = [];
+  const huelle = t => {
+    switch (form) {
+      case 'lanzett': return Math.pow(Math.sin(Math.PI * t), 1.15);
+      case 'rund': return Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.05)), 0.5);
+      case 'eifoermig': return Math.sin(Math.PI * Math.pow(t, 0.72));
+      case 'raute': return t < 0.28 ? t / 0.28 : Math.pow(1 - (t - 0.28) / 0.72, 1.35);
+      case 'herz': return t < 0.25 ? 0.72 + 0.28 * Math.sin(t / 0.25 * Math.PI / 2) : Math.pow(Math.cos((t - 0.25) / 0.75 * Math.PI / 2), 0.85);
+      case 'verkehrt': return Math.sin(Math.PI * Math.pow(t, 1.35));
+      default: return Math.pow(Math.sin(Math.PI * t), 0.85);
+    }
+  };
+  const randFaktor = t => {
+    const s = frac(t * zaehne);
+    switch (rand) {
+      case 'gesaegt': return 1 + 0.09 * (s - 0.5);
+      case 'doppelt': return 1 + 0.10 * (s - 0.5) + 0.04 * (frac(t * zaehne * 3) - 0.5);
+      case 'stachel': return 1 + 0.16 * (Math.pow(s, 4) - 0.2);
+      case 'gewellt': return 1 + 0.06 * Math.sin(2 * Math.PI * t * 5);
+      case 'gelappt': return 0.5 + 0.5 * Math.pow(0.5 - 0.5 * Math.cos(2 * Math.PI * lappen * t), 0.6);
+      case 'spitzlappig': return 0.45 + 0.55 * (1 - 2 * Math.abs(frac(lappen * t) - 0.5));
+      case 'tief': return 0.3 + 0.7 * Math.pow(Math.abs(Math.sin(Math.PI * lappen * t)), 0.7);
+      default: return 1;
+    }
+  };
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, y = y0 - (y0 - y1) * t;
+    let wl = breite * huelle(t) * randFaktor(t);
+    const tr = asym ? Math.max(0, (t - asym) / (1 - asym)) : t;
+    let wr = breite * huelle(tr) * randFaktor(tr) * (asym ? 1 : 1);
+    if (oehrchen && t < 0.07) { wl = Math.max(wl, breite * 0.32); wr = Math.max(wr, breite * 0.32); }
+    L.push([cx - wl, y]); R.push([cx + wr, y]);
+  }
+  let pk = [...L, ...R.reverse()];
+  if (form === 'herz') pk = [[cx, y0 - 7], ...pk];
+  return pfad(pk);
+}
+function blattAdern({ adern = 'fieder', cx = 60, y0 = 80, y1 = 10, breite = 22, n = 7 }) {
+  let s = `<line class="ader" x1="${cx}" y1="${y0}" x2="${cx}" y2="${y1 + 2}"/>`;
+  for (let k = 1; k <= n; k++) {
+    const y = y0 - (y0 - y1) * (k / (n + 1)), w = breite * 0.78 * Math.sin(Math.PI * k / (n + 1));
+    if (adern === 'bogig') s += `<path class="ader" d="M${cx} ${r1(y)}Q${r1(cx - w)} ${r1(y - 4)} ${r1(cx - w * 0.6)} ${r1(y - 16)}M${cx} ${r1(y)}Q${r1(cx + w)} ${r1(y - 4)} ${r1(cx + w * 0.6)} ${r1(y - 16)}"/>`;
+    else s += `<line class="ader" x1="${cx}" y1="${r1(y)}" x2="${r1(cx - w)}" y2="${r1(y - (adern === 'parallel' ? 9 : 6))}"/><line class="ader" x1="${cx}" y1="${r1(y)}" x2="${r1(cx + w)}" y2="${r1(y - (adern === 'parallel' ? 9 : 6))}"/>`;
+  }
+  return s;
+}
+function blatt(o = {}) {
+  const p = { cx: 60, y0: 80, y1: 10, breite: 22, stiel: 7, adern: 'fieder', ...o };
+  const d = blattPfad(p), id = 'bc' + (++clipNr);
+  return `<line class="stiel" x1="${p.cx}" y1="${p.y0}" x2="${p.cx}" y2="${p.y0 + p.stiel}"/><path class="blatt" d="${d}"/>${p.ohneAdern ? '' : `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${blattAdern(p)}</g>`}${o.extra || ''}`;
+}
+/* kleines Blatt mit Transformation (für Fiederblättchen, Zweige) */
+const blaettchen = (x, y, winkel, s, o = {}) => `<g transform="translate(${r1(x)} ${r1(y)}) rotate(${winkel}) scale(${s}) translate(-60 -80)">${blatt({ stiel: 2, ...o })}</g>`;
+
+/* ---------- Handförmig gelappte Blätter (Ahorne) ---------- */
+function ahorn({ spitz = true, gezaehnt = false, gross = 1, lappen = 5 }) {
+  const cx = 60, cy = 52, R = 34 * gross, pk = [];
+  const mitten = lappen === 5 ? [-90, -38, -142, 8, -188] : [-90, -30, -150];
+  for (let i = 0; i <= 360; i++) {
+    const th = -90 + 180 - i;  // im Uhrzeigersinn ab unten
+    const rad_ = th * Math.PI / 180;
+    let g = 0;
+    for (const m of mitten) { const d = ((th - m + 540) % 360) - 180; g = Math.max(g, Math.pow(Math.max(0, Math.cos(d * Math.PI / 180 * (lappen === 5 ? 2.2 : 1.6))), spitz ? 3.2 : 1.4)); }
+    let r = R * (0.38 + 0.62 * g);
+    if (gezaehnt) r *= 1 + 0.05 * Math.sin(i * 0.9);
+    else if (spitz) r *= 1 + 0.07 * Math.max(0, Math.sin(i * 0.33)) * g;
+    if (Math.abs(((th - 90 + 540) % 360) - 180) < 14) r *= 0.55; // Einbuchtung am Stiel
+    pk.push([cx + r * Math.cos(rad_), cy + r * Math.sin(rad_)]);
+  }
+  const adern = mitten.map(m => `<line class="ader" x1="${cx}" y1="${cy + 8}" x2="${r1(cx + R * 0.85 * Math.cos(m * Math.PI / 180))}" y2="${r1(cy + R * 0.85 * Math.sin(m * Math.PI / 180))}"/>`).join('');
+  return `<line class="stiel" x1="${cx}" y1="${cy + 8}" x2="${cx}" y2="${cy + 36}"/><path class="blatt" d="${pfad(pk)}"/>${adern}`;
+}
+
+/* ---------- Zusammengesetzte Blätter ---------- */
+function gefiedert({ paare = 5, gegen = true, endblatt = true, form = 'lanzett', rand = 'gesaegt', s = 0.27 }) {
+  let g = `<line class="stiel" x1="60" y1="88" x2="60" y2="${endblatt ? 16 : 12}"/>`;
+  for (let k = 0; k < paare; k++) {
+    const y = 80 - k * (60 / paare);
+    g += blaettchen(60, y, -72, s, { form, rand, breite: 18 }) + blaettchen(60, y - (gegen ? 0 : 4), 72, s, { form, rand, breite: 18 });
+  }
+  if (endblatt) g += blaettchen(60, 18, 0, s, { form, rand, breite: 18 });
+  return g;
+}
+function gefingert(n = 7) {
+  let g = '<line class="stiel" x1="60" y1="88" x2="60" y2="58"/>';
+  for (let k = 0; k < n; k++) { const w = -75 + k * (150 / (n - 1)); g += blaettchen(60, 58, w, 0.55 - 0.1 * Math.abs(w) / 75, { form: 'verkehrt', rand: 'gesaegt', breite: 13 }); }
+  return g;
+}
+/* ---------- Blattstellung am Zweig ---------- */
+function zweig(gegen) {
+  let g = '<line class="zweig" x1="60" y1="88" x2="60" y2="6"/>';
+  for (let k = 0; k < 4; k++) {
+    const y = 78 - k * 19;
+    if (gegen) g += blaettchen(60, y, -62, 0.3, { form: 'oval' }) + blaettchen(60, y, 62, 0.3, { form: 'oval' }) + `<circle class="knoten" cx="60" cy="${y}" r="2"/>`;
+    else g += blaettchen(60, y, k % 2 ? 62 : -62, 0.3, { form: 'oval' }) + `<circle class="knoten" cx="60" cy="${y}" r="1.6"/>`;
+  }
+  return g;
+}
+
+/* ---------- Nadeln ---------- */
+const nadel = (x1, y1, x2, y2, kl = 'nadel') => `<line class="${kl}" x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}"/>`;
+function nadelBuendel() {
+  let g = '<path class="zweig" d="M8 80 Q60 60 112 30"/>';
+  for (const [x, y] of [[30, 71], [58, 61], [86, 46]]) {
+    g += `<circle class="holz" cx="${x}" cy="${y}" r="3.2"/>`;
+    for (let k = 0; k < 14; k++) { const a = (-170 + k * 12) * Math.PI / 180; g += nadel(x, y, x + 16 * Math.cos(a), y + 16 * Math.sin(a), 'nadel weich'); }
+  }
+  return g;
+}
+function nadelScheide(n, laenge = 60, steif = false) {
+  let g = `<rect class="holz" x="56" y="74" width="8" height="10" rx="2"/>`;
+  for (let k = 0; k < n; k++) { const dx = (k - (n - 1) / 2) * (n > 2 ? 7 : 10); g += `<path class="nadel${steif ? ' steif' : ''}" d="M60 75 Q${60 + dx * 0.6} ${75 - laenge * 0.5} ${60 + dx} ${75 - laenge}"/>`; }
+  return g;
+}
+function nadelQuirl() {
+  let g = '<line class="zweig" x1="60" y1="88" x2="60" y2="4"/>';
+  for (let k = 0; k < 4; k++) { const y = 80 - k * 20; for (const w of [-55, 0, 55]) { const a = (-90 + w) * Math.PI / 180; g += nadel(60, y, 60 + 18 * Math.cos(a) + (w ? 0 : 0), y + 18 * Math.sin(a) * 0.55 - 6); } }
+  return g + '<circle class="beere blau" cx="78" cy="30" r="5"/><circle class="beere blau" cx="44" cy="52" r="4.5"/>';
+}
+function nadelVierkant() {
+  let g = '<line class="zweig" x1="10" y1="45" x2="85" y2="45"/>';
+  for (let k = 0; k < 12; k++) { const x = 14 + k * 6; const a = (k % 2 ? -1 : 1) * (55 + (k % 3) * 25) * Math.PI / 180; g += nadel(x, 45, x + 12 * Math.cos(a) * 0.5 + 4, 45 + 14 * Math.sin(a)); }
+  return g + `<g transform="translate(100 45)"><rect class="nadelquer" x="-9" y="-9" width="18" height="18" transform="rotate(45)"/></g><text class="beschr" x="100" y="78" text-anchor="middle">Querschnitt</text>`;
+}
+function nadelFlach({ streifen = true, kerbe = true, scheibe = true, spitz = false }) {
+  let g = `<line class="zweig" x1="10" y1="82" x2="10" y2="8"/>`;
+  g += `<path class="nadel-flaeche" d="M30 78 L30 ${spitz ? 20 : 16} ${spitz ? 'L36 8 L42 20' : kerbe ? 'Q33 10 36 14 Q39 10 42 16' : 'Q36 8 42 16'} L42 78 Z"/>`;
+  if (streifen) g += '<rect class="wachs" x="32" y="22" width="3" height="52" rx="1.5"/><rect class="wachs" x="37" y="22" width="3" height="52" rx="1.5"/>';
+  if (scheibe) g += '<ellipse class="holz" cx="36" cy="80" rx="8" ry="3"/>';
+  g += `<text class="beschr" x="80" y="30">Unterseite</text>`;
+  g += streifen ? '<text class="beschr" x="80" y="44">2 weiße</text><text class="beschr" x="80" y="54">Streifen</text>' : '<text class="beschr" x="80" y="44">ohne Streifen</text>';
+  return g;
+}
+const eibe = () => nadelFlach({ streifen: false, kerbe: false, scheibe: false, spitz: true }) + '<circle class="beere rot" cx="72" cy="72" r="8"/><circle class="samen" cx="72" cy="72" r="3.5"/>';
+const douglasie = () => { let g = '<ellipse class="zapfen" cx="60" cy="42" rx="17" ry="32"/>'; for (let y = 18; y <= 66; y += 8) { const w = 17 * Math.sqrt(Math.max(0, 1 - ((y - 42) / 32) ** 2)), seite = (y / 8) % 2 ? 1 : -1, x = 60 + seite * w * 0.7; g += `<path class="braktee" d="M${r1(x)} ${y} l${seite * 7} -9 M${r1(x)} ${y} l${seite * 10} -4 M${r1(x)} ${y} l${seite * 4} -10"/>`; } return g + '<text class="beschr" x="60" y="86" text-anchor="middle">3-zipfelige Deckschuppen</text>'; };
+function nadelPaarLaenge(len, kl = '') { // Lineal mit 2 Nadeln
+  const px = len * 6.5;
+  return nadelScheide(2, px, kl === 'steif').replace(/translate/g, 'translate') + `<line class="lineal" x1="96" y1="75" x2="96" y2="${r1(75 - px)}"/><text class="beschr" x="100" y="${r1(75 - px / 2)}">${len} cm</text>`;
+}
+
+/* ---------- Pilze ---------- */
+const hut = (cx = 60, y = 40, b = 36, h = 18, kl = 'hut') => `<path class="${kl}" d="M${cx - b} ${y} Q${cx - b} ${y - h * 1.3} ${cx} ${y - h * 1.35} Q${cx + b} ${y - h * 1.3} ${cx + b} ${y} Z"/>`;
+const stielP = (cx = 60, y = 40, b = 7, l = 40, kl = 'pstiel') => `<path class="${kl}" d="M${cx - b} ${y} L${cx - b - 1} ${y + l} Q${cx} ${y + l + 3} ${cx + b + 1} ${y + l} L${cx + b} ${y} Z"/>`;
+const pilz = (zusatz = '') => stielP() + hut() + zusatz;
+function unterseite(art) { // Aufsicht auf die Hutunterseite (rechts) + Seitenansicht (links)
+  let auf = '<circle class="hut" cx="88" cy="45" r="27"/><circle class="unten" cx="88" cy="45" r="24"/><circle class="pstiel" cx="88" cy="45" r="5"/>';
+  if (art === 'lamellen') for (let k = 0; k < 40; k++) { const a = k * 9 * Math.PI / 180, r0 = k % 2 ? 14 : 6; auf += `<line class="lamelle" x1="${r1(88 + r0 * Math.cos(a))}" y1="${r1(45 + r0 * Math.sin(a))}" x2="${r1(88 + 23 * Math.cos(a))}" y2="${r1(45 + 23 * Math.sin(a))}"/>`; }
+  if (art === 'roehren' || art === 'poren') for (let x = 66; x <= 110; x += art === 'roehren' ? 3.6 : 2.8) for (let y = 23; y <= 67; y += art === 'roehren' ? 3.6 : 2.8) { if ((x - 88) ** 2 + (y - 45) ** 2 < 500 && (x - 88) ** 2 + (y - 45) ** 2 > 40) auf += `<circle class="pore" cx="${r1(x)}" cy="${r1(y)}" r="${art === 'roehren' ? 1.2 : 0.8}"/>`; }
+  if (art === 'stacheln') for (let k = 0; k < 70; k++) { const a = k * 137.5 * Math.PI / 180, r = 7 + 16 * Math.sqrt(k / 70); auf += `<path class="stachel" d="M${r1(88 + r * Math.cos(a) - 1.3)} ${r1(45 + r * Math.sin(a))}l1.3 -2.6 1.3 2.6z"/>`; }
+  if (art === 'leisten') for (let k = 0; k < 14; k++) { const a = k * 25.7 * Math.PI / 180, b = a + 0.12; auf += `<path class="leiste" d="M${r1(88 + 6 * Math.cos(a))} ${r1(45 + 6 * Math.sin(a))}L${r1(88 + 15 * Math.cos(a))} ${r1(45 + 15 * Math.sin(a))}L${r1(88 + 23 * Math.cos(a - 0.1))} ${r1(45 + 23 * Math.sin(a - 0.1))}M${r1(88 + 15 * Math.cos(a))} ${r1(45 + 15 * Math.sin(a))}L${r1(88 + 23 * Math.cos(b))} ${r1(45 + 23 * Math.sin(b))}"/>`; }
+  // Seitenansicht links, angeschnitten
+  let seite = stielP(30, 42, 5, 38) + hut(30, 42, 24, 14);
+  if (art === 'lamellen') for (let x = 9; x <= 51; x += 3.5) seite += `<line class="lamelle" x1="${x}" y1="42" x2="${x}" y2="${Math.abs(x - 30) < 6 ? 44 : 46}"/>`;
+  if (art === 'roehren') seite += '<rect class="roehrenschicht" x="7" y="42" width="46" height="7" rx="3"/>';
+  if (art === 'poren') seite = '<path class="hut" d="M4 30 Q30 18 56 30 L56 44 L4 44Z"/><rect class="roehrenschicht" x="4" y="44" width="52" height="4"/><rect class="pstiel" x="26" y="48" width="8" height="32"/>';
+  if (art === 'stacheln') for (let x = 9; x <= 51; x += 3) seite += `<path class="stachel" d="M${x - 1} 42l1 5 1 -5z"/>`;
+  if (art === 'leisten') seite = '<path class="hut gelb" d="M6 26 Q30 30 54 26 L36 50 L34 80 L26 80 L24 50 Z"/>' + [12, 18, 24, 36, 42, 48].map(x => `<path class="leiste" d="M${x} 29 Q${(x + 30) / 2} 40 30 52"/>`).join('');
+  return seite + auf;
+}
+const kugelPilz = (warzen = true) => `<path class="pilzhell" d="M60 84 Q24 84 26 50 Q30 18 60 16 Q90 18 94 50 Q96 84 60 84Z"/>${warzen ? Array.from({ length: 46 }, (_, k) => { const a = zufall(k) * 2 * Math.PI, r = Math.sqrt(zufall(k + 300)) * 28; return `<circle class="warze" cx="${r1(60 + r * Math.cos(a))}" cy="${r1(52 + r * Math.sin(a) * 1.05)}" r="1.3"/>`; }).join('') : ''}<circle class="oeffnung" cx="60" cy="18" r="3"/>`;
+const konsole = () => '<rect class="rinde" x="2" y="2" width="24" height="86"/><path class="konsole" d="M26 22 Q100 18 112 44 Q100 52 26 58 Z"/><path class="zuwachs" d="M26 30 Q90 28 100 44 M26 38 Q80 38 88 46"/><path class="roehrenschicht" d="M26 58 Q100 52 112 44 Q100 58 26 62Z"/>';
+const koralle = () => { let g = '<path class="pilzhell gelb" d="M60 86 L60 62"/>'; const ast = (x, y, a, l, t) => { if (t > 3) return ''; const x2 = x + l * Math.sin(a), y2 = y - l * Math.cos(a); return `<line class="koralle" x1="${r1(x)}" y1="${r1(y)}" x2="${r1(x2)}" y2="${r1(y2)}" stroke-width="${7 - t * 1.6}"/>` + ast(x2, y2, a - 0.45, l * 0.75, t + 1) + ast(x2, y2, a + 0.45, l * 0.75, t + 1); }; return g + ast(60, 86, 0, 24, 0); };
+const gallert = () => '<rect class="rinde" x="2" y="2" width="22" height="86"/><path class="gallert" d="M24 30 Q70 8 96 34 Q110 52 86 70 Q60 86 36 64 Q46 52 34 46 Q30 40 24 40Z"/><path class="ader" d="M44 40 Q64 34 80 46 M48 56 Q66 52 78 60"/>';
+const becher = (kl = 'becher') => `<path class="${kl}" d="M20 30 Q60 46 100 30 Q96 70 60 76 Q24 70 20 30Z"/><path class="${kl} innen" d="M20 30 Q60 46 100 30 Q60 20 20 30Z"/>`;
+const morchel = () => { let g = stielP(60, 48, 9, 34, 'pstiel') + '<path class="morchel" d="M42 50 Q38 20 60 6 Q82 20 78 50Z"/>'; for (let y = 14; y < 48; y += 7) for (let x = 44; x < 78; x += 7) if ((x - 60) ** 2 / 400 + (y - 30) ** 2 / 500 < 1) g += `<rect class="wabe" x="${x + (y % 14 ? 3 : 0)}" y="${y}" width="5" height="5" rx="1.5"/>`; return g; };
+const lorchel = () => stielP(60, 46, 10, 36) + '<path class="lorchel" d="M34 48 Q30 18 52 12 Q60 6 70 12 Q92 18 86 48 Z"/><path class="ader dick" d="M40 40 Q46 26 56 32 Q60 20 68 28 Q76 20 80 36 M46 46 Q52 36 60 42 Q68 34 74 44"/>';
+const sattel = () => '<path class="pstiel" d="M54 40 L50 84 L70 84 L66 40Z"/><path class="ader" d="M56 50 L54 80 M60 46 L60 82 M64 50 L66 80"/><path class="lorchel" d="M22 34 Q40 8 60 34 Q80 8 98 34 Q80 46 60 40 Q40 46 22 34Z"/>';
+const erdstern = () => { let g = ''; for (let k = 0; k < 8; k++) { const a = k * 45 * Math.PI / 180; g += `<path class="pilzhell" d="M60 62 L${r1(60 + 46 * Math.cos(a - 0.18))} ${r1(62 + 22 * Math.sin(a - 0.18))} L${r1(60 + 46 * Math.cos(a))} ${r1(62 + 22 * Math.sin(a))} L${r1(60 + 46 * Math.cos(a + 0.18))} ${r1(62 + 22 * Math.sin(a + 0.18))}Z"/>`; } return g + '<circle class="pilzdunkel" cx="60" cy="50" r="15"/><circle class="oeffnung" cx="60" cy="36" r="2.5"/>'; };
+const hexenei = () => '<ellipse class="hexenei" cx="38" cy="66" rx="20" ry="16"/><path class="pstiel weiss" d="M84 84 L82 30 L94 30 L92 84Z"/><path class="gleba" d="M78 32 Q88 6 98 32Z"/><ellipse class="hexenei" cx="88" cy="84" rx="12" ry="5"/>';
+const sporenAbdruck = farbe => `<rect class="papier" x="8" y="8" width="104" height="74" rx="3"/>${Array.from({ length: 48 }, (_, k) => { const a = k * 7.5 * Math.PI / 180; return `<line stroke="${farbe}" stroke-width="2.2" stroke-linecap="round" x1="${r1(60 + 9 * Math.cos(a))}" y1="${r1(45 + 9 * Math.sin(a))}" x2="${r1(60 + 32 * Math.cos(a))}" y2="${r1(45 + 32 * Math.sin(a))}"/>`; }).join('')}<circle cx="60" cy="45" r="7" fill="none" stroke="${farbe}" stroke-width="1"/>`;
+const amanita = () => stielP(60, 36, 6, 40) + hut(60, 36, 34, 16, 'hut rot') + '<path class="ring" d="M50 48 Q60 58 70 48 L68 52 Q60 60 52 52Z"/><path class="volva" d="M46 72 Q44 88 60 88 Q76 88 74 72 Q66 80 60 78 Q54 80 46 72Z"/>' + [[44, 24], [56, 18], [70, 22], [80, 30], [38, 32], [64, 28]].map(([x, y]) => `<circle class="flocke" cx="${x}" cy="${y}" r="2.2"/>`).join('');
+const sproede = () => '<path class="pstiel" d="M40 70 L38 86 L56 86 L54 70 Z"/><path class="pstiel" d="M62 54 L60 70 L78 70 L76 54 Z" transform="rotate(14 70 62)"/><path class="bruch" d="M38 70 L56 70 M60 69 L78 66"/>' + hut(46, 42, 28, 14, 'hut rot').replace('<path', '<path transform="translate(0 0)"') + '<text class="beschr" x="84" y="84">bricht glatt</text>';
+const lepiota = () => stielP(60, 46, 3.5, 36) + hut(60, 46, 22, 12) + [[50, 38], [56, 34], [64, 34], [70, 38], [60, 30], [46, 42], [74, 42]].map(([x, y]) => `<circle class="schuppe" cx="${x}" cy="${y}" r="1.7"/>`).join('') + '<path class="ring" d="M55 58 l10 0 l-1 3 l-8 0z"/>';
+const parasol = () => '<path class="pstiel natterung" d="M56 36 L54 86 L66 86 L64 36Z"/><path class="natterzeichnung" d="M56 50 l8 3 M55 60 l9 3 M55 70 l10 3"/>' + hut(60, 36, 44, 14) + [[34, 28], [44, 22], [56, 18], [66, 18], [78, 22], [88, 28], [50, 28], [72, 28]].map(([x, y]) => `<ellipse class="schuppe" cx="${x}" cy="${y}" rx="3" ry="1.5"/>`).join('') + '<path class="ring" d="M52 46 L68 46 L66 50 L54 50Z"/>';
+const buescheligHolz = () => '<rect class="rinde" x="0" y="66" width="120" height="24" rx="4"/>' + [[34, 62, 16, 30], [52, 58, 18, 36], [72, 60, 16, 32], [90, 64, 14, 26]].map(([x, y, b, l]) => stielP(x, y - l + 8, 3, l - 8) + hut(x, y - l + 8, b, 8, 'hut honig')).join('');
+const generischWeiss = () => stielP() + hut(60, 40, 36, 18, 'hut weisslich') + [16, 22, 28, 34, 40, 46, 52, 58, 64, 70, 76, 82, 88, 94, 100].map(x => `<line class="lamelle" x1="${x + 4}" y1="40" x2="${x + 4}" y2="44"/>`).join('');
+const milch = ja => stielP(60, 34, 6, 46) + hut(60, 34, 36, 14, 'hut orange') + (ja ? '<circle class="milch" cx="46" cy="40" r="3"/><circle class="milch" cx="74" cy="39" r="2.5"/><path class="milch" d="M46 43 Q44 50 46 53 Q48 50 46 43Z"/><text class="beschr" x="84" y="66">Milchsaft</text>' : '<text class="beschr" x="80" y="66">kein Saft</text>');
+const seitlinge = () => '<rect class="rinde" x="2" y="2" width="24" height="86"/><path class="hut grau" d="M26 30 Q90 10 108 40 Q90 54 26 50Z"/>' + Array.from({ length: 10 }, (_, k) => `<line class="lamelle" x1="28" y1="48" x2="${30 + k * 8}" y2="${51 - k * 0.8}"/>`).join('');
+const rindenpilz = () => '<rect class="rinde" x="0" y="0" width="120" height="90"/><path class="kruste" d="M10 20 Q40 12 70 24 Q100 14 112 30 L108 70 Q80 78 50 68 Q24 80 12 64Z"/><path class="kante" d="M10 20 Q40 12 70 24 Q100 14 112 30"/>';
+const kartoffelbovist = () => '<path class="pilzhell gelb" d="M60 84 Q20 84 22 50 Q28 18 60 16 Q92 18 98 50 Q100 84 60 84Z"/><path class="schnitt" d="M60 84 Q58 50 60 16 Q92 18 98 50 Q100 84 60 84Z"/><path class="marmor" d="M66 30 Q80 40 72 52 Q88 60 76 74 M84 32 Q90 48 86 62"/>' + Array.from({ length: 14 }, (_, k) => `<path class="riss" d="M${28 + (k * 7) % 28} ${28 + (k * 13) % 48}l4 2"/>`).join('');
+
+/* ---------- Tiere ---------- */
+const kaefer = () => '<ellipse class="tier" cx="60" cy="52" rx="20" ry="28"/><line class="naht" x1="60" y1="30" x2="60" y2="80"/><ellipse class="tier" cx="60" cy="22" rx="12" ry="8"/><circle class="tier" cx="60" cy="12" r="6"/>' + beine(60, 44, 20) + '<path class="fuehler" d="M56 8 Q48 2 44 6 M64 8 Q72 2 76 6"/>';
+function beine(cx, cy, w, paare = 3, abst = 10, laenge = 14) { let g = ''; for (let k = 0; k < paare; k++) { const y = cy + k * abst - (paare - 1) * abst / 2; g += `<path class="bein" d="M${cx - w * 0.8} ${y} l-${laenge * 0.6} -4 l-${laenge * 0.4} ${6 + k * 2}M${cx + w * 0.8} ${y} l${laenge * 0.6} -4 l${laenge * 0.4} ${6 + k * 2}"/>`; } return g; }
+const wanze = () => '<path class="tier" d="M60 14 L78 30 L74 74 Q60 86 46 74 L42 30Z"/><path class="tier dunkel" d="M42 30 L78 30 L60 50Z"/><path class="haeutig" d="M48 60 Q60 54 72 60 L70 74 Q60 82 50 74Z"/><circle class="tier" cx="60" cy="10" r="5"/><line class="ruessel" x1="60" y1="12" x2="60" y2="34"/>' + beine(60, 42, 18);
+const falter = () => '<path class="fluegel bunt" d="M58 40 Q20 4 8 30 Q14 52 56 46Z"/><path class="fluegel bunt" d="M62 40 Q100 4 112 30 Q106 52 64 46Z"/><path class="fluegel bunt2" d="M58 48 Q26 56 30 78 Q44 82 58 54Z"/><path class="fluegel bunt2" d="M62 48 Q94 56 90 78 Q76 82 62 54Z"/><ellipse class="tier" cx="60" cy="48" rx="3.5" ry="20"/><path class="fuehler" d="M58 30 Q52 14 48 12 M62 30 Q68 14 72 12"/><circle class="tier" cx="48" cy="12" r="1.8"/><circle class="tier" cx="72" cy="12" r="1.8"/>';
+const fliege = () => '<path class="fluegel" d="M56 38 Q20 30 14 50 Q30 56 56 44Z"/><path class="fluegel" d="M64 38 Q100 30 106 50 Q90 56 64 44Z"/><ellipse class="tier" cx="60" cy="40" rx="9" ry="10"/><ellipse class="tier" cx="60" cy="62" rx="8" ry="14"/><circle class="tier" cx="60" cy="25" r="7"/><circle class="auge" cx="55" cy="23" r="3.5"/><circle class="auge" cx="65" cy="23" r="3.5"/><circle class="schwinge" cx="50" cy="50" r="2"/><circle class="schwinge" cx="70" cy="50" r="2"/>' + beine(60, 44, 10, 3, 7, 12);
+const wespe = () => '<path class="fluegel" d="M56 34 Q24 20 14 34 Q28 42 56 38Z"/><path class="fluegel" d="M56 38 Q30 44 22 54 Q40 54 56 42Z"/><path class="fluegel" d="M64 34 Q96 20 106 34 Q92 42 64 38Z"/><path class="fluegel" d="M64 38 Q90 44 98 54 Q80 54 64 42Z"/><ellipse class="tier" cx="60" cy="36" rx="8" ry="9"/><line class="tier strich" x1="60" y1="45" x2="60" y2="51"/><ellipse class="tier gelb" cx="60" cy="66" rx="10" ry="16"/><path class="ring dunkel" d="M51 60 L69 60 M50 68 L70 68 M52 76 L68 76"/><circle class="tier" cx="60" cy="22" r="6"/>' + '<text class="beschr" x="74" y="52">Wespentaille</text>';
+const libelle = () => '<path class="fluegel" d="M58 30 Q20 18 6 26 Q22 34 58 34Z"/><path class="fluegel" d="M62 30 Q100 18 114 26 Q98 34 62 34Z"/><path class="fluegel" d="M58 38 Q22 40 8 50 Q26 50 58 42Z"/><path class="fluegel" d="M62 38 Q98 40 112 50 Q94 50 62 42Z"/><rect class="tier blau" x="57" y="26" width="6" height="62" rx="3"/><circle class="auge" cx="56" cy="20" r="5"/><circle class="auge" cx="64" cy="20" r="5"/>';
+const heuschrecke = () => '<path class="tier gruen" d="M20 50 Q40 34 92 40 Q100 46 92 52 Q50 58 20 54Z"/><path class="fluegel" d="M36 40 Q70 30 98 44 Q70 46 36 46Z"/><circle class="tier gruen" cx="18" cy="50" r="8"/><path class="bein dick" d="M60 50 L86 30 L96 66"/><path class="bein" d="M30 54 l-4 14 M42 54 l0 16"/><path class="fuehler" d="M14 44 Q8 20 30 10"/>';
+const ohrwurm = () => '<rect class="tier braun" x="54" y="12" width="12" height="58" rx="6"/><path class="zange" d="M56 70 Q48 88 58 86 M64 70 Q72 88 62 86"/><circle class="tier braun" cx="60" cy="10" r="6"/>' + beine(60, 30, 7, 3, 8, 12) + '<path class="fuehler" d="M57 6 Q50 0 44 2 M63 6 Q70 0 76 2"/>';
+const netzfluegler = () => { let g = '<path class="fluegel netz" d="M60 30 Q18 26 10 54 Q30 52 60 40Z"/><path class="fluegel netz" d="M60 30 Q102 26 110 54 Q90 52 60 40Z"/>'; for (let x = 20; x < 60; x += 6) g += `<line class="ader" x1="${x}" y1="${36 + (60 - x) / 8}" x2="${x + 3}" y2="${48 - (60 - x) / 6}"/><line class="ader" x1="${120 - x}" y1="${36 + (60 - x) / 8}" x2="${117 - x}" y2="${48 - (60 - x) / 6}"/>`; return g + '<rect class="tier gruen" x="57" y="26" width="6" height="40" rx="3"/><circle class="auge gold" cx="60" cy="24" r="4"/><path class="fuehler" d="M58 20 Q46 4 40 2 M62 20 Q74 4 80 2"/>'; };
+const larven = () => '<path class="tier gruen" d="M10 60 Q20 46 30 60 Q40 46 50 60 Q60 46 70 60 Q80 46 90 60 L96 62 Q90 70 80 66 Q60 70 10 66Z"/><circle class="tier gruen" cx="100" cy="60" r="6"/>' + '<text class="beschr" x="60" y="84" text-anchor="middle">Larvenformen sehr verschieden</text>';
+const spinne = () => '<ellipse class="tier dunkel" cx="60" cy="62" rx="16" ry="18"/><ellipse class="tier dunkel" cx="60" cy="36" rx="10" ry="10"/>' + [0, 1, 2, 3].map(k => `<path class="bein" d="M52 ${32 + k * 4} Q${30 - k * 2} ${18 + k * 10} ${14 + k * 3} ${28 + k * 16}M68 ${32 + k * 4} Q${90 + k * 2} ${18 + k * 10} ${106 - k * 3} ${28 + k * 16}"/>`).join('') + '<text class="beschr" x="80" y="88">Taille</text>';
+const weberknecht = () => '<ellipse class="tier braun" cx="60" cy="48" rx="10" ry="8"/>' + [0, 1, 2, 3].map(k => `<path class="bein duenn" d="M56 ${46 + k} Q${30 - k * 6} ${8 + k * 4} ${4 + k * 6} ${88 - k * 2}M64 ${46 + k} Q${90 + k * 6} ${8 + k * 4} ${116 - k * 6} ${88 - k * 2}"/>`).join('');
+const milbe = () => '<circle class="tier rot" cx="60" cy="50" r="14"/>' + [0, 1, 2, 3].map(k => `<path class="bein" d="M48 ${42 + k * 5} l-10 ${k * 3 - 4}M72 ${42 + k * 5} l10 ${k * 3 - 4}"/>`).join('') + '<text class="beschr" x="60" y="84" text-anchor="middle">oft &lt; 2 mm</text>';
+const pseudoskorpion = () => '<ellipse class="tier braun" cx="60" cy="58" rx="12" ry="18"/><path class="zange" d="M54 42 Q40 30 30 22 l-6 2 4 -8 M66 42 Q80 30 90 22 l6 2 -4 -8"/>' + beine(60, 58, 12, 4, 6, 12);
+const assel = () => { let g = '<ellipse class="tier grau" cx="60" cy="46" rx="20" ry="34"/>'; for (let y = 20; y < 78; y += 6) g += `<line class="naht" x1="${60 - Math.sqrt(Math.max(0, 1 - ((y - 46) / 34) ** 2)) * 20}" y1="${y}" x2="${60 + Math.sqrt(Math.max(0, 1 - ((y - 46) / 34) ** 2)) * 20}" y2="${y}"/>`; return g + beine(60, 46, 20, 7, 7, 8) + '<text class="beschr" x="92" y="86">14 Beine</text>'; };
+const hundertfuesser = () => { let g = ''; for (let k = 0; k < 13; k++) { const x = 10 + k * 8; g += `<rect class="tier braun" x="${x}" y="40" width="7" height="10" rx="2"/><path class="bein" d="M${x + 3} 40 l-3 -10 M${x + 3} 50 l-3 10"/>`; } return g + '<path class="fuehler" d="M10 44 Q2 30 6 20"/><text class="beschr" x="60" y="80" text-anchor="middle">1 Beinpaar je Segment</text>'; };
+const doppelfuesser = () => { let g = ''; for (let k = 0; k < 14; k++) { const x = 8 + k * 7.4; g += `<rect class="tier dunkel" x="${x}" y="38" width="7" height="12" rx="3.5"/><path class="bein duenn" d="M${x + 2} 50 l-1 8 M${x + 5} 50 l1 8"/>`; } return g + '<text class="beschr" x="60" y="80" text-anchor="middle">2 Beinpaare je Segment</text>'; };
+const schnecke = () => '<path class="tier gelbbraun" d="M8 72 Q30 62 80 66 Q100 66 108 72 Q60 80 8 72Z"/><circle class="haus" cx="62" cy="48" r="20"/><path class="spirale" d="M62 48 m0 -2 a2 2 0 1 1 -2 3 a6 6 0 1 1 8 -6 a11 11 0 1 1 -16 -4"/><path class="fuehler" d="M100 68 L108 52 M96 68 L100 54"/>';
+const nacktschnecke = () => '<path class="tier orange" d="M6 66 Q20 50 60 52 Q100 52 110 64 Q60 78 6 66Z"/><ellipse class="mantel" cx="82" cy="58" rx="16" ry="6"/><path class="fuehler" d="M104 60 L112 46 M100 58 L104 46"/>';
+const muschel = () => '<path class="haus" d="M14 54 Q20 22 60 22 Q100 22 106 54 Q60 70 14 54Z"/>' + [0.8, 0.6, 0.4].map(f => `<path class="zuwachs" transform="translate(60 58) scale(${f}) translate(-60 -58)" d="M14 54 Q20 22 60 22 Q100 22 106 54"/>`).join('');
+const wurm = () => { const y = x => 48 - 9 * Math.sin((x - 10) / 96 * 2 * Math.PI); let d = 'M10 ' + r1(y(10)); for (let x = 12; x <= 108; x += 2) d += ' L' + x + ' ' + r1(y(x)); let g = `<path class="wurmkoerper" d="${d}"/>`; for (let x = 16; x <= 104; x += 5) { const dy = y(x + 0.5) - y(x - 0.5), n = Math.hypot(1, dy); g += `<line class="naht" x1="${r1(x - 4.5 * dy / n)}" y1="${r1(y(x) + 4.5 / n)}" x2="${r1(x + 4.5 * dy / n)}" y2="${r1(y(x) - 4.5 / n)}"/>`; } return g + `<circle class="guertel2" cx="38" cy="${r1(y(38))}" r="6"/>`; };
+const egel = () => '<path class="tier dunkel" d="M14 50 Q60 30 106 50 Q60 66 14 50Z"/><circle class="saugnapf" cx="16" cy="50" r="5"/><circle class="saugnapf" cx="104" cy="50" r="7"/>';
+const fell = () => { let g = '<rect class="fellgrund" x="6" y="10" width="108" height="70" rx="10"/>'; for (let k = 0; k < 150; k++) { const x = r1(10 + zufall(k) * 98), y = r1(14 + zufall(k + 500) * 58); g += `<path class="haar" d="M${x} ${y} q3 6 1 10"/>`; } return g; };
+const feder = () => '<path class="feder" d="M60 86 L60 8"/><path class="fahne" d="M60 14 Q30 30 34 70 Q48 74 60 78 Q72 74 86 70 Q90 30 60 14Z"/>' + [24, 34, 44, 54, 64].map(y => `<path class="ader" d="M60 ${y} L${38 + (y - 24) * 0.1} ${y + 12} M60 ${y} L${82 - (y - 24) * 0.1} ${y + 12}"/>`).join('');
+const schuppen = () => { let g = '<rect class="haut reptil" x="6" y="10" width="108" height="70" rx="10"/>'; for (let y = 16; y < 80; y += 10) for (let x = (y / 10) % 2 ? 12 : 18; x < 112; x += 12) g += `<path class="schuppe2" d="M${x - 6} ${y} Q${x} ${y + 9} ${x + 6} ${y}"/>`; return g; };
+const amphibienhaut = () => '<rect class="haut amphib" x="6" y="10" width="108" height="70" rx="10"/>' + Array.from({ length: 30 }, (_, k) => `<circle class="druese2" cx="${r1(14 + zufall(k + 900) * 92)}" cy="${r1(18 + zufall(k + 1300) * 54)}" r="${r1(1.4 + zufall(k + 77) * 2.6)}"/>`).join('') + '<path class="glanz" d="M20 24 Q50 16 80 22"/>';
+const fisch = () => '<path class="tier blau" d="M10 46 Q40 16 84 40 L108 24 L104 46 L108 68 L84 52 Q40 76 10 46Z"/><circle class="auge" cx="26" cy="42" r="3"/><path class="ader" d="M40 34 Q44 46 40 58"/><path class="flosse" d="M50 28 Q60 14 72 30 M54 62 Q60 74 68 60"/>';
+const wirbelsaeule = ja => ja ? '<path class="knochen" d="M12 46 L108 46"/>' + Array.from({ length: 12 }, (_, k) => `<rect class="wirbel" x="${14 + k * 8}" y="40" width="6" height="12" rx="2"/><path class="rippe" d="M${17 + k * 8} 40 q-2 -12 2 -20 M${17 + k * 8} 52 q-2 12 2 20"/>`).join('').replace(/q-2 -12 2 -20 M[^"]*q-2 12 2 20/g, m => m) : schnecke();
+const gliederbein = ja => ja ? '<path class="tier" d="M20 30 L52 30 L52 38 L20 38Z"/><circle class="gelenk" cx="52" cy="34" r="3"/><path class="tier" d="M52 32 L80 58 L74 64 L48 38Z"/><circle class="gelenk" cx="78" cy="62" r="3"/><path class="tier" d="M78 60 L100 82 L96 86 L74 64Z"/><text class="beschr" x="10" y="80">Gelenke</text>' : wurm();
+const insektBauplan = () => `<g transform="translate(16 0)">${kaefer()}</g>` + '<path class="lineal" d="M30 12 L66 12 M30 22 L64 22 M30 58 L56 58"/><text class="beschr" x="2" y="14">Kopf</text><text class="beschr" x="2" y="24">Brust</text><text class="beschr" x="0" y="60">Hinterl.</text><text class="beschr" x="98" y="82">6 Beine</text>';
+
+/* ---------- Zuordnung: Schlüssel.Knoten → Bild je Option (gleiche Reihenfolge wie in SCHLUESSEL) ---------- */
+const sp = (form, o = {}) => blatt({ form, ...o });
+const BILD_ZUORDNUNG = {
+  'gehoelze.g1': [() => nadelScheide(2, 60), () => sp('eifoermig', { rand: 'gesaegt' })],
+  'gehoelze.g2': [nadelBuendel, () => nadelScheide(3, 56), nadelQuirl, nadelVierkant],
+  'gehoelze.g3': [() => nadelScheide(5, 58), () => nadelPaarLaenge(5), () => nadelPaarLaenge(11, 'steif'), () => nadelPaarLaenge(3.5)],
+  'gehoelze.g4': [nadelVierkant, () => nadelFlach({}), eibe, douglasie],
+  'gehoelze.g10': [() => gefiedert({ paare: 4 }), () => sp('eifoermig', { rand: 'gesaegt' })],
+  'gehoelze.g11': [() => gefiedert({ paare: 5, rand: 'gesaegt' }), () => gefiedert({ paare: 3, form: 'oval', s: 0.36 }), () => gefingert(7), () => gefiedert({ paare: 7, gegen: false, s: 0.22 }), () => gefiedert({ paare: 6, gegen: false, form: 'oval', rand: 'glatt', s: 0.2 }) + '<path class="dorn" d="M56 86 l-6 3 M64 86 l6 3"/>', () => gefiedert({ paare: 3, gegen: false, form: 'oval', rand: 'glatt', s: 0.34 })],
+  'gehoelze.g12': [() => zweig(true), () => zweig(false)],
+  'gehoelze.g13': [() => ahorn({ spitz: true }), () => ahorn({ spitz: false, gezaehnt: true }), () => ahorn({ spitz: false, gross: 0.72 }), () => sp('oval', { adern: 'bogig' })],
+  'gehoelze.g14': [() => sp('eifoermig', { rand: 'gelappt', breite: 24 }), () => sp('oval', { adern: 'parallel', rand: 'gewellt', extra: Array.from({ length: 22 }, (_, k) => `<line class="wimper" x1="${r1(60 - 18.5 * Math.pow(Math.sin(Math.PI * (k + 1) / 23), 0.85))}" y1="${r1(80 - 70 * (k + 1) / 23)}" x2="${r1(60 - 21 * Math.pow(Math.sin(Math.PI * (k + 1) / 23), 0.85))}" y2="${r1(80 - 70 * (k + 1) / 23 - 1)}"/>`).join('') }), () => sp('eifoermig', { rand: 'doppelt', asym: 0.12 }), () => sp('eifoermig', { rand: 'gesaegt' }), () => sp('lanzett', { breite: 8, rand: 'gesaegt', zaehne: 30 })],
+  'gehoelze.g15': [() => sp('verkehrt', { rand: 'gelappt', lappen: 4.5, breite: 24, stiel: 2 }), () => sp('eifoermig', { rand: 'gelappt', lappen: 4, breite: 22, stiel: 10 }), () => sp('eifoermig', { rand: 'spitzlappig', lappen: 2.6, breite: 30 }), () => sp('eifoermig', { rand: 'tief', lappen: 2.5, breite: 20, y1: 30 }) + '<line class="dorn" x1="66" y1="86" x2="78" y2="80"/>'],
+  'gehoelze.g16': [() => sp('herz', { rand: 'gesaegt', breite: 26, asym: 0.08, extra: '<circle class="bart braun" cx="56" cy="66" r="2"/><circle class="bart braun" cx="64" cy="58" r="2"/>' }), () => sp('herz', { rand: 'gesaegt', breite: 30, asym: 0.08, extra: '<circle class="bart weiss" cx="56" cy="66" r="2.2"/><circle class="bart weiss" cx="64" cy="58" r="2.2"/>' }), () => sp('verkehrt', { rand: 'doppelt', asym: 0.18, breite: 24 })],
+  'gehoelze.g17': [() => sp('eifoermig', { rand: 'doppelt', adern: 'parallel', n: 11 }), () => sp('rund', { rand: 'doppelt', breite: 30 }), () => sp('raute', { rand: 'doppelt', breite: 26 }), () => sp('verkehrt', { rand: 'gesaegt', breite: 28, y1: 18, extra: '<path class="kerbe" d="M56 18 Q60 22 64 18"/>' }), () => sp('eifoermig', { rand: 'gesaegt', breite: 22 }), () => sp('rund', { rand: 'stachel', zaehne: 8, breite: 28, stiel: 12 }), () => sp('eifoermig', { rand: 'gesaegt', breite: 20, extra: '<circle class="druese" cx="58" cy="84" r="1.6"/><circle class="druese" cx="62" cy="84" r="1.6"/>' }), () => sp('lanzett', { rand: 'stachel', zaehne: 13, breite: 14 })],
+  'pilze.p1': [() => pilz(), konsole, () => kugelPilz(), koralle, gallert, () => becher()],
+  'pilze.p2': [() => unterseite('lamellen'), () => unterseite('roehren'), () => unterseite('poren'), () => unterseite('stacheln'), () => unterseite('leisten')],
+  'pilze.p3': [() => sporenAbdruck('#f4f1e8') + '<rect x="8" y="8" width="52" height="74" fill="#2b2b2b" opacity=".85"/>' + sporenAbdruck('#f4f1e8').replace(/<rect[^>]*>/, ''), () => sporenAbdruck('#d98d8a'), () => sporenAbdruck('#9a5a26'), () => sporenAbdruck('#3b2530'), () => '<rect class="papier" x="8" y="8" width="104" height="74" rx="3"/><rect x="8" y="8" width="52" height="74" fill="#2b2b2b"/>' + hut(60, 46, 30, 12, 'hut braun') + '<text class="beschr" x="86" y="76" text-anchor="middle">6–12 h</text>'],
+  'pilze.p4': [amanita, sproede, lepiota, parasol, buescheligHolz, generischWeiss],
+  'pilze.p5': [() => milch(true), () => milch(false)],
+  'pilze.p8': [konsole, seitlinge, rindenpilz],
+  'pilze.p9': [() => kugelPilz(true), kartoffelbovist, erdstern, hexenei],
+  'pilze.p10': [morchel, lorchel, sattel, () => becher('becher rot')],
+  'tiere.t1': [() => wirbelsaeule(true), () => wirbelsaeule(false)],
+  'tiere.t2': [fell, feder, schuppen, amphibienhaut, fisch],
+  'tiere.t3': [() => gliederbein(true), () => gliederbein(false)],
+  'tiere.t4': [insektBauplan, spinne, assel, hundertfuesser, doppelfuesser],
+  'tiere.t5': [kaefer, wanze, falter, fliege, wespe, libelle, heuschrecke, ohrwurm, netzfluegler, larven],
+  'tiere.t8': [spinne, weberknecht, milbe, pseudoskorpion],
+  'tiere.t9': [schnecke, nacktschnecke, muschel, wurm, egel]
+};
+function bildFuer(schluessel, knoten, i) {
+  const f = BILD_ZUORDNUNG[schluessel + '.' + knoten]?.[i];
+  if (!f) return '';
+  try { return SVG(f()); } catch (e) { console.warn('Bild fehlgeschlagen', schluessel, knoten, i, e); return ''; }
+}
+
+/* ---------- Referenzfotos von iNaturalist (nur Creative-Commons-lizenziert) ---------- */
+const referenzCache = new Map();
+async function referenzFotos(name) {
+  const q = String(name || '').split(/[\/(…]/)[0].replace(/\s+s\.\s*l\.?/, '').trim();
+  if (!q) return [];
+  if (referenzCache.has(q)) return referenzCache.get(q);
+  const p = (async () => {
+    const a = await fetch(`https://api.inaturalist.org/v1/taxa/autocomplete?q=${encodeURIComponent(q)}&per_page=5&locale=de`).then(r => r.json());
+    const t = (a.results || []).find(x => x.name.toLowerCase() === q.toLowerCase()) || (a.results || [])[0];
+    if (!t) return [];
+    const d = await fetch(`https://api.inaturalist.org/v1/taxa/${t.id}?locale=de`).then(r => r.json());
+    const tx = d.results?.[0]; if (!tx) return [];
+    return (tx.taxon_photos || []).map(x => x.photo).filter(ph => ph && ph.license_code && ph.medium_url).slice(0, 4)
+      .map(ph => ({ url: ph.medium_url, gross: ph.large_url || ph.medium_url, zuschreibung: ph.attribution, lizenz: ph.license_code.toUpperCase(), taxon: tx.name, deutsch: tx.preferred_common_name, link: `https://www.inaturalist.org/taxa/${tx.id}` }));
+  })().catch(() => null);
+  referenzCache.set(q, p);
+  const erg = await p; if (erg === null) referenzCache.delete(q);
+  return erg;
+}
+async function referenzFotosZeigen(el, name) {
+  if (!el) return;
+  if (!navigator.onLine) { el.innerHTML = '<p class="grau" style="font-size:12.5px">Referenzfotos brauchen eine Internetverbindung.</p>'; return; }
+  el.innerHTML = '<p class="grau" style="font-size:12.5px">Lade Referenzfotos …</p>';
+  const f = await referenzFotos(name);
+  if (f === null) { el.innerHTML = '<p class="grau" style="font-size:12.5px">iNaturalist ist gerade nicht erreichbar.</p>'; return; }
+  if (!f.length) { el.innerHTML = '<p class="grau" style="font-size:12.5px">Keine frei lizenzierten Referenzfotos gefunden.</p>'; return; }
+  el.innerHTML = `<div class="referenz-raster">${f.map(x => `<figure class="referenz"><a href="${esc(x.link)}" target="_blank" rel="noopener"><img src="${esc(x.url)}" alt="${esc(x.deutsch || x.taxon)}" loading="lazy"></a><figcaption>${esc(x.zuschreibung)}</figcaption></figure>`).join('')}</div>
+    <p class="grau" style="font-size:11.5px;margin:6px 0 0">Referenzfotos: <a href="${esc(f[0].link)}" target="_blank" rel="noopener">iNaturalist – ${esc(f[0].taxon)}</a>, Creative-Commons-Lizenzen wie angegeben. Zum Vergleich gedacht, nicht zur alleinigen Bestimmung.</p>`;
+}
 
 </script>
 </body>
