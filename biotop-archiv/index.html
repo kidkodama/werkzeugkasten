@@ -3912,10 +3912,17 @@ async function ortsbezugLaden(radiusKm, neuZeichnen) {
     let arten = frisch ? gespeichert.arten : null;
     if (!arten) {
       const dLat = radiusKm / 111.32, dLng = radiusKm / (111.32 * Math.cos(rad(mitte[0])));
-      const url = `${GBIF}/occurrence/search?decimalLatitude=${(mitte[0] - dLat).toFixed(4)},${(mitte[0] + dLat).toFixed(4)}&decimalLongitude=${(mitte[1] - dLng).toFixed(4)},${(mitte[1] + dLng).toFixed(4)}&occurrenceStatus=PRESENT&facet=speciesKey&facetLimit=10000&limit=0`;
-      const r = await fetch(url).then(x => x.json());
-      arten = {}; for (const c of (r.facets?.[0]?.counts || [])) arten[c.name] = c.count;
-      await dbSchreiben('zugriffe', 'gbifUmkreis', { schluessel: schl, zeit: Date.now(), arten, gesamt: r.count });
+      const basis = `${GBIF}/occurrence/search?decimalLatitude=${(mitte[0] - dLat).toFixed(4)},${(mitte[0] + dLat).toFixed(4)}&decimalLongitude=${(mitte[1] - dLng).toFixed(4)},${(mitte[1] + dLng).toFixed(4)}&occurrenceStatus=PRESENT&facet=speciesKey&limit=0`;
+      // GBIF liefert höchstens 1000 Facettenwerte pro Abfrage → seitenweise abholen (max. 20 000 Arten)
+      arten = {}; let gesamt = 0;
+      for (let seite = 0; seite < 20; seite++) {
+        const r = await fetch(`${basis}&facetLimit=1000&facetOffset=${seite * 1000}`).then(x => x.json());
+        const counts = r.facets?.[0]?.counts || []; gesamt = r.count;
+        for (const c of counts) arten[c.name] = c.count;
+        ORT.status = `Lade GBIF-Nachweise im Umkreis … ${Object.keys(arten).length.toLocaleString('de-AT')} Arten`; neuZeichnen();
+        if (counts.length < 1000) break;
+      }
+      await dbSchreiben('zugriffe', 'gbifUmkreis', { schluessel: schl, zeit: Date.now(), arten, gesamt });
     }
     ORT.schluessel = await gbifSchluesselLaden(Object.values(MATRIX).flatMap(m => m.arten));
     ORT.arten = arten;
