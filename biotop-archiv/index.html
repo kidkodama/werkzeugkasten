@@ -955,9 +955,9 @@ label.feld small{font-weight:400;color:var(--text-3)}
 .treffer-bild svg{width:30px;height:30px}.treffer-bild img{width:100%;height:100%;object-fit:cover}
 .treffer-text b{display:block;font:600 15px var(--serif)}.treffer-text i{font-size:13px;color:var(--text-2)}
 .treffer-marken{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.marke{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--flechte-2);color:var(--text-2);white-space:normal}
-.marke.gut{background:rgba(79,125,90,.15);color:var(--farn)}.marke.warn{background:rgba(181,101,29,.13);color:var(--spore)}
-.marke.info{background:rgba(47,111,143,.13);color:var(--wasser)}.marke.gefahr{background:rgba(166,61,64,.13);color:var(--beere)}
+.plakette{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--flechte-2);color:var(--text-2);white-space:normal}
+.plakette.gut{background:rgba(79,125,90,.15);color:var(--farn)}.plakette.warn{background:rgba(181,101,29,.13);color:var(--spore)}
+.plakette.info{background:rgba(47,111,143,.13);color:var(--wasser)}.plakette.gefahr{background:rgba(166,61,64,.13);color:var(--beere)}
 .mf-zwischen{font:600 15px var(--serif);margin:20px 0 8px;color:var(--text-2)}
 @media (max-width:1000px){.mf-raster{grid-template-columns:1fr}.mf-merkmale{position:static;max-height:none}}
 
@@ -3942,7 +3942,13 @@ function inatVorschau(name) {
     const a = await fetch(`https://api.inaturalist.org/v1/taxa/autocomplete?q=${encodeURIComponent(name)}&per_page=3&locale=de`).then(r => r.json());
     const t = (a.results || []).find(x => x.name.toLowerCase() === name.toLowerCase()) || (a.results || [])[0];
     const f = t?.default_photo;
-    return f && f.license_code ? { url: f.square_url?.replace('square', 'small') || f.url, zuschreibung: f.attribution } : null;
+    if (f && f.license_code) return { url: f.square_url?.replace('square', 'small') || f.url, zuschreibung: f.attribution };
+    if (!t) return null;
+    // Standardfoto nicht frei lizenziert → erstes frei lizenziertes Taxonfoto verwenden
+    await new Promise(r => setTimeout(r, 350));
+    const d = await fetch(`https://api.inaturalist.org/v1/taxa/${t.id}`).then(r => r.json());
+    const ph = (d.results?.[0]?.taxon_photos || []).map(x => x.photo).find(x => x && x.license_code);
+    return ph ? { url: ph.square_url?.replace('square', 'small') || ph.url, zuschreibung: ph.attribution } : null;
   }).catch(() => { VORSCHAU.delete(name); return null; });
   VORSCHAU.set(name, p); return p;
 }
@@ -3975,10 +3981,10 @@ function merkmalsfilterZeichnen(ziel) {
     return `<button class="treffer" data-art="${esc(a.wiss)}">
       <div class="treffer-bild" data-inat="${esc(a.wiss)}">${icon('blatt')}</div>
       <div class="treffer-text"><b>${esc(a.deutsch)}</b><i>${esc(a.wiss)}</i>
-        <div class="treffer-marken">${aktivZahl ? `<span class="marke ${b.abweichung.length ? 'warn' : 'gut'}">${b.abweichung.length ? 'weicht ab: ' + esc(b.abweichung.map(id => m.merkmale.find(x => x.id === id).frage).join(', ')) : `${b.treffer}/${aktivZahl} Merkmale${b.unbekannt ? ` · ${b.unbekannt} ohne Angabe` : ''}`}</span>` : ''}
-        ${arch ? `<span class="marke info">${arch}× auf deinem Grundstück</span>` : ''}
-        ${n != null ? (n > 0 ? `<span class="marke gut">${n.toLocaleString('de-AT')} GBIF-Nachweise im Umkreis</span>` : '<span class="marke warn">kein GBIF-Nachweis im Umkreis</span>') : ''}
-        ${a.warnung ? '<span class="marke gefahr">⚠ Warnhinweis</span>' : ''}</div></div></button>`;
+        <div class="treffer-marken">${aktivZahl ? `<span class="plakette ${b.abweichung.length ? 'warn' : 'gut'}">${b.abweichung.length ? 'weicht ab: ' + esc(b.abweichung.map(id => m.merkmale.find(x => x.id === id).frage).join(', ')) : `${b.treffer}/${aktivZahl} Merkmale${b.unbekannt ? ` · ${b.unbekannt} ohne Angabe` : ''}`}</span>` : ''}
+        ${arch ? `<span class="plakette info">${arch}× auf deinem Grundstück</span>` : ''}
+        ${n != null ? (n > 0 ? `<span class="plakette gut">${n.toLocaleString('de-AT')} GBIF-Nachweise im Umkreis</span>` : '<span class="plakette warn">kein GBIF-Nachweis im Umkreis</span>') : ''}
+        ${a.warnung ? '<span class="plakette gefahr">⚠ Warnhinweis</span>' : ''}</div></div></button>`;
   };
   ziel.innerHTML = `
     <div class="mf-kopf">
@@ -3992,7 +3998,7 @@ function merkmalsfilterZeichnen(ziel) {
         ${tipp ? `<button class="mf-tipp" data-springe="${tipp.mk.id}"><span>Schnellster nächster Schritt</span><b>${esc(tipp.mk.frage)}</b><small>trennt die ${passend.length} passenden Arten am besten</small></button>` : ''}
         ${m.merkmale.map(mk => { const w = wahl[mk.id] || new Set(); const offen = MF.offen === mk.id || w.size || (tipp && tipp.mk.id === mk.id) || (!aktivZahl && mk === m.merkmale[0]);
           const mitBild = merkmalBild(MF.matrix, mk.id, mk.werte[0][0]);
-          return `<details class="mf-merkmal" id="mf-${mk.id}" ${offen ? 'open' : ''}><summary>${esc(mk.frage)}${w.size ? ` <span class="marke gut">${[...w].map(v => esc(mk.werte.find(x => x[0] === v)?.[1])).join(' / ')}</span>` : ''}</summary>
+          return `<details class="mf-merkmal" id="mf-${mk.id}" ${offen ? 'open' : ''}><summary>${esc(mk.frage)}${w.size ? ` <span class="plakette gut">${[...w].map(v => esc(mk.werte.find(x => x[0] === v)?.[1])).join(' / ')}</span>` : ''}</summary>
             <div class="${mitBild ? 'mf-werte-bild' : 'chips'}">${mk.werte.map(([v, t]) => mitBild
               ? `<button class="mf-wert ${w.has(v) ? 'an' : ''}" data-m="${mk.id}" data-v="${esc(v)}"><span class="option-bild">${SVG(merkmalBild(MF.matrix, mk.id, v) || '', t)}</span><span>${esc(t)}</span></button>`
               : `<button class="chip ${w.has(v) ? 'an' : ''} ${mk.id === 'monat' && v === monatJetzt ? 'jetzt' : ''}" data-m="${mk.id}" data-v="${esc(v)}">${esc(t)}${mk.id === 'monat' && v === monatJetzt ? ' (jetzt)' : ''}</button>`).join('')}</div></details>`; }).join('')}
@@ -4031,8 +4037,8 @@ function artKarteZeigen(matrixId, wiss) {
     ${a.hinweis ? `<p>${esc(a.hinweis)}</p>` : ''}
     <div class="raster r2"><div><h3 style="font:600 15px var(--serif);margin:6px 0">Merkmale</h3><table class="tabelle">${m.merkmale.filter(mk => a.merk[mk.id]).map(mk => `<tr><td class="grau">${esc(mk.frage)}</td><td>${mk.id === 'monat' ? monatsSpanne(a.merk.monat) : a.merk[mk.id].map(v => esc(mk.werte.find(x => x[0] === v)?.[1] || v)).join(', ')}</td></tr>`).join('')}</table></div>
     <div><h3 style="font:600 15px var(--serif);margin:6px 0">Vorkommen</h3>
-      <p style="margin:4px 0">${arch ? `<span class="marke info">${arch}× auf deinem Grundstück erfasst</span>` : '<span class="grau">Auf deinem Grundstück noch nicht erfasst.</span>'}</p>
-      <p style="margin:4px 0">${n == null ? '<span class="grau">Ortsbezug aus – im Merkmalsfilter einschalten.</span>' : n > 0 ? `<span class="marke gut">${n.toLocaleString('de-AT')} GBIF-Nachweise im Umkreis von ${ORT.radius} km</span>` : `<span class="marke warn">Kein GBIF-Nachweis im Umkreis von ${ORT.radius} km</span> <span class="grau" style="font-size:12.5px">– prüfe die Bestimmung besonders sorgfältig.</span>`}</p></div></div>
+      <p style="margin:4px 0">${arch ? `<span class="plakette info">${arch}× auf deinem Grundstück erfasst</span>` : '<span class="grau">Auf deinem Grundstück noch nicht erfasst.</span>'}</p>
+      <p style="margin:4px 0">${n == null ? '<span class="grau">Ortsbezug aus – im Merkmalsfilter einschalten.</span>' : n > 0 ? `<span class="plakette gut">${n.toLocaleString('de-AT')} GBIF-Nachweise im Umkreis von ${ORT.radius} km</span>` : `<span class="plakette warn">Kein GBIF-Nachweis im Umkreis von ${ORT.radius} km</span> <span class="grau" style="font-size:12.5px">– prüfe die Bestimmung besonders sorgfältig.</span>`}</p></div></div>
     <h3 style="font:600 15px var(--serif);margin:16px 0 6px">Referenzfotos</h3><div data-referenz></div>`,
     fuss: `<a class="knopf" target="_blank" rel="noopener" href="https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(a.wiss)}">iNaturalist</a>
       <a class="knopf" target="_blank" rel="noopener" href="https://www.gbif.org/species/search?q=${encodeURIComponent(a.wiss)}">GBIF</a>
