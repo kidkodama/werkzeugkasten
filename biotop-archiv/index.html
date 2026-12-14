@@ -927,6 +927,40 @@ label.feld small{font-weight:400;color:var(--text-3)}
 .tafel-eintrag figcaption span{color:var(--text-3);font-size:11.5px}
 @media (max-width:760px){.schluessel-schritt.mit-bild .option{grid-template-columns:96px 1fr}.option-bild{width:96px;height:72px}}
 
+/* Merkmalsfilter */
+.mf-kopf{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
+.mf-ort{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip.jetzt{border-color:var(--farn);font-weight:600}
+.mf-raster{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:18px;align-items:start}
+.mf-merkmale{position:sticky;top:12px;max-height:calc(100vh - 40px);overflow:auto;background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:14px;box-shadow:var(--schatten)}
+.mf-merkmal{border-top:1px solid var(--linie);padding:8px 0}
+.mf-merkmal summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mf-merkmal summary::before{content:'›';display:inline-block;transition:.15s;color:var(--text-3);width:10px}
+.mf-merkmal[open] summary::before{transform:rotate(90deg)}
+.mf-merkmal .chips{margin-top:8px}
+.mf-merkmal.blinken{background:var(--flechte-2);border-radius:10px;transition:background .4s}
+.mf-werte-bild{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-top:8px}
+.mf-wert{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center;font-size:12px;line-height:1.25;padding:5px;border-radius:10px;border:1px solid var(--linie-2);background:var(--karte)}
+.mf-wert .option-bild{width:96px;height:72px}
+.mf-wert.an{border-color:var(--moos);box-shadow:0 0 0 2px var(--moos);background:var(--flechte-2);font-weight:600}
+.mf-tipp{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;background:var(--moos);color:#fff;border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.mf-tipp span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;opacity:.75}
+.mf-tipp b{font:600 16px var(--serif)}.mf-tipp small{display:block;opacity:.8;font-size:12px}
+.mf-zaehler{font-size:15px;margin-bottom:10px}.mf-zaehler b{font:600 24px var(--serif)}
+.treffer-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.treffer-liste.blass .treffer{opacity:.72}
+.treffer{all:unset;cursor:pointer;display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:8px;box-shadow:var(--schatten);transition:.15s}
+.treffer:hover{border-color:var(--farn);transform:translateY(-1px)}
+.treffer-bild{width:72px;height:72px;border-radius:10px;background:var(--flechte-2);display:flex;align-items:center;justify-content:center;color:var(--text-3);overflow:hidden}
+.treffer-bild svg{width:30px;height:30px}.treffer-bild img{width:100%;height:100%;object-fit:cover}
+.treffer-text b{display:block;font:600 15px var(--serif)}.treffer-text i{font-size:13px;color:var(--text-2)}
+.treffer-marken{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.marke{font-size:11px;padding:1px 7px;border-radius:999px;background:var(--flechte-2);color:var(--text-2);white-space:normal}
+.marke.gut{background:rgba(79,125,90,.15);color:var(--farn)}.marke.warn{background:rgba(181,101,29,.13);color:var(--spore)}
+.marke.info{background:rgba(47,111,143,.13);color:var(--wasser)}.marke.gefahr{background:rgba(166,61,64,.13);color:var(--beere)}
+.mf-zwischen{font:600 15px var(--serif);margin:20px 0 8px;color:var(--text-2)}
+@media (max-width:1000px){.mf-raster{grid-template-columns:1fr}.mf-merkmale{position:static;max-height:none}}
+
 </style>
 </head>
 <body>
@@ -2715,12 +2749,16 @@ const SCHLUESSEL = {
 
 let bestimmPfad = null;
 ANSICHTEN.bestimmung = el => {
-  const tab = D.einstellungen.bestimmTab || 'gehoelze';
-  el.innerHTML = seite('Bestimmung', 'Interaktive Grobschlüssel, Messwerkzeuge und Verweise auf etablierte Bestimmungsdienste.', '',
-    `<div class="tabs">${[...Object.entries(SCHLUESSEL).map(([k, s]) => [k, s.titel]), ['tafeln', 'Bildtafeln'], ['werkzeuge', 'Werkzeuge & Rechner'], ['dienste', 'Externe Dienste & Literatur']].map(([k, n]) => `<button class="tab ${k === tab ? 'an' : ''}" data-tab="${k}">${n}</button>`).join('')}</div><div id="bs-inhalt"></div>`);
+  const tab = D.einstellungen.bestimmTab || 'filter';
+  el.innerHTML = seite('Bestimmung', 'Merkmalsfilter mit Ortsbezug, Fragenschlüssel, Bildtafeln, Messwerkzeuge und Verweise auf etablierte Bestimmungsdienste.', '',
+    `<div class="tabs">${[['filter', 'Merkmalsfilter'], ...Object.entries(SCHLUESSEL).map(([k, s]) => [k, 'Schlüssel: ' + s.titel.split(' ')[0].replace('Großpilze', 'Pilze')]), ['tafeln', 'Bildtafeln'], ['werkzeuge', 'Werkzeuge & Rechner'], ['dienste', 'Externe Dienste & Literatur']].map(([k, n]) => `<button class="tab ${k === tab ? 'an' : ''}" data-tab="${k}">${n}</button>`).join('')}</div><div id="bs-inhalt"></div>`);
   $$('[data-tab]').forEach(b => b.onclick = () => { D.einstellungen.bestimmTab = b.dataset.tab; bestimmPfad = null; speichern('einstellungen'); ansichtNeuZeichnen(); });
   const ziel = $('#bs-inhalt');
-  if (SCHLUESSEL[tab]) schluesselZeichnen(ziel, tab);
+  if (tab === 'filter') {
+    merkmalsfilterZeichnen(ziel);
+    if (D.einstellungen.ortsbezugKm && !ORT.radius && !ORT.status) ortsbezugLaden(D.einstellungen.ortsbezugKm, () => { if (aktuelleAnsicht === 'bestimmung' && (D.einstellungen.bestimmTab || 'filter') === 'filter') merkmalsfilterZeichnen(ziel); });
+  }
+  else if (SCHLUESSEL[tab]) schluesselZeichnen(ziel, tab);
   else if (tab === 'tafeln') bildtafelnZeichnen(ziel);
   else if (tab === 'werkzeuge') werkzeugeZeichnen(ziel);
   else dienstZeichnen(ziel);
@@ -3471,6 +3509,541 @@ async function referenzFotosZeigen(el, name) {
   if (!f.length) { el.innerHTML = '<p class="grau" style="font-size:12.5px">Keine frei lizenzierten Referenzfotos gefunden.</p>'; return; }
   el.innerHTML = `<div class="referenz-raster">${f.map(x => `<figure class="referenz"><a href="${esc(x.link)}" target="_blank" rel="noopener"><img src="${esc(x.url)}" alt="${esc(x.deutsch || x.taxon)}" loading="lazy"></a><figcaption>${esc(x.zuschreibung)}</figcaption></figure>`).join('')}</div>
     <p class="grau" style="font-size:11.5px;margin:6px 0 0">Referenzfotos: <a href="${esc(f[0].link)}" target="_blank" rel="noopener">iNaturalist – ${esc(f[0].taxon)}</a>, Creative-Commons-Lizenzen wie angegeben. Zum Vergleich gedacht, nicht zur alleinigen Bestimmung.</p>`;
+}
+
+/* =====================================================================
+   Artendaten für den Merkmalsfilter (häufige Arten in Wäldern und
+   Feuchtbiotopen Österreichs). Merkmale vereinfacht; „monat“ = Blütezeit
+   (Pflanzen), Fruchtkörperzeit (Pilze) bzw. Hauptaktivität (Tiere).
+   Format je Art: [wissenschaftlich, deutsch, 'merkmal:wert,wert;…', Hinweis, Warnung]
+   ===================================================================== */
+const MATRIX = {
+  gehoelze: {
+    titel: 'Bäume & Sträucher', gruppe: 'gefaesspflanzen',
+    merkmale: [
+      { id: 'blatt', frage: 'Blatttyp', werte: [['nadel', 'Nadeln'], ['einfach', 'einfach, ungelappt'], ['gelappt', 'buchtig/fiederig gelappt'], ['hand', 'handförmig gelappt'], ['gefiedert', 'gefiedert'], ['gefingert', 'gefingert / 3–5-zählig']] },
+      { id: 'nadel', frage: 'Nadelstellung', werte: [['buendel', 'in Büscheln (viele)'], ['scheide2', 'zu 2 in einer Scheide'], ['scheide5', 'zu 5 in einer Scheide'], ['vierkant', 'einzeln, vierkantig, stechend'], ['flach', 'einzeln, flach'], ['quirl3', 'zu 3 im Quirl, stechend']] },
+      { id: 'stellung', frage: 'Blattstellung', werte: [['gegen', 'gegenständig'], ['wechsel', 'wechselständig']] },
+      { id: 'rand', frage: 'Blattrand', werte: [['ganz', 'ganzrandig'], ['gewellt', 'wellig'], ['gesaegt', 'einfach gesägt'], ['doppelt', 'doppelt gesägt'], ['grob', 'grob / stachelspitzig gezähnt']] },
+      { id: 'form', frage: 'Blattform (Umriss)', werte: [['rund', 'rundlich'], ['eifoermig', 'eiförmig'], ['elliptisch', 'elliptisch'], ['lanzett', 'lanzettlich, schmal'], ['herz', 'herzförmig'], ['raute', 'rautenförmig / dreieckig']] },
+      { id: 'grund', frage: 'Blattgrund', werte: [['symm', 'symmetrisch'], ['asym', 'deutlich schief']] },
+      { id: 'dornen', frage: 'Dornen oder Stacheln', werte: [['ja', 'vorhanden'], ['nein', 'keine']] },
+      { id: 'wuchs', frage: 'Wuchsform', werte: [['baum', 'Baum'], ['strauch', 'Strauch']] },
+      { id: 'frucht', frage: 'Frucht', werte: [['zapfen', 'Zapfen'], ['nuss', 'Nuss / Ecker'], ['eichel', 'Eichel'], ['fluegel', 'Flügelfrucht'], ['beere', 'Beere / Steinfrucht'], ['huelse', 'Hülse'], ['kapsel', 'Kapsel'], ['kaetzchen', 'Zäpfchen / Kätzchen']] },
+      { id: 'rinde', frage: 'Rinde', werte: [['glatt', 'glatt'], ['weiss', 'weiß'], ['borke', 'gefurchte Borke'], ['schuppig', 'schuppig / abblätternd'], ['ringel', 'quer gestreift (Korkwarzen)']] }
+    ],
+    arten: [
+      ['Picea abies', 'Gemeine Fichte', 'blatt:nadel;nadel:vierkant;wuchs:baum;frucht:zapfen;rinde:schuppig;dornen:nein', 'Zapfen hängend, fallen als Ganzes ab.'],
+      ['Abies alba', 'Weiß-Tanne', 'blatt:nadel;nadel:flach;wuchs:baum;frucht:zapfen;rinde:glatt,schuppig;dornen:nein', 'Nadelunterseite mit 2 weißen Streifen; Zapfen stehend, zerfallen am Baum.'],
+      ['Pinus sylvestris', 'Wald-Kiefer', 'blatt:nadel;nadel:scheide2;wuchs:baum;frucht:zapfen;rinde:schuppig;dornen:nein', 'Obere Stammrinde fuchsrot; Nadeln 3–7 cm.'],
+      ['Pinus nigra', 'Schwarz-Kiefer', 'blatt:nadel;nadel:scheide2;wuchs:baum;frucht:zapfen;rinde:borke;dornen:nein', 'Nadeln 8–15 cm, steif, dunkelgrün.'],
+      ['Pinus cembra', 'Zirbe', 'blatt:nadel;nadel:scheide5;wuchs:baum;frucht:zapfen;rinde:borke,glatt;dornen:nein', 'Hochmontan bis subalpin.'],
+      ['Pinus mugo', 'Berg-Kiefer, Latsche', 'blatt:nadel;nadel:scheide2;wuchs:strauch,baum;frucht:zapfen;dornen:nein', 'Nadeln 2–5 cm; meist niederliegend.'],
+      ['Larix decidua', 'Europäische Lärche', 'blatt:nadel;nadel:buendel;wuchs:baum;frucht:zapfen;rinde:borke,schuppig;dornen:nein', 'Wirft im Herbst die Nadeln ab.'],
+      ['Taxus baccata', 'Eibe', 'blatt:nadel;nadel:flach;wuchs:baum,strauch;frucht:beere;rinde:schuppig;dornen:nein', 'Roter Samenmantel; Nadeln ohne weiße Streifen.', 'Alle Teile außer dem roten Samenmantel stark giftig.'],
+      ['Juniperus communis', 'Gemeiner Wacholder', 'blatt:nadel;nadel:quirl3;wuchs:strauch;frucht:beere;rinde:schuppig;dornen:nein', 'Blauschwarze Beerenzapfen.'],
+      ['Pseudotsuga menziesii', 'Douglasie', 'blatt:nadel;nadel:flach;wuchs:baum;frucht:zapfen;rinde:borke;dornen:nein', 'Nadeln riechen zerrieben nach Zitrus; Zapfen mit dreizipfligen Deckschuppen. Nicht heimisch.'],
+      ['Fagus sylvatica', 'Rot-Buche', 'blatt:einfach;stellung:wechsel;rand:ganz,gewellt;form:eifoermig,elliptisch;grund:symm;wuchs:baum;frucht:nuss;rinde:glatt;dornen:nein', 'Blattrand jung bewimpert; Bucheckern.'],
+      ['Carpinus betulus', 'Hainbuche', 'blatt:einfach;stellung:wechsel;rand:doppelt;form:eifoermig;grund:symm;wuchs:baum;frucht:fluegel;rinde:glatt;dornen:nein', 'Blatt zwischen den Nerven gefaltet; Stamm „spannrückig“.'],
+      ['Quercus robur', 'Stiel-Eiche', 'blatt:gelappt;stellung:wechsel;rand:ganz;form:eifoermig;grund:symm;wuchs:baum;frucht:eichel;rinde:borke;dornen:nein', 'Blattstiel < 1 cm, Blattgrund geöhrt; Eicheln lang gestielt.'],
+      ['Quercus petraea', 'Trauben-Eiche', 'blatt:gelappt;stellung:wechsel;rand:ganz;form:eifoermig;grund:symm;wuchs:baum;frucht:eichel;rinde:borke;dornen:nein', 'Blattstiel 1–3 cm, Grund keilförmig; Eicheln sitzend.'],
+      ['Acer pseudoplatanus', 'Berg-Ahorn', 'blatt:hand;stellung:gegen;rand:gesaegt;grund:symm;wuchs:baum;frucht:fluegel;rinde:schuppig;dornen:nein', 'Lappen grob gesägt, Buchten spitz; kein Milchsaft.'],
+      ['Acer platanoides', 'Spitz-Ahorn', 'blatt:hand;stellung:gegen;rand:grob;grund:symm;wuchs:baum;frucht:fluegel;rinde:borke;dornen:nein', 'Lappen lang zugespitzt, Buchten gerundet; Milchsaft im Blattstiel.'],
+      ['Acer campestre', 'Feld-Ahorn', 'blatt:hand;stellung:gegen;rand:ganz;grund:symm;wuchs:baum,strauch;frucht:fluegel;rinde:borke;dornen:nein', 'Blätter 5–8 cm, stumpf gelappt; Zweige oft mit Korkleisten.'],
+      ['Fraxinus excelsior', 'Gemeine Esche', 'blatt:gefiedert;stellung:gegen;rand:gesaegt;form:lanzett;wuchs:baum;frucht:fluegel;rinde:borke,glatt;dornen:nein', 'Knospen schwarz.', 'Eschentriebsterben: Zustand notieren.'],
+      ['Sorbus aucuparia', 'Vogelbeere, Eberesche', 'blatt:gefiedert;stellung:wechsel;rand:gesaegt;form:lanzett;wuchs:baum,strauch;frucht:beere;rinde:glatt;dornen:nein', 'Orangerote Früchte in Schirmrispen.'],
+      ['Sambucus nigra', 'Schwarzer Holunder', 'blatt:gefiedert;stellung:gegen;rand:gesaegt;form:elliptisch;wuchs:strauch;frucht:beere;rinde:borke;dornen:nein', 'Mark der Zweige weiß.', 'Rohe Beeren und grüne Teile unverträglich.'],
+      ['Robinia pseudoacacia', 'Robinie', 'blatt:gefiedert;stellung:wechsel;rand:ganz;form:elliptisch;wuchs:baum;frucht:huelse;rinde:borke;dornen:ja', 'Nebenblattdornen; invasiver Neophyt.', 'Rinde, Samen und Blätter giftig.'],
+      ['Juglans regia', 'Walnuss', 'blatt:gefiedert;stellung:wechsel;rand:ganz;form:elliptisch;wuchs:baum;frucht:nuss;rinde:glatt,borke;dornen:nein', 'Blätter aromatisch.'],
+      ['Aesculus hippocastanum', 'Gewöhnliche Rosskastanie', 'blatt:gefingert;stellung:gegen;rand:gesaegt;wuchs:baum;frucht:kapsel;rinde:schuppig;dornen:nein', 'Nicht heimisch (Balkan).'],
+      ['Tilia cordata', 'Winter-Linde', 'blatt:einfach;stellung:wechsel;rand:gesaegt;form:herz;grund:asym;wuchs:baum;frucht:nuss;rinde:borke;dornen:nein', 'Unterseite mit braunen Haarbüscheln in den Nervenwinkeln.'],
+      ['Tilia platyphyllos', 'Sommer-Linde', 'blatt:einfach;stellung:wechsel;rand:gesaegt;form:herz;grund:asym;wuchs:baum;frucht:nuss;rinde:borke;dornen:nein', 'Blätter größer, weich behaart, weißliche Haarbüschel.'],
+      ['Ulmus glabra', 'Berg-Ulme', 'blatt:einfach;stellung:wechsel;rand:doppelt;form:elliptisch,eifoermig;grund:asym;wuchs:baum;frucht:fluegel;rinde:borke;dornen:nein', 'Blatt rau, Spitze oft dreizipfelig.'],
+      ['Betula pendula', 'Hänge-Birke', 'blatt:einfach;stellung:wechsel;rand:doppelt;form:raute;grund:symm;wuchs:baum;frucht:kaetzchen;rinde:weiss;dornen:nein', 'Weiße Rinde mit schwarzen Rissen am Stammfuß.'],
+      ['Alnus glutinosa', 'Schwarz-Erle', 'blatt:einfach;stellung:wechsel;rand:gesaegt,doppelt;form:rund;grund:symm;wuchs:baum;frucht:kaetzchen;rinde:borke;dornen:nein', 'Blattspitze stumpf oder eingebuchtet; nasse Standorte.'],
+      ['Alnus incana', 'Grau-Erle', 'blatt:einfach;stellung:wechsel;rand:doppelt;form:eifoermig,elliptisch;grund:symm;wuchs:baum;frucht:kaetzchen;rinde:glatt;dornen:nein', 'Blatt spitz, unterseits graugrün behaart.'],
+      ['Populus tremula', 'Zitter-Pappel', 'blatt:einfach;stellung:wechsel;rand:grob;form:rund;grund:symm;wuchs:baum;frucht:kapsel;rinde:glatt;dornen:nein', 'Blattstiel seitlich abgeflacht – Blätter zittern.'],
+      ['Prunus avium', 'Vogel-Kirsche', 'blatt:einfach;stellung:wechsel;rand:gesaegt;form:elliptisch,eifoermig;grund:symm;wuchs:baum;frucht:beere;rinde:ringel;dornen:nein', 'Zwei Drüsen am Blattstiel.'],
+      ['Prunus spinosa', 'Schlehe', 'blatt:einfach;stellung:wechsel;rand:gesaegt;form:elliptisch;grund:symm;wuchs:strauch;frucht:beere;dornen:ja', 'Blüht vor dem Laubaustrieb; blaue bereifte Früchte.'],
+      ['Castanea sativa', 'Edelkastanie', 'blatt:einfach;stellung:wechsel;rand:grob;form:lanzett;grund:symm;wuchs:baum;frucht:nuss;rinde:borke;dornen:nein', 'Blätter 15–25 cm; Früchte in stacheligen Hüllen.'],
+      ['Corylus avellana', 'Gemeine Hasel', 'blatt:einfach;stellung:wechsel;rand:doppelt;form:rund;grund:symm;wuchs:strauch;frucht:nuss;rinde:glatt;dornen:nein', 'Blatt weich behaart, Grund herzförmig.'],
+      ['Salix caprea', 'Sal-Weide', 'blatt:einfach;stellung:wechsel;rand:ganz,gewellt;form:elliptisch,eifoermig;grund:symm;wuchs:strauch,baum;frucht:kapsel;rinde:glatt;dornen:nein', 'Breite Blätter, unterseits graufilzig; Palmkätzchen.'],
+      ['Salix alba', 'Silber-Weide', 'blatt:einfach;stellung:wechsel;rand:gesaegt;form:lanzett;grund:symm;wuchs:baum;frucht:kapsel;rinde:borke;dornen:nein', 'Blätter silbrig behaart; an Gewässern.'],
+      ['Crataegus monogyna', 'Eingriffeliger Weißdorn', 'blatt:gelappt;stellung:wechsel;rand:ganz,gesaegt;form:eifoermig;grund:symm;wuchs:strauch;frucht:beere;dornen:ja', 'Blätter tief 3–7-lappig.'],
+      ['Sorbus torminalis', 'Elsbeere', 'blatt:gelappt;stellung:wechsel;rand:gesaegt;form:eifoermig;grund:symm;wuchs:baum;frucht:beere;rinde:schuppig;dornen:nein', 'Lappen spitz, untere Lappen abgespreizt.'],
+      ['Rosa canina', 'Hunds-Rose', 'blatt:gefiedert;stellung:wechsel;rand:gesaegt;form:elliptisch;wuchs:strauch;frucht:beere;dornen:ja', 'Hagebutten.'],
+      ['Rubus fruticosus', 'Echte Brombeere', 'blatt:gefingert;stellung:wechsel;rand:gesaegt;wuchs:strauch;frucht:beere;dornen:ja', 'Sammelart mit vielen Kleinarten.'],
+      ['Cornus sanguinea', 'Roter Hartriegel', 'blatt:einfach;stellung:gegen;rand:ganz;form:eifoermig,elliptisch;grund:symm;wuchs:strauch;frucht:beere;dornen:nein', 'Nerven bogig zur Spitze; Zweige oft rot.'],
+      ['Euonymus europaeus', 'Gewöhnliches Pfaffenhütchen', 'blatt:einfach;stellung:gegen;rand:gesaegt;form:elliptisch;grund:symm;wuchs:strauch;frucht:kapsel;dornen:nein', 'Rosa Kapseln mit orangem Samenmantel.', 'Alle Teile giftig.'],
+      ['Viburnum opulus', 'Gewöhnlicher Schneeball', 'blatt:hand;stellung:gegen;rand:grob;grund:symm;wuchs:strauch;frucht:beere;dornen:nein', 'Blatt 3-lappig; rote Steinfrüchte.', 'Roh giftig.'],
+      ['Lonicera xylosteum', 'Rote Heckenkirsche', 'blatt:einfach;stellung:gegen;rand:ganz;form:eifoermig;grund:symm;wuchs:strauch;frucht:beere;dornen:nein', 'Rote Doppelbeeren.', 'Beeren giftig.'],
+      ['Frangula alnus', 'Faulbaum', 'blatt:einfach;stellung:wechsel;rand:ganz;form:elliptisch;grund:symm;wuchs:strauch;frucht:beere;rinde:glatt;dornen:nein', 'Rinde mit hellen Korkwarzen; Früchte rot, dann schwarz.', 'Rinde und Früchte giftig.']
+    ]
+  },
+  kraeuter: {
+    titel: 'Kräuter, Blumen & Farne', gruppe: 'gefaesspflanzen',
+    merkmale: [
+      { id: 'farbe', frage: 'Blütenfarbe', werte: [['weiss', 'weiß'], ['gelb', 'gelb'], ['rot', 'rot / rosa / purpur'], ['blau', 'blau / violett'], ['gruen', 'grün, unscheinbar'], ['keine', 'keine Blüte (Farn)']] },
+      { id: 'bluete', frage: 'Blütenform', werte: [['r4', 'radiär, 4 Blütenblätter'], ['r5', 'radiär, 5 Blütenblätter'], ['r6', 'radiär, 6 und mehr'], ['lippe', 'Lippenblüte'], ['schmetterling', 'Schmetterlingsblüte'], ['glocke', 'Glocke / Röhre'], ['sporn', 'gespornt'], ['koepfchen', 'Köpfchen (Korbblütler)'], ['dolde', 'Dolde'], ['aehre', 'Ähre / Rispe / Traube'], ['kolben', 'Kolben mit Hüllblatt'], ['keine', 'keine Blüte']] },
+      { id: 'stellung', frage: 'Blattstellung', werte: [['grund', 'nur grundständig'], ['wechsel', 'wechselständig'], ['gegen', 'gegenständig'], ['quirl', 'quirlständig']] },
+      { id: 'blatt', frage: 'Blatt', werte: [['ganz', 'ungeteilt'], ['geteilt', 'gelappt / gefiedert / geteilt'], ['dreizaehlig', 'dreizählig (Kleeblatt)'], ['wedel', 'Farnwedel']] },
+      { id: 'standort', frage: 'Standort', werte: [['wald', 'Wald, schattig'], ['feucht', 'feucht, Ufer, Quelle'], ['saum', 'Waldrand, Lichtung, Weg'], ['wiese', 'Wiese']] },
+      { id: 'monat', frage: 'Blütezeit (Monat)', werte: MONATE.map((m, i) => [String(i + 1), m]) }
+    ],
+    arten: [
+      ['Galium odoratum', 'Waldmeister', 'farbe:weiss;bluete:r4;stellung:quirl;blatt:ganz;standort:wald;monat:4-6', 'Blätter zu 6–8 im Quirl; duftet welkend nach Cumarin.'],
+      ['Anemone nemorosa', 'Busch-Windröschen', 'farbe:weiss;bluete:r6;stellung:quirl;blatt:geteilt;standort:wald;monat:3-5', 'Drei geteilte Hochblätter im Quirl.', 'Giftig.'],
+      ['Anemone ranunculoides', 'Gelbes Windröschen', 'farbe:gelb;bluete:r5,r6;stellung:quirl;blatt:geteilt;standort:wald,feucht;monat:3-5', 'Wie Busch-Windröschen, aber gelb.', 'Giftig.'],
+      ['Hepatica nobilis', 'Leberblümchen', 'farbe:blau;bluete:r6;stellung:grund;blatt:geteilt;standort:wald;monat:3-4', 'Blätter dreilappig, überwinternd.', 'Giftig.'],
+      ['Allium ursinum', 'Bärlauch', 'farbe:weiss;bluete:r6,dolde;stellung:grund;blatt:ganz;standort:wald,feucht;monat:4-5', 'Starker Knoblauchgeruch beim Zerreiben – das sicherste Merkmal.', 'Verwechslung mit Maiglöckchen, Herbstzeitlose und Aronstab (alle giftig, teils tödlich). Jedes Blatt einzeln am Geruch prüfen – Geruch an den Fingern täuscht.'],
+      ['Convallaria majalis', 'Maiglöckchen', 'farbe:weiss;bluete:glocke;stellung:grund;blatt:ganz;standort:wald;monat:5-6', 'Meist 2 Blätter pro Trieb, kein Knoblauchgeruch.', 'Stark giftig; Verwechslung mit Bärlauch.'],
+      ['Ficaria verna', 'Scharbockskraut', 'farbe:gelb;bluete:r6;stellung:grund,wechsel;blatt:ganz;standort:wald,feucht;monat:3-5', '8–12 glänzende Blütenblätter; herzförmige Blätter.', 'Ab der Blüte giftig.'],
+      ['Oxalis acetosella', 'Wald-Sauerklee', 'farbe:weiss;bluete:r5;stellung:grund;blatt:dreizaehlig;standort:wald;monat:4-5', 'Blüten weiß mit violetten Adern.'],
+      ['Pulmonaria officinalis', 'Echtes Lungenkraut', 'farbe:rot,blau;bluete:glocke;stellung:grund,wechsel;blatt:ganz;standort:wald;monat:3-5', 'Blüten erst rosa, dann blau; Blätter oft weiß gefleckt.'],
+      ['Corydalis cava', 'Hohler Lerchensporn', 'farbe:rot,weiss;bluete:sporn;stellung:wechsel;blatt:geteilt;standort:wald;monat:3-4', 'Knolle hohl.', 'Giftig.'],
+      ['Lathyrus vernus', 'Frühlings-Platterbse', 'farbe:rot,blau;bluete:schmetterling;stellung:wechsel;blatt:geteilt;standort:wald;monat:4-5', 'Blüten erst purpur, dann blau.'],
+      ['Lamium galeobdolon', 'Gewöhnliche Goldnessel', 'farbe:gelb;bluete:lippe;stellung:gegen;blatt:ganz;standort:wald;monat:4-7', 'Keine Brennhaare.'],
+      ['Mercurialis perennis', 'Wald-Bingelkraut', 'farbe:gruen;bluete:aehre;stellung:gegen;blatt:ganz;standort:wald;monat:3-5', 'Oft große Herden in Buchenwäldern.', 'Giftig.'],
+      ['Paris quadrifolia', 'Einbeere', 'farbe:gruen;bluete:r4;stellung:quirl;blatt:ganz;standort:wald,feucht;monat:5-6', 'Meist 4 Blätter im Quirl; eine blauschwarze Beere.', 'Giftig.'],
+      ['Polygonatum multiflorum', 'Vielblütige Weißwurz', 'farbe:weiss;bluete:glocke;stellung:wechsel;blatt:ganz;standort:wald;monat:5-6', 'Glöckchen hängen zu 2–5 unter dem Stängel.', 'Giftig.'],
+      ['Stellaria holostea', 'Große Sternmiere', 'farbe:weiss;bluete:r5;stellung:gegen;blatt:ganz;standort:saum,wald;monat:4-6', 'Blütenblätter bis zur Mitte gespalten.'],
+      ['Stachys sylvatica', 'Wald-Ziest', 'farbe:rot;bluete:lippe;stellung:gegen;blatt:ganz;standort:wald,feucht;monat:6-9', 'Riecht zerrieben unangenehm.'],
+      ['Urtica dioica', 'Große Brennnessel', 'farbe:gruen;bluete:aehre;stellung:gegen;blatt:ganz;standort:saum,feucht,wald;monat:6-10', 'Brennhaare; Zeiger für Stickstoff.'],
+      ['Impatiens noli-tangere', 'Großes Springkraut', 'farbe:gelb;bluete:sporn;stellung:wechsel;blatt:ganz;standort:wald,feucht;monat:7-8', 'Heimisch; große gelbe Blüten.'],
+      ['Impatiens glandulifera', 'Drüsiges Springkraut', 'farbe:rot;bluete:sporn;stellung:gegen,quirl;blatt:ganz;standort:feucht;monat:7-10', 'Bis 2 m hoch; invasiver Neophyt.'],
+      ['Impatiens parviflora', 'Kleinblütiges Springkraut', 'farbe:gelb;bluete:sporn;stellung:wechsel;blatt:ganz;standort:wald;monat:5-10', 'Kleine, blassgelbe Blüten; Neophyt.'],
+      ['Fragaria vesca', 'Wald-Erdbeere', 'farbe:weiss;bluete:r5;stellung:grund;blatt:dreizaehlig;standort:saum;monat:5-6', 'Ausläufer.'],
+      ['Geum urbanum', 'Echte Nelkenwurz', 'farbe:gelb;bluete:r5;stellung:grund,wechsel;blatt:geteilt;standort:wald,saum;monat:5-9', 'Früchtchen mit Haken.'],
+      ['Geranium robertianum', 'Stinkender Storchschnabel', 'farbe:rot;bluete:r5;stellung:gegen;blatt:geteilt;standort:wald,saum;monat:5-10', 'Riecht unangenehm; Stängel oft rot.'],
+      ['Caltha palustris', 'Sumpfdotterblume', 'farbe:gelb;bluete:r5;stellung:grund,wechsel;blatt:ganz;standort:feucht;monat:3-5', 'Glänzende, nierenförmige Blätter.', 'Giftig.'],
+      ['Filipendula ulmaria', 'Echtes Mädesüß', 'farbe:weiss;bluete:aehre;stellung:wechsel;blatt:geteilt;standort:feucht;monat:6-8', 'Cremeweiße Blütenstände, honigartiger Duft.'],
+      ['Lythrum salicaria', 'Blut-Weiderich', 'farbe:rot;bluete:aehre;stellung:gegen,quirl;blatt:ganz;standort:feucht;monat:6-9', 'Purpurne Ähren am Ufer.'],
+      ['Lysimachia vulgaris', 'Gewöhnlicher Gilbweiderich', 'farbe:gelb;bluete:r5;stellung:gegen,quirl;blatt:ganz;standort:feucht;monat:6-8', 'Blätter oft zu 3–4 im Quirl.'],
+      ['Iris pseudacorus', 'Sumpf-Schwertlilie', 'farbe:gelb;bluete:r6;stellung:grund;blatt:ganz;standort:feucht;monat:5-6', 'Schwertförmige Blätter.', 'Giftig.'],
+      ['Angelica sylvestris', 'Wald-Engelwurz', 'farbe:weiss,rot;bluete:dolde;stellung:wechsel;blatt:geteilt;standort:feucht;monat:7-9', 'Bauchig aufgeblasene Blattscheiden.', 'Doldenblütler nie ohne sichere Bestimmung anfassen oder essen – es gibt tödlich giftige und hautreizende Arten.'],
+      ['Senecio ovatus', 'Fuchs-Greiskraut', 'farbe:gelb;bluete:koepfchen;stellung:wechsel;blatt:ganz;standort:saum;monat:7-9', 'Typisch auf Schlagfluren.', 'Giftig (Pyrrolizidin-Alkaloide).'],
+      ['Aruncus dioicus', 'Wald-Geißbart', 'farbe:weiss;bluete:aehre;stellung:wechsel;blatt:geteilt;standort:wald,feucht;monat:6-7', 'Bis 2 m, große Rispen.'],
+      ['Aquilegia vulgaris', 'Gewöhnliche Akelei', 'farbe:blau;bluete:sporn;stellung:grund,wechsel;blatt:geteilt;standort:wald,saum;monat:5-7', '5 gespornte Kronblätter.', 'Giftig.'],
+      ['Alliaria petiolata', 'Knoblauchsrauke', 'farbe:weiss;bluete:r4;stellung:wechsel;blatt:ganz;standort:saum;monat:4-6', 'Riecht zerrieben nach Knoblauch; Blätter herzförmig.'],
+      ['Glechoma hederacea', 'Gundermann', 'farbe:blau;bluete:lippe;stellung:gegen;blatt:ganz;standort:saum,wiese;monat:4-6', 'Kriechend, aromatisch.'],
+      ['Ajuga reptans', 'Kriechender Günsel', 'farbe:blau;bluete:lippe;stellung:gegen;blatt:ganz;standort:wiese,wald;monat:5-8', 'Oberlippe sehr kurz.'],
+      ['Viola reichenbachiana', 'Wald-Veilchen', 'farbe:blau;bluete:sporn;stellung:grund,wechsel;blatt:ganz;standort:wald;monat:4-5', 'Sporn dunkelviolett.'],
+      ['Colchicum autumnale', 'Herbstzeitlose', 'farbe:rot;bluete:glocke;stellung:grund;blatt:ganz;standort:wiese,feucht;monat:8-10', 'Blüht im Herbst ohne Blätter; Blätter erscheinen im Frühjahr.', 'Tödlich giftig; Blätter werden mit Bärlauch verwechselt.'],
+      ['Arum maculatum', 'Gefleckter Aronstab', 'farbe:gruen;bluete:kolben;stellung:grund;blatt:ganz;standort:wald,feucht;monat:4-5', 'Pfeilförmige Blätter; rote Beeren.', 'Giftig; Blätter werden mit Bärlauch verwechselt.'],
+      ['Dryopteris filix-mas', 'Gewöhnlicher Wurmfarn', 'farbe:keine;bluete:keine;stellung:grund;blatt:wedel;standort:wald', 'Wedel trichterförmig, Sori mit nierenförmigem Schleier.', 'Giftig.'],
+      ['Athyrium filix-femina', 'Wald-Frauenfarn', 'farbe:keine;bluete:keine;stellung:grund;blatt:wedel;standort:wald,feucht', 'Wedel zart, doppelt gefiedert.'],
+      ['Pteridium aquilinum', 'Adlerfarn', 'farbe:keine;bluete:keine;stellung:wechsel;blatt:wedel;standort:saum,wald', 'Einzelne, bis 2 m hohe Wedel aus kriechendem Rhizom.', 'Giftig, krebserregend.'],
+      ['Equisetum sylvaticum', 'Wald-Schachtelhalm', 'farbe:keine;bluete:keine;stellung:quirl;blatt:geteilt;standort:wald,feucht', 'Quirläste nochmals verzweigt, überhängend.']
+    ]
+  },
+  pilze: {
+    titel: 'Großpilze', gruppe: 'pilze',
+    merkmale: [
+      { id: 'gestalt', frage: 'Gestalt', werte: [['hutstiel', 'Hut und Stiel'], ['konsole', 'Konsole / seitlich an Holz'], ['kugel', 'kugelig'], ['koralle', 'korallen-/krausenförmig'], ['gallert', 'gallertig, ohrförmig'], ['becher', 'becher-/trompetenförmig'], ['morchel', 'Morchel- / Lorchelform'], ['hexenei', 'Hexenei / stinkender Stiel']] },
+      { id: 'unterseite', frage: 'Fruchtschicht (Unterseite)', werte: [['lamellen', 'Lamellen'], ['roehren', 'Röhren (ablösbar)'], ['poren', 'Poren (zäh)'], ['stacheln', 'Stacheln'], ['leisten', 'Leisten'], ['glatt', 'glatt / runzelig / innen']] },
+      { id: 'sporen', frage: 'Sporenpulver', werte: [['weiss', 'weiß / creme'], ['rosa', 'rosa'], ['braun', 'braun / oliv / ocker'], ['schwarz', 'purpurbraun / schwarz']] },
+      { id: 'hutfarbe', frage: 'Hut-/Fruchtkörperfarbe', werte: [['weiss', 'weiß / creme'], ['gelb', 'gelb / orange'], ['rot', 'rot'], ['braun', 'braun'], ['grau', 'grau / schwarz'], ['gruen', 'grün / oliv'], ['violett', 'violett']] },
+      { id: 'substrat', frage: 'Wächst auf', werte: [['boden', 'Boden'], ['holz', 'Holz (lebend/tot)']] },
+      { id: 'baum', frage: 'Bei / an', werte: [['laub', 'Laubbäumen'], ['nadel', 'Nadelbäumen']] },
+      { id: 'ring', frage: 'Ring am Stiel', werte: [['ja', 'ja'], ['nein', 'nein']] },
+      { id: 'knolle', frage: 'Knolle / Scheide am Stielgrund', werte: [['ja', 'ja'], ['nein', 'nein']] },
+      { id: 'milch', frage: 'Milchsaft', werte: [['ja', 'ja'], ['nein', 'nein']] },
+      { id: 'verf', frage: 'Verfärbt bei Druck/Schnitt', werte: [['blau', 'blau'], ['rot', 'rötlich'], ['gruen', 'grünlich'], ['keine', 'nicht']] },
+      { id: 'wuchs', frage: 'Wuchs', werte: [['einzeln', 'einzeln / gesellig'], ['bueschelig', 'büschelig verwachsen']] },
+      { id: 'monat', frage: 'Fundmonat', werte: MONATE.map((m, i) => [String(i + 1), m]) }
+    ],
+    arten: [
+      ['Amanita muscaria', 'Fliegenpilz', 'gestalt:hutstiel;unterseite:lamellen;sporen:weiss;hutfarbe:rot;substrat:boden;baum:laub,nadel;ring:ja;knolle:ja;milch:nein;verf:keine;wuchs:einzeln;monat:7-11', 'Weiße Flocken auf rotem Hut, Knolle mit Warzengürteln.', 'Giftig.'],
+      ['Amanita pantherina', 'Pantherpilz', 'gestalt:hutstiel;unterseite:lamellen;sporen:weiss;hutfarbe:braun;substrat:boden;baum:laub,nadel;ring:ja;knolle:ja;milch:nein;verf:keine;wuchs:einzeln;monat:6-10', 'Knolle mit scharfem Rand; Ring ungerieft.', 'Stark giftig; Verwechslung mit dem Perlpilz.'],
+      ['Amanita phalloides', 'Grüner Knollenblätterpilz', 'gestalt:hutstiel;unterseite:lamellen;sporen:weiss;hutfarbe:gruen,weiss;substrat:boden;baum:laub;ring:ja;knolle:ja;milch:nein;verf:keine;wuchs:einzeln;monat:7-10', 'Häutige, sackartige Scheide (Volva); oft bei Eichen.', 'TÖDLICH GIFTIG. Verursacht die meisten tödlichen Pilzvergiftungen in Europa.'],
+      ['Amanita rubescens', 'Perlpilz', 'gestalt:hutstiel;unterseite:lamellen;sporen:weiss;hutfarbe:braun;substrat:boden;baum:laub,nadel;ring:ja;knolle:ja;milch:nein;verf:rot;wuchs:einzeln;monat:6-10', 'Fleisch und Fraßstellen röten; Ring gerieft.', 'Roh giftig; Verwechslung mit dem Pantherpilz.'],
+      ['Boletus edulis', 'Gemeiner Steinpilz', 'gestalt:hutstiel;unterseite:roehren;sporen:braun;hutfarbe:braun;substrat:boden;baum:laub,nadel;ring:nein;knolle:nein;milch:nein;verf:keine;wuchs:einzeln;monat:6-10', 'Stiel mit hellem Netz; Röhren jung weiß.'],
+      ['Imleria badia', 'Maronen-Röhrling', 'gestalt:hutstiel;unterseite:roehren;sporen:braun;hutfarbe:braun;substrat:boden;baum:nadel,laub;ring:nein;knolle:nein;milch:nein;verf:blau;wuchs:einzeln;monat:6-11', 'Röhren gelb, blauen auf Druck.'],
+      ['Neoboletus luridiformis', 'Flockenstieliger Hexen-Röhrling', 'gestalt:hutstiel;unterseite:roehren;sporen:braun;hutfarbe:braun;substrat:boden;baum:laub,nadel;ring:nein;knolle:nein;milch:nein;verf:blau;wuchs:einzeln;monat:5-10', 'Poren rot, Stiel rot beflockt; Fleisch blaut sofort stark.', 'Roh giftig.'],
+      ['Leccinum scabrum', 'Gemeiner Birkenpilz', 'gestalt:hutstiel;unterseite:roehren;sporen:braun;hutfarbe:braun;substrat:boden;baum:laub;ring:nein;knolle:nein;milch:nein;verf:keine;wuchs:einzeln;monat:6-10', 'Stiel mit dunklen Schüppchen; nur bei Birken.'],
+      ['Tylopilus felleus', 'Gallenröhrling', 'gestalt:hutstiel;unterseite:roehren;sporen:rosa;hutfarbe:braun;substrat:boden;baum:nadel;ring:nein;knolle:nein;milch:nein;verf:keine;wuchs:einzeln;monat:6-10', 'Röhren rosa, Stielnetz dunkel; sehr bitter.', 'Ungenießbar (bitter).'],
+      ['Cantharellus cibarius', 'Echter Pfifferling', 'gestalt:hutstiel;unterseite:leisten;sporen:weiss;hutfarbe:gelb;substrat:boden;baum:laub,nadel;ring:nein;knolle:nein;milch:nein;verf:keine;wuchs:einzeln;monat:6-10', 'Gegabelte, herablaufende Leisten.', 'Verwechslung mit dem Falschen Pfifferling (echte Lamellen).'],
+      ['Craterellus cornucopioides', 'Herbsttrompete', 'gestalt:becher;unterseite:glatt;sporen:weiss;hutfarbe:grau;substrat:boden;baum:laub;ring:nein;knolle:nein;verf:keine;wuchs:einzeln;monat:8-11', 'Schwarzgraue, hohle Trompeten, oft bei Buchen.'],
+      ['Hydnum repandum', 'Semmel-Stoppelpilz', 'gestalt:hutstiel;unterseite:stacheln;sporen:weiss;hutfarbe:gelb,weiss;substrat:boden;baum:laub,nadel;ring:nein;knolle:nein;milch:nein;verf:keine;wuchs:einzeln;monat:7-11', 'Brüchige Stacheln an der Unterseite.'],
+      ['Armillaria mellea', 'Honiggelber Hallimasch', 'gestalt:hutstiel;unterseite:lamellen;sporen:weiss;hutfarbe:gelb,braun;substrat:holz;baum:laub;ring:ja;knolle:nein;milch:nein;verf:keine;wuchs:bueschelig;monat:9-11', 'Massenhaft büschelig an Stümpfen; schwarze Rhizomorphen.', 'Roh giftig.'],
+      ['Hypholoma fasciculare', 'Grünblättriger Schwefelkopf', 'gestalt:hutstiel;unterseite:lamellen;sporen:schwarz;hutfarbe:gelb;substrat:holz;baum:laub,nadel;ring:nein;knolle:nein;milch:nein;verf:keine;wuchs:bueschelig;monat:1-12', 'Lamellen schwefelgelb bis grünlich; bitter.', 'Giftig.'],
+      ['Kuehneromyces mutabilis', 'Gemeines Stockschwämmchen', 'gestalt:hutstiel;unterseite:lamellen;sporen:braun;hutfarbe:braun,gelb;substrat:holz;baum:laub;ring:ja;knolle:nein;milch:nein;verf:keine;wuchs:bueschelig;monat:4-11', 'Hut zweifarbig (hygrophan); Stiel unter dem Ring geschuppt.', 'Verwechslung mit dem tödlich giftigen Gift-Häubling – nur für Erfahrene.'],
+      ['Galerina marginata', 'Gift-Häubling', 'gestalt:hutstiel;unterseite:lamellen;sporen:braun;hutfarbe:braun;substrat:holz;baum:nadel,laub;ring:ja;knolle:nein;milch:nein;verf:keine;wuchs:bueschelig,einzeln;monat:1-12', 'Stiel unter dem Ring längsfaserig, nicht geschuppt.', 'TÖDLICH GIFTIG (Amatoxine).'],
+      ['Macrolepiota procera', 'Parasol', 'gestalt:hutstiel;unterseite:lamellen;sporen:weiss;hutfarbe:braun,weiss;substrat:boden;baum:laub,nadel;ring:ja;knolle:nein;milch:nein;verf:keine;wuchs:einzeln;monat:7-10', 'Bis 30 cm Hut, Stiel genattert, Ring verschiebbar.', 'Kleine Schirmlinge (Lepiota) können tödlich giftig sein.'],
+      ['Coprinus comatus', 'Schopf-Tintling', 'gestalt:hutstiel;unterseite:lamellen;sporen:schwarz;hutfarbe:weiss;substrat:boden;ring:ja;knolle:nein;milch:nein;verf:keine;wuchs:einzeln;monat:5-11', 'Walzenförmiger, schuppiger Hut; zerfließt schwarz. Wiesen, Wegränder.'],
+      ['Clitocybe nebularis', 'Nebelkappe', 'gestalt:hutstiel;unterseite:lamellen;sporen:weiss;hutfarbe:grau;substrat:boden;baum:laub,nadel;ring:nein;knolle:nein;milch:nein;verf:keine;wuchs:einzeln;monat:9-11', 'Oft in Reihen oder Hexenringen; aufdringlicher Geruch.', 'Unverträglich.'],
+      ['Lepista nuda', 'Violetter Rötelritterling', 'gestalt:hutstiel;unterseite:lamellen;sporen:rosa;hutfarbe:violett;substrat:boden;baum:laub,nadel;ring:nein;knolle:nein;milch:nein;verf:keine;wuchs:einzeln;monat:9-12', 'Ganzer Pilz violett, später ausblassend.', 'Roh giftig; Verwechslung mit violetten Schleierlingen.'],
+      ['Russula emetica', 'Kirschroter Speitäubling', 'gestalt:hutstiel;unterseite:lamellen;sporen:weiss;hutfarbe:rot;substrat:boden;baum:nadel;ring:nein;knolle:nein;milch:nein;verf:keine;wuchs:einzeln;monat:7-10', 'Fleisch brüchig, Geschmack sehr scharf.', 'Giftig.'],
+      ['Lactarius deliciosus', 'Edel-Reizker', 'gestalt:hutstiel;unterseite:lamellen;sporen:weiss;hutfarbe:gelb;substrat:boden;baum:nadel;ring:nein;knolle:nein;milch:ja;verf:gruen;wuchs:einzeln;monat:8-10', 'Karottenrote Milch; grünt an Druckstellen. Bei Kiefern.'],
+      ['Fomes fomentarius', 'Zunderschwamm', 'gestalt:konsole;unterseite:poren;hutfarbe:grau;substrat:holz;baum:laub;wuchs:einzeln;monat:1-12', 'Hufförmig, mehrjährig, an Buche und Birke.'],
+      ['Fomitopsis pinicola', 'Rotrandiger Baumschwamm', 'gestalt:konsole;unterseite:poren;hutfarbe:braun,rot;substrat:holz;baum:nadel,laub;wuchs:einzeln;monat:1-12', 'Harzig glänzender, roter Rand.'],
+      ['Trametes versicolor', 'Schmetterlings-Tramete', 'gestalt:konsole;unterseite:poren;hutfarbe:braun,grau;substrat:holz;baum:laub;wuchs:bueschelig;monat:1-12', 'Dünn, samtig, bunt gezont.'],
+      ['Laetiporus sulphureus', 'Schwefelporling', 'gestalt:konsole;unterseite:poren;hutfarbe:gelb;substrat:holz;baum:laub;wuchs:bueschelig;monat:5-9', 'Leuchtend gelb-orange Konsolen, v. a. an Eiche, Weide, Robinie.', 'Roh giftig.'],
+      ['Pleurotus ostreatus', 'Austern-Seitling', 'gestalt:konsole;unterseite:lamellen;sporen:weiss;hutfarbe:grau,braun;substrat:holz;baum:laub;wuchs:bueschelig;monat:10-3', 'Muschelförmig, Lamellen herablaufend; v. a. im Winter.'],
+      ['Flammulina velutipes', 'Gemeiner Samtfußrübling', 'gestalt:hutstiel;unterseite:lamellen;sporen:weiss;hutfarbe:gelb;substrat:holz;baum:laub;ring:nein;knolle:nein;milch:nein;verf:keine;wuchs:bueschelig;monat:10-3', 'Stiel samtig dunkelbraun; Winterpilz, verträgt Frost.'],
+      ['Mucidula mucida', 'Buchen-Schleimrübling', 'gestalt:hutstiel;unterseite:lamellen;sporen:weiss;hutfarbe:weiss;substrat:holz;baum:laub;ring:ja;knolle:nein;milch:nein;verf:keine;wuchs:bueschelig;monat:8-11', 'Porzellanweiß, schleimig, an Buchenästen.'],
+      ['Auricularia auricula-judae', 'Judasohr', 'gestalt:gallert;unterseite:glatt;hutfarbe:braun;substrat:holz;baum:laub;wuchs:bueschelig;monat:1-12', 'Ohrförmig, gallertig, v. a. an Holunder.'],
+      ['Sparassis crispa', 'Krause Glucke', 'gestalt:koralle;unterseite:glatt;hutfarbe:gelb,weiss;substrat:holz;baum:nadel;wuchs:einzeln;monat:8-11', 'Badeschwammartig, am Grund von Kiefern.'],
+      ['Lycoperdon perlatum', 'Flaschen-Stäubling', 'gestalt:kugel;unterseite:glatt;hutfarbe:weiss;substrat:boden;baum:laub,nadel;wuchs:einzeln;monat:7-10', 'Mit abwischbaren Stacheln; später Öffnung am Scheitel.', 'Immer längs durchschneiden: Ein junger Knollenblätterpilz zeigt im Schnitt Hut und Stiel.'],
+      ['Scleroderma citrinum', 'Dickschaliger Kartoffelbovist', 'gestalt:kugel;unterseite:glatt;hutfarbe:gelb,braun;substrat:boden;baum:laub,nadel;wuchs:einzeln;monat:7-10', 'Dicke, rissige Haut; innen früh schwarzviolett.', 'Giftig.'],
+      ['Phallus impudicus', 'Gemeine Stinkmorchel', 'gestalt:hexenei;unterseite:glatt;hutfarbe:weiss,gruen;substrat:boden;baum:laub,nadel;wuchs:einzeln;monat:6-10', 'Aasgeruch; olivgrüne Sporenmasse auf dem Kopf.'],
+      ['Morchella esculenta', 'Speise-Morchel', 'gestalt:morchel;unterseite:glatt;hutfarbe:gelb,braun;substrat:boden;baum:laub;wuchs:einzeln;monat:3-5', 'Hut wabig, innen hohl; Auwald, bei Eschen.', 'Roh giftig; Verwechslung mit Lorcheln.'],
+      ['Gyromitra esculenta', 'Frühjahrs-Lorchel', 'gestalt:morchel;unterseite:glatt;hutfarbe:braun;substrat:boden;baum:nadel;wuchs:einzeln;monat:3-5', 'Hut hirnartig gewunden, gekammert.', 'TÖDLICH GIFTIG (Gyromitrin).'],
+      ['Aleuria aurantia', 'Orangeroter Becherling', 'gestalt:becher;unterseite:glatt;hutfarbe:gelb;substrat:boden;wuchs:einzeln;monat:8-11', 'Leuchtend orange Schalen auf nacktem Boden, Wegrändern.']
+    ]
+  },
+  tiere: {
+    titel: 'Tiere', gruppe: '',
+    merkmale: [
+      { id: 'klasse', frage: 'Tiergruppe', werte: [['saeuger', 'Säugetier'], ['vogel', 'Vogel'], ['amphibie', 'Amphibie'], ['reptil', 'Reptil'], ['insekt', 'Insekt'], ['spinne', 'Spinnentier'], ['schnecke', 'Schnecke']] },
+      { id: 'groesse', frage: 'Größe (Körperlänge)', werte: [['winzig', 'unter 1 cm'], ['klein', '1–5 cm'], ['mittel', '5–30 cm'], ['gross', '30–100 cm'], ['riesig', 'über 1 m']] },
+      { id: 'farbe', frage: 'Auffällige Farben', werte: [['braun', 'braun'], ['grau', 'grau'], ['schwarz', 'schwarz'], ['weiss', 'weiß'], ['rot', 'rot / orange'], ['gelb', 'gelb'], ['gruen', 'grün'], ['blau', 'blau']] },
+      { id: 'raum', frage: 'Wo gesehen', werte: [['wald', 'im Wald'], ['wasser', 'am / im Wasser'], ['offen', 'Wiese, Lichtung, Rand'], ['totholz', 'an Totholz / Baumstamm']] },
+      { id: 'monat', frage: 'Beobachtungsmonat', werte: MONATE.map((m, i) => [String(i + 1), m]) }
+    ],
+    arten: [
+      ['Capreolus capreolus', 'Reh', 'klasse:saeuger;groesse:gross,riesig;farbe:braun,grau;raum:wald,offen;monat:1-12', 'Weißer „Spiegel“ am Hinterteil; Bock mit kleinem Geweih.'],
+      ['Cervus elaphus', 'Rothirsch', 'klasse:saeuger;groesse:riesig;farbe:braun;raum:wald;monat:1-12', 'Deutlich größer als das Reh; Brunft im Herbst.'],
+      ['Sus scrofa', 'Wildschwein', 'klasse:saeuger;groesse:riesig;farbe:schwarz,braun,grau;raum:wald;monat:1-12', 'Wühlspuren, Suhlen; Frischlinge gestreift.'],
+      ['Vulpes vulpes', 'Rotfuchs', 'klasse:saeuger;groesse:gross;farbe:rot,weiss;raum:wald,offen;monat:1-12', 'Buschiger Schwanz mit weißer Spitze.'],
+      ['Meles meles', 'Europäischer Dachs', 'klasse:saeuger;groesse:gross;farbe:grau,schwarz,weiss;raum:wald;monat:1-12', 'Schwarz-weiß gestreifter Kopf; große Baue.'],
+      ['Sciurus vulgaris', 'Eichhörnchen', 'klasse:saeuger;groesse:mittel;farbe:rot,braun,schwarz;raum:wald;monat:1-12', 'Fraßspuren an Zapfen und Nüssen.'],
+      ['Erinaceus europaeus', 'Braunbrustigel', 'klasse:saeuger;groesse:mittel;farbe:braun;raum:offen,wald;monat:4-10', 'Im Osten Österreichs auch der Nördliche Weißbrustigel (E. roumanicus).'],
+      ['Lepus europaeus', 'Feldhase', 'klasse:saeuger;groesse:mittel,gross;farbe:braun;raum:offen;monat:1-12', 'Lange Ohren mit schwarzer Spitze.'],
+      ['Dendrocopos major', 'Buntspecht', 'klasse:vogel;groesse:mittel;farbe:schwarz,weiss,rot;raum:wald,totholz;monat:1-12', 'Trommelt im Frühjahr; roter Unterschwanz.'],
+      ['Dryocopus martius', 'Schwarzspecht', 'klasse:vogel;groesse:gross;farbe:schwarz,rot;raum:wald,totholz;monat:1-12', 'Krähengroß, ganz schwarz mit roter Kappe; Höhlen in Buchen.'],
+      ['Picus viridis', 'Grünspecht', 'klasse:vogel;groesse:gross,mittel;farbe:gruen,rot;raum:offen,wald;monat:1-12', 'Lachender Ruf; sucht Ameisen am Boden.'],
+      ['Erithacus rubecula', 'Rotkehlchen', 'klasse:vogel;groesse:mittel;farbe:braun,rot;raum:wald;monat:1-12', 'Orangerote Kehle und Brust.'],
+      ['Parus major', 'Kohlmeise', 'klasse:vogel;groesse:mittel;farbe:gelb,schwarz,gruen;raum:wald,offen;monat:1-12', 'Schwarzer Mittelstreif auf gelber Brust.'],
+      ['Cyanistes caeruleus', 'Blaumeise', 'klasse:vogel;groesse:mittel;farbe:blau,gelb;raum:wald,offen;monat:1-12', 'Blaue Kappe, gelbe Brust.'],
+      ['Fringilla coelebs', 'Buchfink', 'klasse:vogel;groesse:mittel;farbe:braun,rot,grau;raum:wald;monat:1-12', 'Weiße Flügelbinden.'],
+      ['Turdus merula', 'Amsel', 'klasse:vogel;groesse:mittel;farbe:schwarz,braun;raum:wald,offen;monat:1-12', 'Männchen schwarz mit gelbem Schnabel.'],
+      ['Garrulus glandarius', 'Eichelhäher', 'klasse:vogel;groesse:gross;farbe:braun,blau;raum:wald;monat:1-12', 'Blau-schwarz gebänderte Flügelfedern; Warnruf.'],
+      ['Sitta europaea', 'Kleiber', 'klasse:vogel;groesse:mittel;farbe:grau,blau,rot;raum:wald,totholz;monat:1-12', 'Klettert kopfüber stammabwärts.'],
+      ['Troglodytes troglodytes', 'Zaunkönig', 'klasse:vogel;groesse:mittel;farbe:braun;raum:wald;monat:1-12', 'Winzig, Schwanz gestelzt; sehr laut.'],
+      ['Buteo buteo', 'Mäusebussard', 'klasse:vogel;groesse:gross;farbe:braun,weiss;raum:offen,wald;monat:1-12', 'Kreist über Lichtungen; miauender Ruf.'],
+      ['Strix aluco', 'Waldkauz', 'klasse:vogel;groesse:gross;farbe:braun,grau;raum:wald;monat:1-12', 'Nachtaktiv; „Hu-hu-huu“-Ruf.'],
+      ['Columba palumbus', 'Ringeltaube', 'klasse:vogel;groesse:gross;farbe:grau,weiss;raum:wald,offen;monat:1-12', 'Weißer Halsfleck.'],
+      ['Bufo bufo', 'Erdkröte', 'klasse:amphibie;groesse:mittel;farbe:braun;raum:wald,wasser;monat:3-10', 'Warzige Haut; wandert im Frühjahr zum Laichgewässer.', 'Hautsekret reizend – Hände waschen.'],
+      ['Rana temporaria', 'Grasfrosch', 'klasse:amphibie;groesse:mittel;farbe:braun;raum:wald,wasser;monat:2-10', 'Dunkler Schläfenfleck; laicht sehr früh.'],
+      ['Salamandra salamandra', 'Feuersalamander', 'klasse:amphibie;groesse:mittel;farbe:schwarz,gelb;raum:wald;monat:3-10', 'Nach Regen aktiv; Larven in Quellbächen.', 'Hautgift; nicht anfassen. Durch den Pilz Bsal gefährdet – Funde melden.'],
+      ['Ichthyosaura alpestris', 'Bergmolch', 'klasse:amphibie;groesse:mittel;farbe:blau,rot;raum:wasser,wald;monat:3-10', 'Bauch ungefleckt orange.'],
+      ['Lissotriton vulgaris', 'Teichmolch', 'klasse:amphibie;groesse:mittel;farbe:braun,rot;raum:wasser;monat:3-10', 'Bauch gefleckt; Männchen mit Wellenkamm.'],
+      ['Bombina variegata', 'Gelbbauchunke', 'klasse:amphibie;groesse:klein;farbe:grau,gelb;raum:wasser;monat:4-9', 'Bauch gelb-schwarz; laicht in Pfützen und Fahrspuren.', 'FFH-Art (Anhang II und IV).'],
+      ['Anguis fragilis', 'Blindschleiche', 'klasse:reptil;groesse:gross;farbe:braun,grau;raum:wald,offen;monat:3-10', 'Beinlose Echse, keine Schlange; Augenlider beweglich.'],
+      ['Lacerta agilis', 'Zauneidechse', 'klasse:reptil;groesse:mittel;farbe:braun,gruen;raum:offen;monat:4-9', 'Männchen zur Paarungszeit grün.', 'FFH Anhang IV.'],
+      ['Natrix natrix', 'Ringelnatter', 'klasse:reptil;groesse:gross,riesig;farbe:grau,schwarz,gelb;raum:wasser;monat:4-10', 'Gelbe Halbmondflecken am Hinterkopf; ungiftig.'],
+      ['Zamenis longissimus', 'Äskulapnatter', 'klasse:reptil;groesse:riesig;farbe:braun;raum:wald,offen;monat:4-9', 'Längste Schlange Österreichs; klettert; ungiftig.', 'FFH Anhang IV.'],
+      ['Lucanus cervus', 'Hirschkäfer', 'klasse:insekt;groesse:klein,mittel;farbe:braun,schwarz;raum:totholz,wald;monat:5-7', 'Männchen mit geweihartigen Oberkiefern; Larven in morschem Eichenholz.', 'FFH Anhang II.'],
+      ['Anoplotrupes stercorosus', 'Waldmistkäfer', 'klasse:insekt;groesse:klein;farbe:blau,schwarz;raum:wald;monat:4-10', 'Unterseite metallisch blau.'],
+      ['Pyrrhocoris apterus', 'Gemeine Feuerwanze', 'klasse:insekt;groesse:klein;farbe:rot,schwarz;raum:offen;monat:3-10', 'Oft in Gruppen am Fuß von Linden.'],
+      ['Aglais io', 'Tagpfauenauge', 'klasse:insekt;groesse:mittel;farbe:rot,blau,schwarz;raum:offen;monat:3-10', 'Vier Augenflecken; Raupen an Brennnessel.'],
+      ['Gonepteryx rhamni', 'Zitronenfalter', 'klasse:insekt;groesse:mittel;farbe:gelb,gruen;raum:wald,offen;monat:2-10', 'Fliegt als einer der ersten im Jahr; Raupe an Faulbaum.'],
+      ['Argynnis paphia', 'Kaisermantel', 'klasse:insekt;groesse:mittel;farbe:rot,schwarz;raum:wald,offen;monat:6-8', 'Großer orange Falter auf Waldlichtungen.'],
+      ['Aeshna cyanea', 'Blaugrüne Mosaikjungfer', 'klasse:insekt;groesse:mittel;farbe:blau,gruen,schwarz;raum:wasser,wald;monat:6-10', 'Patrouilliert an Waldtümpeln.'],
+      ['Coenagrion puella', 'Hufeisen-Azurjungfer', 'klasse:insekt;groesse:klein;farbe:blau,schwarz;raum:wasser;monat:5-8', 'Kleinlibelle; hufeisenförmige Zeichnung.'],
+      ['Formica rufa', 'Rote Waldameise', 'klasse:insekt;groesse:winzig;farbe:rot,schwarz;raum:wald;monat:3-10', 'Große Nadelhügel.', 'Geschützt; Nester nicht stören.'],
+      ['Vespa crabro', 'Hornisse', 'klasse:insekt;groesse:klein;farbe:braun,gelb;raum:wald,totholz;monat:4-10', 'Nester in Baumhöhlen; friedlich, wenn ungestört.'],
+      ['Araneus diadematus', 'Gartenkreuzspinne', 'klasse:spinne;groesse:klein;farbe:braun,weiss;raum:wald,offen;monat:6-10', 'Weißes Kreuz auf dem Hinterleib; Radnetz.'],
+      ['Helix pomatia', 'Weinbergschnecke', 'klasse:schnecke;groesse:klein,mittel;farbe:braun;raum:wald,offen;monat:4-10', 'Gehäuse 3–5 cm.', 'Geschützt (FFH Anhang V, Landesrecht).'],
+      ['Arion vulgaris', 'Spanische Wegschnecke', 'klasse:schnecke;groesse:mittel;farbe:rot,braun;raum:offen,wald;monat:4-10', 'Nacktschnecke; invasiv.'],
+      ['Limax maximus', 'Großer Schnegel', 'klasse:schnecke;groesse:mittel;farbe:grau,schwarz;raum:wald;monat:4-10', 'Gefleckte Nacktschnecke; frisst andere Schnecken.']
+    ]
+  }
+};
+/* Tiergruppe → Artengruppe des Archivs */
+const KLASSE_GRUPPE = { saeuger: 'saeuger', vogel: 'voegel', amphibie: 'herpeto', reptil: 'herpeto', insekt: 'insekten', spinne: 'spinnen', schnecke: 'weichtiere' };
+
+/* Merkmalstexte einlesen */
+function monateAus(t) {
+  const erg = new Set();
+  for (const teil of t.split(',')) {
+    const [a, b] = teil.split('-').map(Number);
+    if (!b) { erg.add(a); continue; }
+    for (let m = a; ; m = m % 12 + 1) { erg.add(m); if (m === b) break; }
+  }
+  return [...erg].map(String);
+}
+for (const [mid, m] of Object.entries(MATRIX)) {
+  m.arten = m.arten.map(([wiss, deutsch, text, hinweis = '', warnung = '']) => {
+    const merk = {};
+    for (const teil of text.split(';')) {
+      const [k, v] = teil.split(':');
+      merk[k] = k === 'monat' ? monateAus(v) : v.split(',');
+    }
+    if (mid === 'pilze' && merk.gestalt && !merk.gestalt.includes('hutstiel')) for (const k of ['ring', 'knolle', 'milch']) if (!merk[k]) merk[k] = ['nein'];
+    return { wiss, deutsch, merk, hinweis, warnung, matrix: mid };
+  });
+}
+
+/* =====================================================================
+   Merkmalsfilter (Mehrfachzugangs-Schlüssel)
+   – Merkmale in beliebiger Reihenfolge wählen; mehrere Werte je Merkmal = „oder“
+   – Arten ohne Angabe zu einem Merkmal bleiben im Rennen (unbekannt ≠ falsch)
+   – Toleranz: Arten mit einer Abweichung werden getrennt angezeigt
+   – Vorschlag: das Merkmal, das die verbleibenden Arten am besten trennt
+   – Ortsbezug: GBIF-Nachweise im Umkreis des Grundstücks
+   ===================================================================== */
+const MF = { matrix: 'gehoelze', wahl: {}, toleranz: true, offen: null, mehr: 24 };
+
+/* ---------- Kleine Zeichnungen für Merkmalswerte ---------- */
+const FARBEN_TIER = { braun: '#8a5a3a', grau: '#9a9a9a', schwarz: '#2a2a2a', weiss: '#f4f4f0', rot: '#d9622b', gelb: '#e8c030', gruen: '#5aa04a', blau: '#3d7fbf' };
+const FARBEN_BLUETE = { weiss: '#f7f5ee', gelb: '#f0c419', rot: '#d6457a', blau: '#6a5acd', gruen: '#9ab86a', keine: 'none' };
+const farbFeld = c => `<circle cx="60" cy="45" r="28" fill="${c}" stroke="#888" stroke-width="1"/>`;
+function bluete(n, farbe = '#f7f5ee') {
+  let g = '';
+  for (let k = 0; k < n; k++) { const a = k * 360 / n; g += `<ellipse cx="60" cy="27" rx="${n > 6 ? 5 : 8}" ry="17" fill="${farbe}" stroke="#777" stroke-width=".8" transform="rotate(${a} 60 45)"/>`; }
+  return g + '<circle cx="60" cy="45" r="7" fill="#e8b830" stroke="#9a7a20"/>';
+}
+const BLUETEN_BILD = {
+  r4: () => bluete(4), r5: () => bluete(5), r6: () => bluete(8),
+  lippe: () => '<path d="M40 50 Q36 22 62 18 Q74 22 70 40Z" fill="#b48ad8" stroke="#6a4a8a"/><path d="M44 52 Q60 50 86 66 Q70 76 50 64Z" fill="#c9a6e6" stroke="#6a4a8a"/><path d="M30 58 L48 52" stroke="#5a8a3a" stroke-width="3"/>',
+  schmetterling: () => '<path d="M46 20 Q86 14 88 50 Q70 40 50 44Z" fill="#c05a9a" stroke="#6a2a5a"/><path d="M50 44 Q66 42 80 60 Q62 66 48 54Z" fill="#8a5ac0" stroke="#4a2a6a"/><path d="M30 52 L50 48" stroke="#5a8a3a" stroke-width="3"/>',
+  glocke: () => '<path d="M60 8 L60 22" stroke="#5a8a3a" stroke-width="2"/><path d="M44 30 Q60 18 76 30 L82 66 Q72 60 66 68 Q60 60 54 68 Q48 60 38 66Z" fill="#f7f5ee" stroke="#777"/>',
+  sporn: () => '<path d="M30 46 Q50 20 80 34 Q92 40 104 30 Q96 46 82 50 Q60 70 30 46Z" fill="#f0c419" stroke="#9a7a10"/><circle cx="40" cy="44" r="3" fill="#c05a2a"/>',
+  koepfchen: () => { let g = ''; for (let k = 0; k < 13; k++) g += `<ellipse cx="60" cy="22" rx="4" ry="14" fill="#f0c419" stroke="#9a7a10" stroke-width=".6" transform="rotate(${k * 27.7} 60 45)"/>`; return g + '<circle cx="60" cy="45" r="12" fill="#c98a20" stroke="#7a5010"/>'; },
+  dolde: () => { let g = ''; for (let k = 0; k < 9; k++) { const x = 22 + k * 9.5, y = 30 + Math.abs(k - 4) * 3; g += `<line x1="60" y1="80" x2="${x}" y2="${y}" stroke="#5a8a3a" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="4" fill="#f7f5ee" stroke="#888"/>`; } return g; },
+  aehre: () => { let g = '<line x1="60" y1="86" x2="60" y2="8" stroke="#5a8a3a" stroke-width="2"/>'; for (let y = 12; y < 70; y += 6) g += `<circle cx="${60 + (y % 12 ? 5 : -5)}" cy="${y}" r="4" fill="#d6457a" stroke="#8a2a4a" stroke-width=".6"/>`; return g; },
+  kolben: () => '<path d="M60 86 L60 60" stroke="#5a8a3a" stroke-width="3"/><path d="M60 62 Q30 40 50 6 Q70 30 72 60Z" fill="#b8d08a" stroke="#5a7a3a"/><rect x="57" y="22" width="6" height="34" rx="3" fill="#7a3a6a"/>',
+  keine: () => '<path d="M60 86 Q58 50 64 8" stroke="#3e6b35" stroke-width="2" fill="none"/>' + Array.from({ length: 11 }, (_, k) => { const y = 78 - k * 6.5, l = 30 * Math.sin(Math.PI * (k + 1) / 12); return `<path d="M60 ${y} q-${l * 0.5} -6 -${l} -2 M61 ${y} q${l * 0.5} -6 ${l} -2" stroke="#5f9f4f" stroke-width="4" stroke-linecap="round" fill="none"/>`; }).join('')
+};
+const rosette = () => { let g = ''; for (let k = 0; k < 7; k++) g += blaettchen(60, 70, -80 + k * 26.6, 0.38, { form: 'lanzett', breite: 14 }); return g + '<ellipse cx="60" cy="72" rx="30" ry="4" fill="#8a6a4a" opacity=".3"/>'; };
+const quirlBild = () => { let g = '<line class="stiel" x1="60" y1="88" x2="60" y2="6"/>'; for (const y of [70, 40]) for (let k = 0; k < 6; k++) g += blaettchen(60, y, -90 + k * 36 - 0, 0.28, { form: 'lanzett', breite: 14 }); return g; };
+function merkmalBild(mid, merkmal, wert) {
+  try {
+    if (mid === 'gehoelze') {
+      if (merkmal === 'blatt') return { nadel: () => nadelScheide(2, 60), einfach: () => sp('eifoermig', { rand: 'gesaegt' }), gelappt: () => sp('eifoermig', { rand: 'gelappt', breite: 24 }), hand: () => ahorn({ spitz: true }), gefiedert: () => gefiedert({ paare: 4 }), gefingert: () => gefingert(5) }[wert]?.();
+      if (merkmal === 'nadel') return { buendel: nadelBuendel, scheide2: () => nadelScheide(2, 60), scheide5: () => nadelScheide(5, 58), vierkant: nadelVierkant, flach: () => nadelFlach({}), quirl3: nadelQuirl }[wert]?.();
+      if (merkmal === 'stellung') return zweig(wert === 'gegen');
+      if (merkmal === 'rand') return sp('eifoermig', { rand: { ganz: 'glatt', gewellt: 'gewellt', gesaegt: 'gesaegt', doppelt: 'doppelt', grob: 'stachel' }[wert], zaehne: wert === 'grob' ? 8 : 14, breite: 24 });
+      if (merkmal === 'form') return sp({ rund: 'rund', eifoermig: 'eifoermig', elliptisch: 'oval', lanzett: 'lanzett', herz: 'herz', raute: 'raute' }[wert], { breite: wert === 'lanzett' ? 10 : 24 });
+      if (merkmal === 'grund') return sp('eifoermig', { asym: wert === 'asym' ? 0.16 : 0, breite: 24 });
+    }
+    if (mid === 'kraeuter') {
+      if (merkmal === 'farbe') return wert === 'keine' ? BLUETEN_BILD.keine() : bluete(5, FARBEN_BLUETE[wert]);
+      if (merkmal === 'bluete') return BLUETEN_BILD[wert]?.();
+      if (merkmal === 'stellung') return wert === 'grund' ? rosette() : wert === 'quirl' ? quirlBild() : zweig(wert === 'gegen');
+      if (merkmal === 'blatt') return { ganz: () => sp('eifoermig', {}), geteilt: () => gefiedert({ paare: 3, s: 0.32 }), dreizaehlig: () => blaettchen(60, 70, -50, 0.45, { form: 'herz', ohneAdern: true }) + blaettchen(60, 70, 50, 0.45, { form: 'herz', ohneAdern: true }) + blaettchen(60, 70, 0, 0.45, { form: 'herz', ohneAdern: true }), wedel: BLUETEN_BILD.keine }[wert]?.();
+    }
+    if (mid === 'pilze') {
+      if (merkmal === 'gestalt') return { hutstiel: () => pilz(), konsole, kugel: () => kugelPilz(), koralle, gallert, becher: () => becher(), morchel, hexenei }[wert]?.();
+      if (merkmal === 'unterseite') return wert === 'glatt' ? becher() : unterseite(wert);
+      if (merkmal === 'sporen') return sporenAbdruck({ weiss: '#f4f1e8', rosa: '#d98d8a', braun: '#9a5a26', schwarz: '#3b2530' }[wert]) + (wert === 'weiss' ? '<rect x="8" y="8" width="52" height="74" fill="#2b2b2b" opacity=".85"/>' + sporenAbdruck('#f4f1e8').replace(/<rect[^>]*>/, '') : '');
+      if (merkmal === 'hutfarbe') return hut(60, 56, 40, 22, 'hut') .replace('class="hut"', `class="hut" style="fill:${{ weiss: '#f1ece0', gelb: '#e8a23a', rot: '#d1403a', braun: '#8a5a3a', grau: '#5a5a5a', gruen: '#9aa86a', violett: '#8a6ab8' }[wert]}"`);
+      if (merkmal === 'ring') return stielP(60, 30, 7, 52) + hut(60, 30, 34, 14) + (wert === 'ja' ? '<path class="ring" d="M48 44 Q60 56 72 44 L70 50 Q60 58 50 50Z"/>' : '');
+      if (merkmal === 'knolle') return stielP(60, 30, 7, 46) + hut(60, 30, 34, 14) + (wert === 'ja' ? '<path class="volva" d="M46 70 Q44 88 60 88 Q76 88 74 70 Q66 78 60 76 Q54 78 46 70Z"/>' : '');
+      if (merkmal === 'milch') return milch(wert === 'ja');
+      if (merkmal === 'verf') return wert === 'keine' ? stielP(60, 34, 8, 46) + hut(60, 34, 34, 14) : stielP(60, 34, 8, 46) + hut(60, 34, 34, 14) + `<path d="M54 50 L66 50 L65 72 L55 72Z" fill="${{ blau: '#2f5fbf', rot: '#c0505a', gruen: '#5a9a5a' }[wert]}" opacity=".85"/>`;
+      if (merkmal === 'wuchs') return wert === 'bueschelig' ? buescheligHolz() : pilz();
+      if (merkmal === 'substrat') return wert === 'holz' ? buescheligHolz() : pilz('<rect x="0" y="80" width="120" height="10" fill="#6e5a3a" opacity=".5"/>');
+    }
+    if (mid === 'tiere') {
+      if (merkmal === 'klasse') return { saeuger: fell, vogel: feder, amphibie: amphibienhaut, reptil: schuppen, insekt: kaefer, spinne, schnecke }[wert]?.();
+      if (merkmal === 'farbe') return farbFeld(FARBEN_TIER[wert]);
+    }
+  } catch (e) { console.warn('Merkmalsbild', mid, merkmal, wert, e); }
+  return '';
+}
+
+/* ---------- Bewertung ---------- */
+function mfBewerten(matrixId, wahl) {
+  const m = MATRIX[matrixId];
+  const aktiv = Object.entries(wahl).filter(([, w]) => w.size);
+  return m.arten.map(a => {
+    let treffer = 0, abweichung = [], unbekannt = 0;
+    for (const [mid, werte] of aktiv) {
+      const v = a.merk[mid];
+      if (!v) { unbekannt++; continue; }
+      if (v.some(x => werte.has(x))) treffer++; else abweichung.push(mid);
+    }
+    return { art: a, treffer, abweichung, unbekannt };
+  });
+}
+/* Wie leicht ein Merkmal im Gelände verfügbar ist (dämpft den Vorschlag) */
+const MERKMAL_GEWICHT = { frucht: 0.55, rinde: 0.7, grund: 0.8, dornen: 0.9, sporen: 0.5, milch: 0.75, verf: 0.8, knolle: 0.85, ring: 0.9, monat: 0.6, groesse: 0.8, farbe: 0.6 };
+/* Trennschärfe: Entropie der Werteverteilung unter den passenden Arten × Anteil mit Angabe */
+function trennschaerfstes(matrixId, kandidaten, wahl) {
+  const m = MATRIX[matrixId];
+  let bestes = null;
+  for (const mk of m.merkmale) {
+    if (wahl[mk.id]?.size) continue;
+    const zaehl = {}; let mitAngabe = 0;
+    for (const k of kandidaten) { const v = k.art.merk[mk.id]; if (!v) continue; mitAngabe++; for (const x of v) zaehl[x] = (zaehl[x] || 0) + 1 / v.length; }
+    if (mitAngabe < 2) continue;
+    const H = -Object.values(zaehl).reduce((s, c) => s + (c / mitAngabe) * Math.log2(c / mitAngabe), 0);
+    const wert = H * (mitAngabe / kandidaten.length) * (MERKMAL_GEWICHT[mk.id] ?? 1);
+    if (wert > 0.01 && (!bestes || wert > bestes.wert)) bestes = { mk, wert };
+  }
+  return bestes;
+}
+
+/* ---------- Ortsbezug (GBIF) ---------- */
+const ORT = { status: '', arten: null, radius: 0, schluessel: null };
+function grundstueckMitte() {
+  const g = D.flaechen.find(f => f.typ === 'grenze' && f.geom?.type === 'Polygon');
+  if (g) { const b = L.polygon(g.geom.coords).getBounds().getCenter(); return [b.lat, b.lng]; }
+  if (D.einstellungen.zentrum) return D.einstellungen.zentrum;
+  return null;
+}
+async function gbifSchluesselLaden(arten) {
+  const cache = (await dbLesen('zugriffe', 'gbifSchluessel').catch(() => null)) || {};
+  const fehlend = arten.filter(a => !(a.wiss in cache));
+  let i = 0;
+  const arbeiter = async () => {
+    while (i < fehlend.length) {
+      const a = fehlend[i++];
+      try { const r = await fetch(`${GBIF}/species/match?name=${encodeURIComponent(a.wiss)}&strict=false`).then(x => x.json()); cache[a.wiss] = r.speciesKey || r.usageKey || null; }
+      catch (e) { /* später erneut versuchen */ }
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, arbeiter));
+  if (fehlend.length) await dbSchreiben('zugriffe', 'gbifSchluessel', cache);
+  return cache;
+}
+async function ortsbezugLaden(radiusKm, neuZeichnen) {
+  const mitte = grundstueckMitte();
+  if (!mitte || !radiusKm) { ORT.arten = null; ORT.radius = 0; ORT.status = ''; neuZeichnen(); return; }
+  const schl = `${mitte[0].toFixed(3)},${mitte[1].toFixed(3)},${radiusKm}`;
+  ORT.radius = radiusKm;
+  const gespeichert = await dbLesen('zugriffe', 'gbifUmkreis').catch(() => null);
+  const frisch = gespeichert && gespeichert.schluessel === schl && (Date.now() - gespeichert.zeit) < 30 * 864e5;
+  try {
+    ORT.status = 'Lade GBIF-Nachweise im Umkreis …'; neuZeichnen();
+    let arten = frisch ? gespeichert.arten : null;
+    if (!arten) {
+      const dLat = radiusKm / 111.32, dLng = radiusKm / (111.32 * Math.cos(rad(mitte[0])));
+      const url = `${GBIF}/occurrence/search?decimalLatitude=${(mitte[0] - dLat).toFixed(4)},${(mitte[0] + dLat).toFixed(4)}&decimalLongitude=${(mitte[1] - dLng).toFixed(4)},${(mitte[1] + dLng).toFixed(4)}&occurrenceStatus=PRESENT&facet=speciesKey&facetLimit=10000&limit=0`;
+      const r = await fetch(url).then(x => x.json());
+      arten = {}; for (const c of (r.facets?.[0]?.counts || [])) arten[c.name] = c.count;
+      await dbSchreiben('zugriffe', 'gbifUmkreis', { schluessel: schl, zeit: Date.now(), arten, gesamt: r.count });
+    }
+    ORT.schluessel = await gbifSchluesselLaden(Object.values(MATRIX).flatMap(m => m.arten));
+    ORT.arten = arten;
+    ORT.status = `${Object.keys(arten).length.toLocaleString('de-AT')} Arten mit GBIF-Nachweisen im Umkreis von ${radiusKm} km${frisch ? ' (zwischengespeichert)' : ''}`;
+  } catch (e) { ORT.arten = null; ORT.status = 'GBIF nicht erreichbar – Ortsbezug derzeit aus.'; }
+  neuZeichnen();
+}
+const ortNachweise = a => { if (!ORT.arten || !ORT.schluessel) return null; const k = ORT.schluessel[a.wiss]; return k ? (ORT.arten[k] || 0) : null; };
+const imArchiv = a => D.taxa.find(t => t.wiss.toLowerCase() === a.wiss.toLowerCase());
+const archivBeobachtet = a => { const t = imArchiv(a); return t ? D.beobachtungen.filter(b => b.taxonId === t.id).length : 0; };
+
+/* ---------- Vorschaubilder (iNaturalist, gedrosselt) ---------- */
+const VORSCHAU = new Map(); let vorschauKette = Promise.resolve();
+function inatVorschau(name) {
+  if (VORSCHAU.has(name)) return VORSCHAU.get(name);
+  const p = (vorschauKette = vorschauKette.then(() => new Promise(r => setTimeout(r, 350)))).then(async () => {
+    const a = await fetch(`https://api.inaturalist.org/v1/taxa/autocomplete?q=${encodeURIComponent(name)}&per_page=3&locale=de`).then(r => r.json());
+    const t = (a.results || []).find(x => x.name.toLowerCase() === name.toLowerCase()) || (a.results || [])[0];
+    const f = t?.default_photo;
+    return f && f.license_code ? { url: f.square_url?.replace('square', 'small') || f.url, zuschreibung: f.attribution } : null;
+  }).catch(() => { VORSCHAU.delete(name); return null; });
+  VORSCHAU.set(name, p); return p;
+}
+const vorschauBeobachter = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; vorschauBeobachter.unobserve(e.target);
+  inatVorschau(e.target.dataset.inat).then(f => { if (f) { e.target.innerHTML = `<img src="${esc(f.url)}" alt="" title="${esc(f.zuschreibung)}">`; } });
+}), { rootMargin: '200px' }) : null;
+
+/* ---------- Oberfläche ---------- */
+function merkmalsfilterZeichnen(ziel) {
+  const m = MATRIX[MF.matrix];
+  if (!MF.wahl.__matrix || MF.wahl.__matrix !== MF.matrix) { MF.wahl = { __matrix: MF.matrix }; MF.mehr = 24; }
+  const wahl = Object.fromEntries(Object.entries(MF.wahl).filter(([k]) => k !== '__matrix'));
+  const bew = mfBewerten(MF.matrix, wahl);
+  const aktivZahl = Object.values(wahl).filter(w => w.size).length;
+  const ortAktiv = !!ORT.arten;
+  const sortiere = (a, b) => a.abweichung.length - b.abweichung.length
+    || (ortAktiv ? ((ortNachweise(b.art) > 0) - (ortNachweise(a.art) > 0)) : 0)
+    || (archivBeobachtet(b.art) > 0) - (archivBeobachtet(a.art) > 0)
+    || b.treffer - a.treffer
+    || (ortAktiv ? (ortNachweise(b.art) || 0) - (ortNachweise(a.art) || 0) : 0)
+    || (a.art.deutsch || a.art.wiss).localeCompare(b.art.deutsch || b.art.wiss);
+  const passend = bew.filter(b => b.abweichung.length === 0).sort(sortiere);
+  const eine = MF.toleranz ? bew.filter(b => b.abweichung.length === 1).sort(sortiere) : [];
+  const tipp = passend.length > 1 ? trennschaerfstes(MF.matrix, passend, wahl) : null;
+  const mitte = grundstueckMitte();
+  const monatJetzt = String(new Date().getMonth() + 1);
+  const karte = (b) => {
+    const a = b.art, n = ortNachweise(a), arch = archivBeobachtet(a);
+    return `<button class="treffer" data-art="${esc(a.wiss)}">
+      <div class="treffer-bild" data-inat="${esc(a.wiss)}">${icon('blatt')}</div>
+      <div class="treffer-text"><b>${esc(a.deutsch)}</b><i>${esc(a.wiss)}</i>
+        <div class="treffer-marken">${aktivZahl ? `<span class="marke ${b.abweichung.length ? 'warn' : 'gut'}">${b.abweichung.length ? 'weicht ab: ' + esc(b.abweichung.map(id => m.merkmale.find(x => x.id === id).frage).join(', ')) : `${b.treffer}/${aktivZahl} Merkmale${b.unbekannt ? ` · ${b.unbekannt} ohne Angabe` : ''}`}</span>` : ''}
+        ${arch ? `<span class="marke info">${arch}× auf deinem Grundstück</span>` : ''}
+        ${n != null ? (n > 0 ? `<span class="marke gut">${n.toLocaleString('de-AT')} GBIF-Nachweise im Umkreis</span>` : '<span class="marke warn">kein GBIF-Nachweis im Umkreis</span>') : ''}
+        ${a.warnung ? '<span class="marke gefahr">⚠ Warnhinweis</span>' : ''}</div></div></button>`;
+  };
+  ziel.innerHTML = `
+    <div class="mf-kopf">
+      <div class="chips">${Object.entries(MATRIX).map(([k, x]) => `<button class="chip ${k === MF.matrix ? 'an' : ''}" data-matrix="${k}">${esc(x.titel)} <span style="opacity:.7">${x.arten.length}</span></button>`).join('')}</div>
+      <div class="mf-ort">${mitte ? `<label class="grau" style="font-size:13px">Ortsbezug (GBIF):</label><select class="kompakt" id="mf-radius">${optionen([['0', 'aus'], ['5', '5 km'], ['10', '10 km'], ['25', '25 km']], String(ORT.radius))}</select>` : `<span class="grau" style="font-size:12.5px">Ortsbezug: zuerst die Grundstücksgrenze auf der <a href="#karte">Karte</a> zeichnen</span>`}
+        ${ORT.status ? `<span class="grau" style="font-size:12.5px">${esc(ORT.status)}</span>` : ''}</div>
+    </div>
+    <div class="mf-raster">
+      <div class="mf-merkmale">
+        ${aktivZahl ? `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>${aktivZahl} Merkmal${aktivZahl > 1 ? 'e' : ''} gewählt</b><button class="knopf klein" id="mf-reset">Zurücksetzen</button></div>` : '<p class="grau" style="margin:0 0 10px;font-size:13.5px">Wähle, was du sicher erkennst – Reihenfolge egal. Unsicheres lieber weglassen.</p>'}
+        ${tipp ? `<button class="mf-tipp" data-springe="${tipp.mk.id}"><span>Schnellster nächster Schritt</span><b>${esc(tipp.mk.frage)}</b><small>trennt die ${passend.length} passenden Arten am besten</small></button>` : ''}
+        ${m.merkmale.map(mk => { const w = wahl[mk.id] || new Set(); const offen = MF.offen === mk.id || w.size || (tipp && tipp.mk.id === mk.id) || (!aktivZahl && mk === m.merkmale[0]);
+          const mitBild = merkmalBild(MF.matrix, mk.id, mk.werte[0][0]);
+          return `<details class="mf-merkmal" id="mf-${mk.id}" ${offen ? 'open' : ''}><summary>${esc(mk.frage)}${w.size ? ` <span class="marke gut">${[...w].map(v => esc(mk.werte.find(x => x[0] === v)?.[1])).join(' / ')}</span>` : ''}</summary>
+            <div class="${mitBild ? 'mf-werte-bild' : 'chips'}">${mk.werte.map(([v, t]) => mitBild
+              ? `<button class="mf-wert ${w.has(v) ? 'an' : ''}" data-m="${mk.id}" data-v="${esc(v)}"><span class="option-bild">${SVG(merkmalBild(MF.matrix, mk.id, v) || '', t)}</span><span>${esc(t)}</span></button>`
+              : `<button class="chip ${w.has(v) ? 'an' : ''} ${mk.id === 'monat' && v === monatJetzt ? 'jetzt' : ''}" data-m="${mk.id}" data-v="${esc(v)}">${esc(t)}${mk.id === 'monat' && v === monatJetzt ? ' (jetzt)' : ''}</button>`).join('')}</div></details>`; }).join('')}
+        <label class="ebene-zeile" style="margin-top:10px"><input type="checkbox" id="mf-tol" ${MF.toleranz ? 'checked' : ''}> Arten mit einer Abweichung zusätzlich zeigen</label>
+      </div>
+      <div class="mf-ergebnis">
+        <div class="mf-zaehler"><b>${passend.length}</b> passende Art${passend.length === 1 ? '' : 'en'}${eine.length ? ` · ${eine.length} mit einer Abweichung` : ''}</div>
+        ${passend.length === 1 ? '<div class="hinweis" style="margin-top:0">Eindeutig innerhalb der hier erfassten Arten. Mit Referenzfotos und Fachliteratur gegenprüfen – es gibt viele Arten, die hier nicht enthalten sind.</div>' : ''}
+        ${!passend.length ? '<div class="warnung">Keine Art passt zu allen Merkmalen. Unsichere Merkmale abwählen – oder die Art ist hier nicht enthalten (dann Pl@ntNet, iNaturalist oder Fachliteratur nutzen).</div>' : ''}
+        <div class="treffer-liste">${passend.slice(0, MF.mehr).map(karte).join('')}</div>
+        ${passend.length > MF.mehr ? `<button class="knopf" id="mf-mehr" style="margin-top:10px">${passend.length - MF.mehr} weitere zeigen</button>` : ''}
+        ${eine.length ? `<h3 class="mf-zwischen">Mit einer Abweichung</h3><div class="treffer-liste blass">${eine.slice(0, 12).map(karte).join('')}</div>` : ''}
+        <p class="grau" style="font-size:11.5px;margin-top:14px">Datengrundlage: ${MATRIX[MF.matrix].arten.length} häufige Arten (vereinfachte Merkmale). Vorschaubilder: iNaturalist (Creative Commons). ${ortAktiv ? 'GBIF-Nachweise: Fehlende Nachweise bedeuten nicht, dass die Art fehlt – oft wurde nur nicht gemeldet.' : ''}</p>
+      </div>
+    </div>`;
+  const neu = () => merkmalsfilterZeichnen(ziel);
+  $$('[data-matrix]', ziel).forEach(b => b.onclick = () => { MF.matrix = b.dataset.matrix; MF.offen = null; neu(); });
+  $$('[data-m]', ziel).forEach(b => b.onclick = () => {
+    const s = MF.wahl[b.dataset.m] || (MF.wahl[b.dataset.m] = new Set());
+    s.has(b.dataset.v) ? s.delete(b.dataset.v) : s.add(b.dataset.v); MF.offen = b.dataset.m; MF.mehr = 24; neu();
+  });
+  $$('[data-springe]', ziel).forEach(b => b.onclick = () => { const d = $('#mf-' + b.dataset.springe, ziel); d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'center' }); d.classList.add('blinken'); setTimeout(() => d.classList.remove('blinken'), 1200); });
+  const r = $('#mf-reset', ziel); if (r) r.onclick = () => { MF.wahl = { __matrix: MF.matrix }; MF.offen = null; neu(); };
+  $('#mf-tol', ziel).onchange = e => { MF.toleranz = e.target.checked; neu(); };
+  const mm = $('#mf-mehr', ziel); if (mm) mm.onclick = () => { MF.mehr += 24; neu(); };
+  const rs = $('#mf-radius', ziel); if (rs) rs.onchange = e => { D.einstellungen.ortsbezugKm = +e.target.value; speichern('einstellungen'); ortsbezugLaden(+e.target.value, neu); };
+  $$('[data-art]', ziel).forEach(b => b.onclick = () => artKarteZeigen(MF.matrix, b.dataset.art));
+  if (navigator.onLine) $$('[data-inat]', ziel).forEach(el => { if (vorschauBeobachter) vorschauBeobachter.observe(el); });
+}
+function artKarteZeigen(matrixId, wiss) {
+  const m = MATRIX[matrixId], a = m.arten.find(x => x.wiss === wiss); if (!a) return;
+  const n = ortNachweise(a), arch = archivBeobachtet(a);
+  dialogOeffnen({ titel: esc(a.deutsch), groesse: 'breit', inhalt: `
+    <div class="wiss" style="font-size:17px;margin-top:-6px">${esc(a.wiss)}</div>
+    ${a.warnung ? `<div class="warnung"><b>Achtung:</b> ${esc(a.warnung)}</div>` : ''}
+    ${a.hinweis ? `<p>${esc(a.hinweis)}</p>` : ''}
+    <div class="raster r2"><div><h3 style="font:600 15px var(--serif);margin:6px 0">Merkmale</h3><table class="tabelle">${m.merkmale.filter(mk => a.merk[mk.id]).map(mk => `<tr><td class="grau">${esc(mk.frage)}</td><td>${mk.id === 'monat' ? monatsSpanne(a.merk.monat) : a.merk[mk.id].map(v => esc(mk.werte.find(x => x[0] === v)?.[1] || v)).join(', ')}</td></tr>`).join('')}</table></div>
+    <div><h3 style="font:600 15px var(--serif);margin:6px 0">Vorkommen</h3>
+      <p style="margin:4px 0">${arch ? `<span class="marke info">${arch}× auf deinem Grundstück erfasst</span>` : '<span class="grau">Auf deinem Grundstück noch nicht erfasst.</span>'}</p>
+      <p style="margin:4px 0">${n == null ? '<span class="grau">Ortsbezug aus – im Merkmalsfilter einschalten.</span>' : n > 0 ? `<span class="marke gut">${n.toLocaleString('de-AT')} GBIF-Nachweise im Umkreis von ${ORT.radius} km</span>` : `<span class="marke warn">Kein GBIF-Nachweis im Umkreis von ${ORT.radius} km</span> <span class="grau" style="font-size:12.5px">– prüfe die Bestimmung besonders sorgfältig.</span>`}</p></div></div>
+    <h3 style="font:600 15px var(--serif);margin:16px 0 6px">Referenzfotos</h3><div data-referenz></div>`,
+    fuss: `<a class="knopf" target="_blank" rel="noopener" href="https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(a.wiss)}">iNaturalist</a>
+      <a class="knopf" target="_blank" rel="noopener" href="https://www.gbif.org/species/search?q=${encodeURIComponent(a.wiss)}">GBIF</a>
+      <button class="knopf primaer" data-erfassen>${icon('plus')} Als Beobachtung erfassen</button>`,
+    beimOeffnen: d => {
+      referenzFotosZeigen($('[data-referenz]', d), a.wiss);
+      $('[data-erfassen]', d).onclick = async () => {
+        const gruppeId = matrixId === 'tiere' ? KLASSE_GRUPPE[a.merk.klasse?.[0]] : m.gruppe;
+        const t = await taxonSicherstellen({ wiss: a.wiss, deutsch: a.deutsch, gruppe: gruppeId, gbifKey: ORT.schluessel?.[a.wiss] || null });
+        const gewaehlt = Object.entries(MF.wahl).filter(([k, w]) => k !== '__matrix' && w.size).map(([k, w]) => `${m.merkmale.find(x => x.id === k)?.frage}: ${[...w].map(v => m.merkmale.find(x => x.id === k)?.werte.find(y => y[0] === v)?.[1]).join('/')}`).join('; ');
+        beobachtungBearbeiten(null, { taxonId: t.id, gruppe: gruppeId, sicherheit: 'wahrscheinlich', methode: 'Bestimmungsschlüssel', notiz: gewaehlt ? 'Merkmalsfilter: ' + gewaehlt : '' });
+      };
+    } });
+}
+function monatsSpanne(liste) {
+  const z = liste.map(Number).sort((a, b) => a - b);
+  if (z.length === 12) return 'ganzjährig';
+  return z.map(x => MONATE[x - 1]).join(', ');
 }
 
 </script>
