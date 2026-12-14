@@ -3903,7 +3903,7 @@ async function gbifSchluesselLaden(arten) {
 async function ortsbezugLaden(radiusKm, neuZeichnen) {
   const mitte = grundstueckMitte();
   if (!mitte || !radiusKm) { ORT.arten = null; ORT.radius = 0; ORT.status = ''; neuZeichnen(); return; }
-  const schl = `${mitte[0].toFixed(3)},${mitte[1].toFixed(3)},${radiusKm}`;
+  const schl = `v2|${mitte[0].toFixed(3)},${mitte[1].toFixed(3)},${radiusKm}`;
   ORT.radius = radiusKm;
   const gespeichert = await dbLesen('zugriffe', 'gbifUmkreis').catch(() => null);
   const frisch = gespeichert && gespeichert.schluessel === schl && (Date.now() - gespeichert.zeit) < 30 * 864e5;
