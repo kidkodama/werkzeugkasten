@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biotop-Archiv – Anleitung</title>
+<style>
+body{margin:0;background:#f5f2ea;color:#1d2420;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:40px 24px 80px}
+h1,h2,h3{font-family:"Iowan Old Style",Palatino,Georgia,serif;line-height:1.2}
+h1{font-size:34px;margin:0 0 6px}h2{font-size:23px;margin:36px 0 10px;padding-top:14px;border-top:1px solid #e2dccd}h3{font-size:18px;margin:22px 0 6px}
+code,pre{font:14px "SF Mono",Menlo,monospace;background:#fffdf8;border:1px solid #e2dccd;border-radius:6px}code{padding:1px 5px}pre{padding:12px 14px;overflow:auto}
+.kasten{background:#fffdf8;border:1px solid #e2dccd;border-left:4px solid #4f7d5a;border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.warn{border-left-color:#a63d40}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #e2dccd;padding:7px 8px;text-align:left;vertical-align:top}
+a{color:#2c4d3c}
+</style></head><body><main>
+<h1>Biotop-Archiv</h1>
+<p>Werkzeug zur ökologischen Kartierung und Datenerfassung eines Grundstücks: Flora, Fauna und Funga, Lebensräume, Herbar &amp; Fungarium, Vegetationsaufnahmen, Bäume &amp; Totholz, Messreihen, Statistik und Bestimmungshilfen. Eine einzige Datei (<code>index.html</code>), läuft offline im Browser.</p>
+
+<h2>1. Starten</h2>
+<p>Die Datei <code>index.html</code> in <b>Chrome</b> (oder Edge) öffnen. Im Terminal, wenn die Datei z. B. unter <code>~/Documents/biotop-archiv/</code> liegt:</p>
+<pre>open -a "Google Chrome" ~/Documents/biotop-archiv/index.html</pre>
+<p>Safari funktioniert ebenfalls, kann aber weder den Foto-Ordner dauerhaft merken noch automatisch in einen Ordner sichern.</p>
+
+<h2>2. Daten sichern – zuerst erledigen</h2>
+<div class="kasten warn">Alle Einträge liegen im Speicher des Browsers. Wer Browserdaten löscht, löscht das Archiv. Deshalb gleich zu Beginn die Autosicherung einrichten.</div>
+<ol>
+<li>Seite <b>Daten &amp; Sicherung</b> → <b>Sicherungsordner wählen</b> → einen Ordner in iCloud Drive wählen (z. B. „Biotop-Sicherung“).</li>
+<li>Ab dann schreibt das Archiv nach jeder Änderung <code>biotop-archiv-daten.json</code> in diesen Ordner und legt je Tag eine Kopie unter <code>sicherungen/</code> ab. Ältere Tageskopien bleiben liegen.</li>
+<li>Chrome fragt nach einem Neustart des Browsers gelegentlich erneut nach der Freigabe. Die Seitenleiste zeigt dann „Ordner-Freigabe nötig“ – ein Klick genügt.</li>
+</ol>
+<p>Wiederherstellen: <b>Daten &amp; Sicherung → Import → Zusammenführen</b> und die JSON-Datei wählen.</p>
+<p><b>Wichtig:</b> Die lokal geöffnete Datei und eine Version auf GitHub Pages haben <i>getrennte</i> Speicher. Daten wandern zwischen beiden nur über Export und Import.</p>
+
+<h2>3. Erste Schritte</h2>
+<ol>
+<li><b>Karte</b> öffnen, zum Grundstück zoomen (Grundkarte „Orthofoto Österreich“), <b>Grenze</b> anklicken und die Eckpunkte setzen. <b>Fertig</b> oder Doppelklick schließt ab, <b>Esc</b> bricht ab.</li>
+<li>Lebensräume (Buchenwald, Erlenbruch, Teich/Biotop, Wiese …) als Flächen zeichnen und Biotoptyp, FFH-Lebensraumtyp, Erhaltungszustand und Strukturen eintragen.</li>
+<li>„Aktuelle Ansicht als Start merken“ – dann öffnet die Karte immer beim Grundstück.</li>
+<li>Zum Ausprobieren gibt es unter <b>Daten &amp; Sicherung</b> fiktive Beispieldaten, die sich mit einem Klick wieder entfernen lassen.</li>
+</ol>
+<h3>Grenze aus einer Datei übernehmen</h3>
+<p><b>Karte → GeoJSON importieren</b>. Die Koordinaten müssen in WGS84 (Grad, EPSG:4326) vorliegen – das ist bei GeoJSON der Standard. Österreichische Katasterdaten liegen oft in Gauß-Krüger/MGI vor; diese vorher in QGIS nach EPSG:4326 umwandeln. Das Archiv weist Dateien mit Metern statt Grad ab.</p>
+
+<h2>4. Fotos vom Mac verknüpfen</h2>
+<ul>
+<li><b>Fotos → Foto-Ordner verbinden</b> und den Ordner mit deinen Naturfotos wählen (Unterordner werden mitgelesen). Fotos aus der Fotos-App vorher in einen normalen Ordner exportieren – die Fotos-Mediathek selbst ist kein lesbarer Ordner.</li>
+<li>Die Originale bleiben, wo sie sind. Das Archiv speichert Pfad, Aufnahmedatum, GPS-Position, Kamera und ein kleines Vorschaubild.</li>
+<li>Foto anklicken → <b>Neue Beobachtung aus diesem Foto</b>: Ort, Datum und Uhrzeit werden aus den EXIF-Daten übernommen. Dasselbe passiert beim Hinzufügen von Fotos im Formular.</li>
+<li>HEIC-Fotos vom iPhone: Chrome kann sie nicht anzeigen (GPS und Datum werden trotzdem gelesen). Abhilfe: iPhone-Kamera auf „Maximale Kompatibilität“ (JPEG) stellen oder beim Export JPEG wählen.</li>
+<li>Die Vorschaubilder sind nicht Teil der JSON-Sicherung; sie entstehen aus den Originalen neu, sobald der Foto-Ordner verbunden ist.</li>
+</ul>
+
+<h2>5. Die Bereiche</h2>
+<table>
+<tr><th>Bereich</th><th>Inhalt</th></tr>
+<tr><td>Beobachtungen</td><td>Einzelnachweise mit Ort, Zeit, Anzahl, Bestimmungssicherheit (Sicher / Wahrscheinlich / Vermutung), gruppenspezifischen Feldern (Pflanze: Phänologie; Pilz: Substrat, Wirt, Lebensweise, Sporenpulver; Tier: Nachweisart, Stadium, Verhalten) und Fotos. Der Lebensraum wird aus der Lage automatisch zugeordnet.</td></tr>
+<tr><td>Arteninventar</td><td>Alle Arten mit Phänologie, Fotos, Rote-Liste-Status, Schutzstatus, Herkunft (Neobiont) und Ellenberg-Zeigerwerten. Namen kommen online aus dem GBIF-Taxonomie-Rückgrat; offline lassen sich Arten frei anlegen.</td></tr>
+<tr><td>Herbar &amp; Fungarium</td><td>Belege mit fortlaufender Nummer (z. B. <code>FU-2026-0001</code>), Präparation, Lagerort, Mikroskopie und Sporen-Rechner; Etiketten im A4-Bogen drucken.</td></tr>
+<tr><td>Lebensräume</td><td>Biotopkartierung mit Flächenbilanz, Strukturen, Beeinträchtigungen, Maßnahmen sowie Artenzahl und Shannon-Index je Fläche.</td></tr>
+<tr><td>Vegetationsaufnahmen</td><td>Aufnahmen nach Braun-Blanquet (erweiterte Skala) mit Schichten, Standortdaten, mittleren Zeigerwerten; Export als Vegetationstabelle.</td></tr>
+<tr><td>Bäume &amp; Totholz</td><td>Inventar mit BHD (auch aus Umfang), Grundfläche, Habitatbäumen, Baummikrohabitaten, Zersetzungsgrad und Totholzvolumen (Näherung).</td></tr>
+<tr><td>Messungen</td><td>Zeitreihen z. B. für Wasserstand und Temperatur des Biotops, pH, Bodenfeuchte, Niederschlag.</td></tr>
+<tr><td>Statistik</td><td>Artenzahl, Chao2-Schätzer, Shannon, Evenness, Simpson, Akkumulationskurve, Rang-Abundanz, Phänologie-Matrix, Lebensraumvergleich mit Jaccard-Ähnlichkeit.</td></tr>
+<tr><td>Bestimmung</td><td>Interaktive Grobschlüssel (Gehölze, Großpilz-Gruppen, Tiergruppen und Insektenordnungen), Rechner, Verweise auf Bestimmungsdienste.</td></tr>
+</table>
+
+<h2>6. Grenzen – bitte kennen</h2>
+<ul>
+<li>Die Bestimmungsschlüssel führen zu Gattungen oder Großgruppen bzw. häufigen Gehölzen. Sie ersetzen keine Fachliteratur. <b>Speisepilze nie danach bestimmen.</b></li>
+<li>Rote-Liste-Status und Ellenberg-Werte sind nicht eingebaut – sie werden je Art aus der jeweiligen Quelle eingetragen.</li>
+<li>Shannon und Simpson nutzen die erfassten Anzahlen. Bei Gelegenheitsbeobachtungen sind sie nur eingeschränkt vergleichbar; standardisierte Begehungen (gleiche Route, Dauer, Jahreszeit) machen sie aussagekräftig.</li>
+<li>Flächen werden auf der Kugel berechnet (wie Leaflet.draw); für Grundstücksgrößen ist die Abweichung vernachlässigbar, eine amtliche Vermessung ersetzt das nicht.</li>
+<li>Kartenkacheln (basemap.at, OpenStreetMap, OpenTopoMap) und GBIF-Namensvorschläge brauchen Internet. Alles andere läuft offline.</li>
+</ul>
+
+<h2>7. Auf GitHub Pages veröffentlichen (optional)</h2>
+<p>Dann läuft das Archiv auch am iPad im Browser – mit eigenem, getrenntem Datenspeicher. GitHub Pages ist bei kostenlosen Konten nur für <b>öffentliche</b> Repositories verfügbar: der Code ist dann sichtbar, deine Daten nicht (die bleiben im Browser).</p>
+
+<h2>8. Formeln</h2>
+<p>Shannon H′ = −Σ pᵢ ln pᵢ · Evenness J′ = H′ / ln S · Simpson 1 − Σ nᵢ(nᵢ−1)/(N(N−1)) · Chao2 = S + ((m−1)/m) · Q₁(Q₁−1)/(2(Q₂+1)) mit m = Erfassungstage · Jaccard = |A∩B| / |A∪B| · BHD = Umfang / π · Grundfläche = π/4 · BHD² · liegendes Totholz nach Huber V = π/4 · d²<sub>Mitte</sub> · L.</p>
+
+<h2>9. Quellen &amp; Lizenzen</h2>
+<ul>
+<li>Karten: <a href="https://basemap.at">basemap.at</a> (Verwaltungsgrundkarte Österreich), © OpenStreetMap-Mitwirkende, OpenTopoMap (CC-BY-SA)</li>
+<li>Taxonomie: <a href="https://www.gbif.org">GBIF Backbone Taxonomy</a></li>
+<li>Bibliotheken (eingebettet): Leaflet 1.9.4 (BSD-2), Chart.js 4.4.4 (MIT), exifr 7.1.3 (MIT)</li>
+<li>Biotoptypengruppen angelehnt an die Rote Liste gefährdeter Biotoptypen Österreichs (Umweltbundesamt); FFH-Lebensraumtypen nach Anhang I der FFH-Richtlinie</li>
+<li>Chao 1987 (Biometrics 43); Colwell &amp; Coddington 1994 (Phil. Trans. R. Soc. B 345); Ellenberg et al., Zeigerwerte von Pflanzen in Mitteleuropa; Larrieu et al. 2018 (Ecological Indicators 84) zu Baummikrohabitaten</li>
+</ul>
+</main></body></html>
