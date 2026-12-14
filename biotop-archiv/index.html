@@ -1516,12 +1516,12 @@ L.Marker.prototype.options.icon = L.divIcon({
 });
 const BMAT = 'Datenquelle: <a href="https://basemap.at" target="_blank" rel="noopener">basemap.at</a> (CC BY 4.0)';
 const GRUNDKARTEN = {
-  ortho: { name: 'Orthofoto Österreich (basemap.at)', url: 'https://maps{s}.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', opt: { subdomains: '1234', maxNativeZoom: 19, attribution: BMAT } },
-  ortho_beschr: { name: 'Orthofoto + Beschriftung', url: 'https://maps{s}.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', opt: { subdomains: '1234', maxNativeZoom: 19, attribution: BMAT },
-    ueber: { url: 'https://maps{s}.wien.gv.at/basemap/bmapoverlay/normal/google3857/{z}/{y}/{x}.png', opt: { subdomains: '1234', maxNativeZoom: 19 } } },
-  karte: { name: 'Karte grau (basemap.at)', url: 'https://maps{s}.wien.gv.at/basemap/bmapgrau/normal/google3857/{z}/{y}/{x}.png', opt: { subdomains: '1234', maxNativeZoom: 19, attribution: BMAT } },
-  gelaende: { name: 'Geländeschummerung (basemap.at)', url: 'https://maps{s}.wien.gv.at/basemap/bmapgelaende/grau/google3857/{z}/{y}/{x}.jpeg', opt: { subdomains: '1234', maxNativeZoom: 17, attribution: BMAT } },
-  oberflaeche: { name: 'Oberflächenmodell (basemap.at)', url: 'https://maps{s}.wien.gv.at/basemap/bmapoberflaeche/grau/google3857/{z}/{y}/{x}.jpeg', opt: { subdomains: '1234', maxNativeZoom: 17, attribution: BMAT } },
+  ortho: { name: 'Orthofoto Österreich (basemap.at)', url: 'https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', opt: { maxNativeZoom: 19, attribution: BMAT } },
+  ortho_beschr: { name: 'Orthofoto + Beschriftung', url: 'https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg', opt: { maxNativeZoom: 19, attribution: BMAT },
+    ueber: { url: 'https://mapsneu.wien.gv.at/basemap/bmapoverlay/normal/google3857/{z}/{y}/{x}.png', opt: { maxNativeZoom: 19 } } },
+  karte: { name: 'Karte grau (basemap.at)', url: 'https://mapsneu.wien.gv.at/basemap/bmapgrau/normal/google3857/{z}/{y}/{x}.png', opt: { maxNativeZoom: 19, attribution: BMAT } },
+  gelaende: { name: 'Geländeschummerung (basemap.at)', url: 'https://mapsneu.wien.gv.at/basemap/bmapgelaende/grau/google3857/{z}/{y}/{x}.jpeg', opt: { maxNativeZoom: 17, attribution: BMAT } },
+  oberflaeche: { name: 'Oberflächenmodell (basemap.at)', url: 'https://mapsneu.wien.gv.at/basemap/bmapoberflaeche/grau/google3857/{z}/{y}/{x}.jpeg', opt: { maxNativeZoom: 17, attribution: BMAT } },
   osm: { name: 'OpenStreetMap', url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', opt: { maxNativeZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende' } },
   topo: { name: 'OpenTopoMap (Höhenlinien)', url: 'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', opt: { subdomains: 'abc', maxNativeZoom: 17, attribution: 'Karte: © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA), Daten © OpenStreetMap' } }
 };
