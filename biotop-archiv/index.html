@@ -3423,14 +3423,14 @@ const heuschrecke = () => '<path class="tier gruen" d="M20 50 Q40 34 92 40 Q100 
 const ohrwurm = () => '<rect class="tier braun" x="54" y="12" width="12" height="58" rx="6"/><path class="zange" d="M56 70 Q48 88 58 86 M64 70 Q72 88 62 86"/><circle class="tier braun" cx="60" cy="10" r="6"/>' + beine(60, 30, 7, 3, 8, 12) + '<path class="fuehler" d="M57 6 Q50 0 44 2 M63 6 Q70 0 76 2"/>';
 const netzfluegler = () => { let g = '<path class="fluegel netz" d="M60 30 Q18 26 10 54 Q30 52 60 40Z"/><path class="fluegel netz" d="M60 30 Q102 26 110 54 Q90 52 60 40Z"/>'; for (let x = 20; x < 60; x += 6) g += `<line class="ader" x1="${x}" y1="${36 + (60 - x) / 8}" x2="${x + 3}" y2="${48 - (60 - x) / 6}"/><line class="ader" x1="${120 - x}" y1="${36 + (60 - x) / 8}" x2="${117 - x}" y2="${48 - (60 - x) / 6}"/>`; return g + '<rect class="tier gruen" x="57" y="26" width="6" height="40" rx="3"/><circle class="auge gold" cx="60" cy="24" r="4"/><path class="fuehler" d="M58 20 Q46 4 40 2 M62 20 Q74 4 80 2"/>'; };
 const larven = () => '<path class="tier gruen" d="M10 60 Q20 46 30 60 Q40 46 50 60 Q60 46 70 60 Q80 46 90 60 L96 62 Q90 70 80 66 Q60 70 10 66Z"/><circle class="tier gruen" cx="100" cy="60" r="6"/>' + '<text class="beschr" x="60" y="84" text-anchor="middle">Larvenformen sehr verschieden</text>';
-const spinne = () => '<ellipse class="tier dunkel" cx="60" cy="62" rx="16" ry="18"/><ellipse class="tier dunkel" cx="60" cy="36" rx="10" ry="10"/>' + [0, 1, 2, 3].map(k => `<path class="bein" d="M52 ${32 + k * 4} Q${30 - k * 2} ${18 + k * 10} ${14 + k * 3} ${28 + k * 16}M68 ${32 + k * 4} Q${90 + k * 2} ${18 + k * 10} ${106 - k * 3} ${28 + k * 16}"/>`).join('') + '<text class="beschr" x="80" y="88">Taille</text>';
+const spinne = () => '<ellipse class="tier dunkel" cx="60" cy="68" rx="15" ry="17"/><rect class="tier dunkel" x="58" y="45" width="4" height="7"/><ellipse class="tier dunkel" cx="60" cy="38" rx="10" ry="9"/>' + [0, 1, 2, 3].map(k => `<path class="bein" d="M52 ${34 + k * 3} Q${30 - k * 2} ${18 + k * 10} ${14 + k * 3} ${28 + k * 16}M68 ${34 + k * 3} Q${90 + k * 2} ${18 + k * 10} ${106 - k * 3} ${28 + k * 16}"/>`).join('') + '<path class="lineal" d="M63 49 L90 80"/><text class="beschr" x="88" y="88">Taille</text>';
 const weberknecht = () => '<ellipse class="tier braun" cx="60" cy="48" rx="10" ry="8"/>' + [0, 1, 2, 3].map(k => `<path class="bein duenn" d="M56 ${46 + k} Q${30 - k * 6} ${8 + k * 4} ${4 + k * 6} ${88 - k * 2}M64 ${46 + k} Q${90 + k * 6} ${8 + k * 4} ${116 - k * 6} ${88 - k * 2}"/>`).join('');
 const milbe = () => '<circle class="tier rot" cx="60" cy="50" r="14"/>' + [0, 1, 2, 3].map(k => `<path class="bein" d="M48 ${42 + k * 5} l-10 ${k * 3 - 4}M72 ${42 + k * 5} l10 ${k * 3 - 4}"/>`).join('') + '<text class="beschr" x="60" y="84" text-anchor="middle">oft &lt; 2 mm</text>';
 const pseudoskorpion = () => '<ellipse class="tier braun" cx="60" cy="58" rx="12" ry="18"/><path class="zange" d="M54 42 Q40 30 30 22 l-6 2 4 -8 M66 42 Q80 30 90 22 l6 2 -4 -8"/>' + beine(60, 58, 12, 4, 6, 12);
 const assel = () => { let g = '<ellipse class="tier grau" cx="60" cy="46" rx="20" ry="34"/>'; for (let y = 20; y < 78; y += 6) g += `<line class="naht" x1="${60 - Math.sqrt(Math.max(0, 1 - ((y - 46) / 34) ** 2)) * 20}" y1="${y}" x2="${60 + Math.sqrt(Math.max(0, 1 - ((y - 46) / 34) ** 2)) * 20}" y2="${y}"/>`; return g + beine(60, 46, 20, 7, 7, 8) + '<text class="beschr" x="92" y="86">14 Beine</text>'; };
 const hundertfuesser = () => { let g = ''; for (let k = 0; k < 13; k++) { const x = 10 + k * 8; g += `<rect class="tier braun" x="${x}" y="40" width="7" height="10" rx="2"/><path class="bein" d="M${x + 3} 40 l-3 -10 M${x + 3} 50 l-3 10"/>`; } return g + '<path class="fuehler" d="M10 44 Q2 30 6 20"/><text class="beschr" x="60" y="80" text-anchor="middle">1 Beinpaar je Segment</text>'; };
 const doppelfuesser = () => { let g = ''; for (let k = 0; k < 14; k++) { const x = 8 + k * 7.4; g += `<rect class="tier dunkel" x="${x}" y="38" width="7" height="12" rx="3.5"/><path class="bein duenn" d="M${x + 2} 50 l-1 8 M${x + 5} 50 l1 8"/>`; } return g + '<text class="beschr" x="60" y="80" text-anchor="middle">2 Beinpaare je Segment</text>'; };
-const schnecke = () => '<path class="tier gelbbraun" d="M8 72 Q30 62 80 66 Q100 66 108 72 Q60 80 8 72Z"/><circle class="haus" cx="62" cy="48" r="20"/><path class="spirale" d="M62 48 m0 -2 a2 2 0 1 1 -2 3 a6 6 0 1 1 8 -6 a11 11 0 1 1 -16 -4"/><path class="fuehler" d="M100 68 L108 52 M96 68 L100 54"/>';
+const schnecke = () => '<path class="tier gelbbraun" d="M8 72 Q30 62 80 66 Q100 66 108 72 Q60 80 8 72Z"/><circle class="haus" cx="62" cy="48" r="20"/><path class="spirale" d="M62 48 m0 -2 a2 2 0 1 1 -2 3 a6 6 0 1 1 8 -6 a11 11 0 1 1 -16 -4"/><path class="fuehler" d="M100 68 L108 52 M96 68 L100 54"/><circle cx="108" cy="52" r="1.8" fill="#2b2b2b"/><circle cx="100" cy="54" r="1.5" fill="#2b2b2b"/>';
 const nacktschnecke = () => '<path class="tier orange" d="M6 66 Q20 50 60 52 Q100 52 110 64 Q60 78 6 66Z"/><ellipse class="mantel" cx="82" cy="58" rx="16" ry="6"/><path class="fuehler" d="M104 60 L112 46 M100 58 L104 46"/>';
 const muschel = () => '<path class="haus" d="M14 54 Q20 22 60 22 Q100 22 106 54 Q60 70 14 54Z"/>' + [0.8, 0.6, 0.4].map(f => `<path class="zuwachs" transform="translate(60 58) scale(${f}) translate(-60 -58)" d="M14 54 Q20 22 60 22 Q100 22 106 54"/>`).join('');
 const wurm = () => { const y = x => 48 - 9 * Math.sin((x - 10) / 96 * 2 * Math.PI); let d = 'M10 ' + r1(y(10)); for (let x = 12; x <= 108; x += 2) d += ' L' + x + ' ' + r1(y(x)); let g = `<path class="wurmkoerper" d="${d}"/>`; for (let x = 16; x <= 104; x += 5) { const dy = y(x + 0.5) - y(x - 0.5), n = Math.hypot(1, dy); g += `<line class="naht" x1="${r1(x - 4.5 * dy / n)}" y1="${r1(y(x) + 4.5 / n)}" x2="${r1(x + 4.5 * dy / n)}" y2="${r1(y(x) - 4.5 / n)}"/>`; } return g + `<circle class="guertel2" cx="38" cy="${r1(y(38))}" r="6"/>`; };
@@ -3510,6 +3510,75 @@ async function referenzFotosZeigen(el, name) {
   el.innerHTML = `<div class="referenz-raster">${f.map(x => `<figure class="referenz"><a href="${esc(x.link)}" target="_blank" rel="noopener"><img src="${esc(x.url)}" alt="${esc(x.deutsch || x.taxon)}" loading="lazy"></a><figcaption>${esc(x.zuschreibung)}</figcaption></figure>`).join('')}</div>
     <p class="grau" style="font-size:11.5px;margin:6px 0 0">Referenzfotos: <a href="${esc(f[0].link)}" target="_blank" rel="noopener">iNaturalist – ${esc(f[0].taxon)}</a>, Creative-Commons-Lizenzen wie angegeben. Zum Vergleich gedacht, nicht zur alleinigen Bestimmung.</p>`;
 }
+
+/* ---------- Erkennbare Tierfiguren (ersetzen die abstrakten Hautmuster) ---------- */
+const tierFuchs = () => `
+  <path d="M36 44 Q22 44 14 54 Q8 62 6 70 Q14 70 22 64 Q32 56 38 52Z" fill="#d9622b" stroke="#7a3412" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M10 62 Q8 66 6 70 Q11 70 15 67Z" fill="#fff" stroke="#999" stroke-width=".6"/>
+  <rect x="38" y="52" width="4.5" height="24" rx="2" fill="#3a2418"/><rect x="47" y="54" width="4.5" height="22" rx="2" fill="#5a3420"/>
+  <rect x="68" y="52" width="4.5" height="24" rx="2" fill="#3a2418"/><rect x="76" y="54" width="4.5" height="22" rx="2" fill="#5a3420"/>
+  <ellipse cx="58" cy="47" rx="26" ry="11.5" fill="#d9622b" stroke="#7a3412" stroke-width="1"/>
+  <path d="M78 46 Q80 36 86 32 L92 38 Q88 48 80 54Z" fill="#d9622b" stroke="#7a3412" stroke-width="1"/>
+  <path d="M82 40 Q86 44 82 54 Q78 50 80 42Z" fill="#fff"/>
+  <path d="M84 26 L86 14 L92 24Z M90 25 L95 14 L97 27Z" fill="#c4521f" stroke="#5a2410" stroke-width="1" stroke-linejoin="round"/>
+  <ellipse cx="91" cy="30" rx="9" ry="7" fill="#d9622b" stroke="#7a3412" stroke-width="1"/>
+  <path d="M96 27 L112 33 L97 37Z" fill="#e07a40" stroke="#7a3412" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M100 35 L111 34 L97 38Z" fill="#fff"/>
+  <circle cx="111.5" cy="33" r="1.8" fill="#1a1a1a"/><circle cx="93" cy="28" r="1.6" fill="#1a1a1a"/>`;
+const tierVogel = () => `
+  <path d="M6 74 Q60 70 114 76" stroke="#6b4f3a" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M34 52 L8 68 L13 72 L40 60Z" fill="#7a5a3a" stroke="#4a3420" stroke-width="1" stroke-linejoin="round"/>
+  <ellipse cx="54" cy="50" rx="25" ry="15" transform="rotate(-18 54 50)" fill="#9a7650" stroke="#4a3420" stroke-width="1"/>
+  <ellipse cx="66" cy="49" rx="11" ry="11" fill="#e8732a"/>
+  <ellipse cx="46" cy="50" rx="17" ry="8" transform="rotate(-18 46 50)" fill="#7a5a3a" stroke="#4a3420" stroke-width=".8"/>
+  <path d="M38 50 Q46 46 56 47 M40 54 Q48 50 58 51" stroke="#4a3420" stroke-width=".8" fill="none"/>
+  <circle cx="75" cy="33" r="11" fill="#9a7650" stroke="#4a3420" stroke-width="1"/>
+  <path d="M74 30 Q78 40 70 44 Q64 40 66 34Z" fill="#e8732a"/>
+  <path d="M84 30 L95 33 L84 36Z" fill="#3a2a1a"/>
+  <circle cx="79" cy="30" r="2.2" fill="#1a1a1a"/><circle cx="79.7" cy="29.3" r=".7" fill="#fff"/>
+  <path d="M50 62 L48 73 M44 73 L52 73 M60 61 L60 73 M56 73 L64 73" stroke="#4a3420" stroke-width="1.6" stroke-linecap="round"/>`;
+const tierEidechse = () => `
+  <path d="M60 56 Q62 72 52 80 Q40 88 26 84" stroke="#6f8a3a" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <path d="M26 84 Q18 82 14 76" stroke="#6f8a3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <path d="M52 30 Q40 24 34 16 M34 16 l-4 -3 M34 16 l-1 -5 M34 16 l-5 0" stroke="#4f6a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M68 30 Q80 24 86 16 M86 16 l4 -3 M86 16 l1 -5 M86 16 l5 0" stroke="#4f6a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M54 54 Q40 60 34 70 M34 70 l-5 1 M34 70 l-3 4 M34 70 l1 5" stroke="#4f6a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M66 54 Q80 60 86 70 M86 70 l5 1 M86 70 l3 4 M86 70 l-1 5" stroke="#4f6a2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <ellipse cx="60" cy="40" rx="10" ry="19" fill="#7f9a46" stroke="#3e5220" stroke-width="1"/>
+  <path d="M60 24 L60 58" stroke="#c9d27a" stroke-width="2" stroke-dasharray="3 3"/>
+  <ellipse cx="60" cy="14" rx="7" ry="9" fill="#7f9a46" stroke="#3e5220" stroke-width="1"/>
+  <circle cx="56" cy="10" r="1.6" fill="#1a1a1a"/><circle cx="64" cy="10" r="1.6" fill="#1a1a1a"/>`;
+const tierFrosch = () => `
+  <ellipse cx="36" cy="76" rx="18" ry="4" fill="#5f8f3a" stroke="#2e4a1a" stroke-width="1"/>
+  <ellipse cx="57" cy="52" rx="30" ry="18" transform="rotate(-14 57 52)" fill="#7fae4a" stroke="#2e4a1a" stroke-width="1.2"/>
+  <ellipse cx="40" cy="62" rx="15" ry="10" transform="rotate(-25 40 62)" fill="#6f9e3e" stroke="#2e4a1a" stroke-width="1"/>
+  <path d="M78 58 L84 74 M78 74 L90 74" stroke="#2e4a1a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="78" cy="32" r="8" fill="#7fae4a" stroke="#2e4a1a" stroke-width="1.2"/>
+  <circle cx="79" cy="31" r="4.5" fill="#d9b030"/><ellipse cx="79" cy="31" rx="3.6" ry="1.6" fill="#1a1a1a"/>
+  <path d="M74 46 Q86 48 94 42" stroke="#2e4a1a" stroke-width="1.2" fill="none"/>
+  <circle cx="48" cy="44" r="3" fill="#4a7a2a"/><circle cx="60" cy="40" r="2.4" fill="#4a7a2a"/><circle cx="54" cy="52" r="2.2" fill="#4a7a2a"/>`;
+const tierFisch = () => `
+  <path d="M86 45 L112 26 L106 45 L112 64Z" fill="#3d7fbf" stroke="#1f4a7a" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M10 45 Q30 18 70 26 Q86 32 90 45 Q86 58 70 64 Q30 72 10 45Z" fill="#5b9bd5" stroke="#1f4a7a" stroke-width="1.2"/>
+  <path d="M40 24 Q52 8 66 26Z M50 66 Q58 78 66 64Z" fill="#3d7fbf" stroke="#1f4a7a" stroke-width="1"/>
+  <path d="M30 34 Q36 45 30 56" stroke="#1f4a7a" stroke-width="1.4" fill="none"/>
+  <circle cx="21" cy="41" r="3.2" fill="#fff"/><circle cx="21" cy="41" r="1.8" fill="#1a1a1a"/>
+  <path d="M44 42 l4 -3 4 3 M54 42 l4 -3 4 3 M64 42 l4 -3 4 3 M48 50 l4 -3 4 3 M58 50 l4 -3 4 3" stroke="#a9cdee" stroke-width="1" fill="none"/>`;
+const tierSkelett = () => {
+  let g = `<path d="M10 45 Q16 30 30 32 L32 58 Q16 60 10 45Z" fill="#efe8d6" stroke="#8a8070" stroke-width="1"/>
+  <circle cx="18" cy="42" r="3" fill="#8a8070"/>
+  <path d="M30 45 L96 45" stroke="#cfc6b2" stroke-width="5" stroke-linecap="round"/>`;
+  for (let x = 34; x <= 92; x += 6) {
+    const h = 15 * Math.sin(Math.PI * (x - 26) / 74) + 4;
+    g += `<rect x="${x - 2}" y="41" width="4" height="8" rx="1.5" fill="#efe8d6" stroke="#8a8070" stroke-width=".6"/>`
+      + `<path d="M${x} 41 q-3 ${-h / 2} -1 ${-h} M${x} 49 q-3 ${h / 2} -1 ${h}" stroke="#bdb39c" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+  }
+  return g + `<path d="M96 45 L112 30 M96 45 L114 38 M96 45 L114 52 M96 45 L112 60" stroke="#bdb39c" stroke-width="1.6" stroke-linecap="round"/>
+  <text class="beschr" x="60" y="86" text-anchor="middle">Wirbelsäule</text>`;
+};
+/* Zuordnungen auf die neuen Figuren umstellen */
+BILD_ZUORDNUNG['tiere.t1'] = [tierSkelett, () => schnecke()];
+BILD_ZUORDNUNG['tiere.t2'] = [tierFuchs, tierVogel, tierEidechse, tierFrosch, tierFisch];
 
 /* =====================================================================
    Artendaten für den Merkmalsfilter (häufige Arten in Wäldern und
@@ -3838,7 +3907,7 @@ function merkmalBild(mid, merkmal, wert) {
       if (merkmal === 'substrat') return wert === 'holz' ? buescheligHolz() : pilz('<rect x="0" y="80" width="120" height="10" fill="#6e5a3a" opacity=".5"/>');
     }
     if (mid === 'tiere') {
-      if (merkmal === 'klasse') return { saeuger: fell, vogel: feder, amphibie: amphibienhaut, reptil: schuppen, insekt: kaefer, spinne, schnecke }[wert]?.();
+      if (merkmal === 'klasse') return { saeuger: tierFuchs, vogel: tierVogel, amphibie: tierFrosch, reptil: tierEidechse, insekt: kaefer, spinne, schnecke }[wert]?.();
       if (merkmal === 'farbe') return farbFeld(FARBEN_TIER[wert]);
     }
   } catch (e) { console.warn('Merkmalsbild', mid, merkmal, wert, e); }
