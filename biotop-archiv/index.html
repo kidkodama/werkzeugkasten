@@ -4429,13 +4429,13 @@ function umNaturLaden() {
   const o = umOrt(), A = `around:${o.km * 1000},${o.la},${o.lo}`;
   const q = `[out:json][timeout:90];(node["denotation"="natural_monument"](${A});way["denotation"="natural_monument"](${A});node["natural"="tree"]["protected"="yes"](${A});`
     + `way["natural"="wetland"](${A});node["natural"~"^(spring|cave_entrance)$"]["name"](${A}););out geom;`;
-  const server = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+  const server = LV_OVERPASS;
   return umZwischen(umSchluessel('natur'), 30, async () => {
     let letzter;
     for (const s of server) {
       try {
         const d = await fetch(s, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }).then(r => r.json());
-        if (!d.elements) throw new Error('leer');
+        if (!d.elements || /error/i.test(d.remark || '')) throw new Error('leer');
         return { elemente: d.elements.map(e => {
           const t = e.tags || {};
           const art = t.natural === 'wetland' ? 'feucht' : t.natural === 'spring' ? 'quelle' : t.natural === 'cave_entrance' ? 'hoehle' : 'denkmal';
@@ -5236,7 +5236,8 @@ const MONATSNAMEN = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Jul
    Ergebnis sind Vorschläge – Abgrenzung und Typ im Gelände prüfen.
    ===================================================================== */
 const LV = { roh: null, breite: {}, gruppe: {}, wahl: {}, vorschlaege: [], karte: null, ebenen: null };
-const LV_OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+// Reihenfolge: Hauptserver (DE), dann Spiegel; mail.ru (RU) nur als letzte Ausweichstelle
+const LV_OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
 
 /* ---------- Zuordnung OSM-Merkmale → Biotoptypengruppe ----------
    prio: kleinere Zahl gewinnt bei Überlappung (Wasser vor Ufer vor Wegen vor Hecken vor Flächen)
@@ -5337,7 +5338,7 @@ async function lvOsmLaden(b) {
   for (const s of LV_OVERPASS) {
     try {
       const d = await fetch(s, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
-      if (d.elements) return d.elements;
+      if (d.elements && !/error/i.test(d.remark || '')) return d.elements;
     } catch (e) { letzter = e; }
   }
   throw letzter || new Error('Overpass nicht erreichbar');
