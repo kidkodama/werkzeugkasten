@@ -983,6 +983,103 @@ label.feld small{font-weight:400;color:var(--text-3)}
 .um-jahrzehnte small{font-size:10px;color:var(--text-3)}
 @media (max-width:1000px){.um-karte{height:auto;grid-template-columns:1fr}.um-karte>div:first-child{height:60vh}}
 
+/* Feldbuch (Sammelalbum / Feldgerät) */
+.dex-kopf{margin-bottom:6px}
+.dex-rang{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.dex-rang-name span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-3)}
+.dex-rang-name b{font:600 24px/1.1 var(--serif)}
+.dex-xp{flex:1;min-width:220px}
+.dex-xp-balken,.dex-abz-balken{display:block;height:9px;border-radius:999px;background:var(--flechte-2);overflow:hidden;border:1px solid var(--linie)}
+.dex-xp-balken span,.dex-abz-balken span{display:block;height:100%;background:linear-gradient(90deg,var(--farn),var(--moos));border-radius:999px}
+.dex-xp small{color:var(--text-2);font-size:12.5px}
+.dex-zahlen{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.dex-zahlen div{background:var(--karte);border:1px solid var(--linie);border-radius:12px;padding:8px 14px;min-width:110px}
+.dex-zahlen b{display:block;font:600 22px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.dex-zahlen span{font-size:12px;color:var(--text-2)}
+.dex-zahlen .dex-neu{border-color:var(--spore);background:rgba(181,101,29,.08)}
+.dex-regeln{font-size:13.5px;color:var(--text-2);margin:4px 0 8px}
+.dex-regeln summary{cursor:pointer;font-weight:600;color:var(--text)}
+.dex-regeln p{margin:6px 0}
+.dex-gruppen{margin-bottom:10px}
+.dex-werkzeug{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.dex-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.dex-eintrag{all:unset;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:10px 8px 9px;border-radius:14px;
+  background:var(--karte);border:1px solid var(--linie);box-shadow:var(--schatten);transition:.15s;min-width:0}
+.dex-eintrag:hover{transform:translateY(-2px);border-color:var(--farn)}
+.dex-eintrag b{font:600 13.5px/1.2 var(--serif);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dex-nr{position:absolute;left:9px;top:7px;font:600 11px var(--mono);color:var(--text-3)}
+.dex-stufe{position:absolute;right:9px;top:5px;font-size:14px;color:var(--text-3)}
+.stufe-2 .dex-stufe{color:var(--wasser)}.stufe-3 .dex-stufe{color:var(--farn)}
+.stufe-3{border-color:rgba(79,125,90,.55);background:linear-gradient(180deg,var(--karte),rgba(201,214,163,.25))}
+.dex-bild{width:84px;height:84px;margin-top:12px;border-radius:50%;background:var(--flechte-2);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--text-3)}
+.dex-bild img{width:100%;height:100%;object-fit:cover}.dex-bild>svg{width:30px;height:30px}
+.dex-silhouette{display:flex;width:78px;height:60px}.dex-silhouette svg{width:100%;height:100%}
+.dex-silhouette svg *{fill:currentColor!important;stroke:currentColor!important}
+.dex-silhouette svg text{display:none}
+.verdeckt .dex-bild{color:var(--linie-2);background:var(--papier)}
+.verdeckt b{letter-spacing:2px;color:var(--text-3)}
+.dex-selten{font-size:10.5px;padding:1px 8px;border-radius:999px;background:var(--flechte-2);color:var(--text-2)}
+.dex-selten.verbreitet{background:rgba(47,111,143,.12);color:var(--wasser)}
+.dex-selten.selten{background:rgba(181,101,29,.14);color:var(--spore)}
+.dex-selten.sehrselten{background:rgba(166,61,64,.14);color:var(--beere);font-weight:600}
+.dex-raetsel{text-align:center}.dex-silhouette.gross{width:180px;height:135px;margin:0 auto 10px;color:var(--linie-2)}
+.dex-abzeichen{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.dex-abz{background:var(--karte);border:1px solid var(--linie);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px;opacity:.75}
+.dex-abz b{font:600 15px var(--serif)}.dex-abz small{font-size:12px;color:var(--text-2);flex:1}
+.dex-abz-figur{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 20px var(--serif);background:var(--papier);color:var(--text-3);border:2px dashed var(--linie-2)}
+.dex-abz-stand{font-size:12px;color:var(--text-2);display:flex;flex-direction:column;gap:3px}
+.dex-abz.erreicht{opacity:1;border-color:var(--farn);box-shadow:var(--schatten)}
+.dex-abz.erreicht .dex-abz-figur{background:var(--moos);color:var(--flechte);border:2px solid var(--flechte)}
+.dex-abz.erreicht .dex-abz-stand{color:var(--farn);font-weight:600}
+.dex-abz.leer{opacity:.45}
+.dex-auftraege{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:10px 0}
+.dex-auftrag{display:flex;gap:10px;background:var(--karte);border:1px solid var(--linie);border-radius:14px;padding:12px}
+.dex-auftrag .farbpunkt{width:12px;height:12px;border-radius:50%;flex:none;margin-top:5px}
+.dex-auftrag>div{display:flex;flex-direction:column;gap:4px;flex:1}
+.dex-auftrag b{font:600 15px var(--serif)}.dex-auftrag small{font-size:12px;color:var(--text-2)}
+.dex-auftrag.erreicht{border-color:var(--farn)}
+
+/* Feldgerät: eigenständiges Handgerät mit Moos-LCD */
+.dex.retro .dex-geraet{background:linear-gradient(160deg,#55634a,#3a4633);border-radius:26px 26px 60px 26px;padding:18px 18px 22px;box-shadow:inset 0 2px 0 rgba(255,255,255,.15),0 14px 30px rgba(0,0,0,.25);max-width:1180px}
+.dex-geraet-kopf{display:flex;align-items:center;gap:8px;margin:0 6px 12px;color:#dfe6c8}
+.dex-geraet-kopf b{margin-left:auto;font:700 13px var(--mono);letter-spacing:3px;opacity:.85}
+.dex-led{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#bfe7ff,#2f6f8f 60%,#163848);border:3px solid #e8eddc}
+.dex-led.klein{width:10px;height:10px;border-width:1px;background:radial-gradient(circle at 35% 35%,#ffb3a8,#a63d40)}
+.dex-led.klein.gelb{background:radial-gradient(circle at 35% 35%,#fff2b0,#c9a227)}
+.dex.retro .dex-schirm{--lcd:#c9d6a0;--lcd-2:#b2c285;--tinte:#22301e;background:var(--lcd);color:var(--tinte);border-radius:10px;padding:16px;border:6px solid #23301f;
+  box-shadow:inset 0 0 0 2px #8fa070,inset 0 0 30px rgba(34,48,30,.25);font-family:var(--mono)}
+.dex.retro .dex-schirm *{font-family:var(--mono)!important}
+.dex.retro .grau,.dex.retro .dex-xp small,.dex.retro .dex-zahlen span,.dex.retro .dex-regeln{color:#3d5236}
+.dex.retro .dex-rang-name b{font-size:20px;text-transform:uppercase;letter-spacing:1px}
+.dex.retro .dex-zahlen div,.dex.retro .dex-eintrag,.dex.retro .dex-abz,.dex.retro .dex-auftrag{background:var(--lcd-2);border:2px solid var(--tinte);border-radius:4px;box-shadow:3px 3px 0 var(--tinte)}
+.dex.retro .dex-eintrag:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--tinte)}
+.dex.retro .dex-nr,.dex.retro .dex-stufe{color:var(--tinte)}
+.dex.retro .dex-bild{border-radius:4px;background:var(--lcd);border:2px solid var(--tinte)}
+.dex.retro .dex-bild img{image-rendering:pixelated;filter:grayscale(1) contrast(1.15) sepia(.5) hue-rotate(40deg) saturate(1.3)}
+.dex.retro .verdeckt .dex-bild{color:#7f915f}
+.dex.retro .dex-eintrag b{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px}
+.dex.retro .dex-selten{background:transparent;border:1px solid var(--tinte);color:var(--tinte);border-radius:2px;text-transform:uppercase;font-size:9.5px}
+.dex.retro .dex-selten.sehrselten{background:var(--tinte);color:var(--lcd)}
+.dex.retro .tab{color:#3d5236}.dex.retro .tab.an{color:var(--tinte);border-color:var(--tinte)}
+.dex.retro .tabs{border-color:var(--tinte)}
+.dex.retro .chip{background:var(--lcd-2);border:1px solid var(--tinte);color:var(--tinte);border-radius:3px}
+.dex.retro .chip.an{background:var(--tinte);color:var(--lcd)}
+.dex.retro input,.dex.retro select{background:var(--lcd-2);border:2px solid var(--tinte);color:var(--tinte);border-radius:3px}
+.dex.retro .dex-xp-balken,.dex.retro .dex-abz-balken{border:2px solid var(--tinte);border-radius:0;background:var(--lcd)}
+.dex.retro .dex-xp-balken span,.dex.retro .dex-abz-balken span{background:repeating-linear-gradient(90deg,var(--tinte) 0 6px,transparent 6px 8px);border-radius:0}
+.dex.retro .dex-abz-figur{border-radius:4px;background:var(--lcd);border:2px dashed var(--tinte);color:var(--tinte)}
+.dex.retro .dex-abz.erreicht .dex-abz-figur{background:var(--tinte);color:var(--lcd);border-style:solid}
+.dex.retro .hinweis,.dex.retro .warnung{background:var(--lcd-2);border-left-color:var(--tinte);color:var(--tinte)}
+.dex.retro a{color:var(--tinte)}
+.dex.retro .knopf{background:var(--lcd-2);border:2px solid var(--tinte);color:var(--tinte);border-radius:3px}
+.dex-geraet-fuss{display:flex;justify-content:space-between;align-items:center;padding:16px 26px 0}
+.dex-kreuz{width:54px;height:54px;background:linear-gradient(#262e22,#262e22) center/18px 54px no-repeat,linear-gradient(#262e22,#262e22) center/54px 18px no-repeat}
+.dex-knoepfe{display:flex;gap:14px;transform:rotate(-20deg)}
+.dex-knoepfe i{width:34px;height:34px;border-radius:50%;background:#8a3a3c;color:#e8d8c8;display:flex;align-items:center;justify-content:center;font:700 13px var(--mono);font-style:normal;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+@media (max-width:760px){.dex-raster{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.dex-bild{width:68px;height:68px}.dex.retro .dex-geraet{padding:10px;border-radius:18px}}
+.chip.an .grau{color:rgba(255,255,255,.72)}
+.dex.retro .chip.an .grau{color:var(--lcd)}
+
 </style>
 </head>
 <body>
@@ -1190,6 +1287,7 @@ const ICON = {
   bestimmung: '<path d="M12 3v6M6 9h12M6 9v5M18 9v5M3 14h6M15 14h6M3 14v5M9 14v5M15 14v5M21 14v5"/>',
   fotos: '<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l2-2h4l2 2"/>',
   umgebung: '<circle cx="12" cy="12" r="9" stroke-dasharray="3 2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
+  feldbuch: '<path d="M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4z"/><path d="M5 16a4 4 0 014-4h10"/><path d="M12 6.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L9 8.8l2-.3z"/>',
   daten: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', zu: '<path d="M6 6l12 12M18 6L6 18"/>', such: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
   export: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', drucken: '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',
@@ -1955,10 +2053,10 @@ async function geojsonImport() {
 const NAV = [
   ['Erfassen', [['uebersicht', 'Übersicht'], ['karte', 'Karte'], ['beobachtungen', 'Beobachtungen'], ['fotos', 'Fotos']]],
   ['Archive', [['arten', 'Arteninventar'], ['belege', 'Herbar & Fungarium'], ['lebensraeume', 'Lebensräume'], ['aufnahmen', 'Vegetationsaufnahmen'], ['baeume', 'Bäume & Totholz'], ['messungen', 'Messungen']]],
-  ['Auswerten', [['statistik', 'Statistik'], ['bestimmung', 'Bestimmung'], ['umgebung', 'Umgebung']]],
+  ['Auswerten', [['statistik', 'Statistik'], ['bestimmung', 'Bestimmung'], ['umgebung', 'Umgebung'], ['feldbuch', 'Feldbuch']]],
   ['System', [['daten', 'Daten & Sicherung']]]
 ];
-const ANSICHTEN = { karte: el => ansichtKarte(el), umgebung: el => ansichtUmgebung(el) };
+const ANSICHTEN = { karte: el => ansichtKarte(el), umgebung: el => ansichtUmgebung(el), feldbuch: el => ansichtFeldbuch(el) };
 let aktuelleAnsicht = 'uebersicht';
 const diagramme = [];
 function navZeichnen() {
@@ -4772,6 +4870,321 @@ async function umQuellenZeichnen(ziel) {
       <p class="grau" style="font-size:12px;margin:8px 0 0">Bei der Nutzung von Daten aus GBIF verlangt GBIF, die jeweiligen Datensätze zu zitieren. Bei einer Veröffentlichung lädst du dazu einen offiziellen GBIF-Download mit DOI herunter.</p>`;
   } catch (e) { const x = $('[data-um-ds]', ziel); if (x) x.textContent = 'GBIF ist gerade nicht erreichbar.'; }
 }
+
+/* =====================================================================
+   Feldbuch – Sammelalbum aller Arten der Umgebung (Gamification)
+   Grundlage: GBIF-Nachweise des Reiters „Umgebung“ + eigene Beobachtungen.
+   „Dokumentiert“ = eigene Beobachtung mit Foto oder Beleg.
+   ===================================================================== */
+const DEX = { nr: null, gruppeVon: null, laden: null, eigen: null, abz: {}, monat: null, mehr: 120, filter: 'alle', gruppe: 'alle', suche: '' };
+// Seltenheit aus der Zahl der GBIF-Nachweise im Umkreis. Schwellen sind eine Festlegung dieses Werkzeugs, keine Fachkategorie.
+const SELTEN = [
+  { ab: 200, id: 'haeufig', name: 'häufig', punkte: 10 },
+  { ab: 20, id: 'verbreitet', name: 'verbreitet', punkte: 20 },
+  { ab: 4, id: 'selten', name: 'selten', punkte: 40 },
+  { ab: 1, id: 'sehrselten', name: 'sehr selten', punkte: 80 }
+];
+const seltenheit = n => SELTEN.find(s => n >= s.ab) || SELTEN[SELTEN.length - 1];
+const RAENGE = [[0, 'Spurenleser'], [100, 'Feldforscher'], [400, 'Artenkenner'], [1000, 'Naturkundler'], [2500, 'Biotop-Experte'], [6000, 'Meister des Feldbuchs']];
+const DEX_REITER = [['dex', 'Feldbuch'], ['abzeichen', 'Abzeichen'], ['auftraege', 'Monatsaufträge']];
+const DEX_FIGUR = { voegel: () => tierVogel(), saeuger: () => tierFuchs(), amphibien: () => tierFrosch(), reptilien: () => tierEidechse(), insekten: () => kaefer(),
+  spinnen: () => spinne(), weichtiere: () => schnecke(), pilze: () => pilz(), pflanzen: () => blatt(), moose: () => blatt({ form: 'lanzett', breite: 10 }) };
+function dexFigur(gid) {
+  try { const f = DEX_FIGUR[gid]; return f ? SVG(f()) : icon('blatt'); } catch (e) { return icon('blatt'); }
+}
+const dexNrText = n => '#' + String(n).padStart(4, '0');
+
+/* ---------- Grundlage laden: Arten, Gruppen, feste Nummern ---------- */
+function dexGrundlage(fortschritt) {
+  if (DEX.nr) return Promise.resolve();
+  if (DEX.laden) return DEX.laden;
+  return DEX.laden = (async () => {
+    await umNamenVorbereiten();
+    const alle = await umFacetteLaden('alle', n => fortschritt?.(`Arten der Umgebung … ${n.toLocaleString('de-AT')}`));
+    const gruppen = UM_GRUPPEN.filter(g => g.id !== 'alle');
+    const gruppeVon = new Map();
+    for (let i = 0; i < gruppen.length; i++) {
+      fortschritt?.(`Gruppen zuordnen … ${gruppen[i].name}`);
+      const f = await umFacetteLaden(gruppen[i].id);
+      f.arten.forEach(([k]) => { if (!gruppeVon.has(k)) gruppeVon.set(k, gruppen[i].id); });
+    }
+    // Nummern bleiben dauerhaft gleich: einmal vergeben, neue Arten hinten angehängt
+    const schl = umSchluessel('dexnr');
+    const alt = (await dbLesen('zugriffe', schl).catch(() => null)) || { nr: {}, naechste: 1 };
+    const zahl = new Map(alle.arten);
+    const reihenfolge = [...gruppen.map(g => g.id), ''].flatMap(gid =>
+      alle.arten.filter(([k]) => (gruppeVon.get(k) || '') === gid).sort((a, b) => b[1] - a[1]).map(a => a[0]));
+    let neu = 0;
+    for (const k of reihenfolge) if (!alt.nr[k]) { alt.nr[k] = alt.naechste++; neu++; }
+    if (neu) await dbSchreiben('zugriffe', schl, alt).catch(() => {});
+    DEX.nr = new Map(Object.entries(alt.nr).filter(([k]) => zahl.has(+k)).map(([k, n]) => [+k, n]));
+    DEX.zahl = zahl; DEX.gruppeVon = gruppeVon;
+    DEX.liste = [...DEX.nr.entries()].sort((a, b) => a[1] - b[1]).map(([k]) => k);
+  })().catch(e => { DEX.laden = null; throw e; });
+}
+
+/* ---------- Eigene Funde: GBIF-Schlüssel je Taxon, Stufe je Art ---------- */
+async function dexEigeneFunde() {
+  const ohne = D.taxa.filter(t => !t.gbifKey && t.wiss);
+  const zuordnung = ohne.length ? await gbifSchluesselLaden(ohne).catch(() => ({})) : {};
+  const keyVon = t => t ? (+t.gbifKey || zuordnung[t.wiss] || null) : null;
+  const funde = new Map();      // key → { beob, foto, beleg, taxon, daten:[] }
+  for (const b of D.beobachtungen) {
+    const t = b.taxonId && nachId('taxa', b.taxonId), k = keyVon(t); if (!k) continue;
+    const f = funde.get(k) || { beob: 0, foto: false, beleg: false, taxon: t, daten: [] };
+    f.beob++; if (b.fotos?.length) f.foto = true; if (b.datum) f.daten.push({ datum: b.datum, zeit: b.zeit || '', foto: !!b.fotos?.length, substrat: b.substrat || '' });
+    funde.set(k, f);
+  }
+  for (const be of D.belege) {
+    const t = be.taxonId && nachId('taxa', be.taxonId), k = keyVon(t); if (!k) continue;
+    const f = funde.get(k) || { beob: 0, foto: false, beleg: false, taxon: t, daten: [] };
+    f.beleg = true; funde.set(k, f);
+  }
+  DEX.eigen = funde;
+  return funde;
+}
+// Stufe: 1 = in der Region nachgewiesen, 2 = selbst beobachtet, 3 = selbst dokumentiert (Foto oder Beleg)
+function dexStufe(k) { const f = DEX.eigen?.get(k); return !f ? 1 : (f.foto || f.beleg) ? 3 : 2; }
+// Punkte: dokumentiert volle Punkte; nur beobachtet halbe Punkte, aber nicht bei seltenen Arten (die zählen erst mit Foto)
+function dexPunkte(k) {
+  const s = dexStufe(k), sl = seltenheit(DEX.zahl.get(k) || 1);
+  if (s === 3) return sl.punkte;
+  if (s === 2 && (sl.id === 'haeufig' || sl.id === 'verbreitet')) return sl.punkte / 2;
+  return 0;
+}
+function dexBilanz() {
+  let xp = 0, dok = 0, beob = 0, sehrSelten = 0;
+  for (const k of DEX.eigen.keys()) {
+    if (!DEX.zahl.has(k)) continue;
+    const s = dexStufe(k); xp += dexPunkte(k);
+    if (s === 3) { dok++; if (seltenheit(DEX.zahl.get(k)).id === 'sehrselten') sehrSelten++; } else beob++;
+  }
+  const neu = [...DEX.eigen.entries()].filter(([k, f]) => !DEX.zahl.has(k) && (f.foto || f.beleg));
+  xp += neu.length * 100;    // neu für die Region: Bonus
+  const rang = [...RAENGE].reverse().find(r => xp >= r[0]), naechster = RAENGE.find(r => r[0] > xp);
+  return { xp, dok, beob, sehrSelten, neu, rang, naechster };
+}
+
+/* ---------- Ansicht ---------- */
+function ansichtFeldbuch(el) {
+  const stil = D.einstellungen.dexStil || 'album', tab = D.einstellungen.dexTab || 'dex';
+  el.innerHTML = seite('Feldbuch', `Dein Sammelalbum aller Arten, die im Umkreis von ${umOrt().km} km um ${esc(umOrt().name)} nachgewiesen sind. Eine Art gilt als <b>dokumentiert</b>, sobald du sie selbst mit Foto oder Beleg erfasst hast.`,
+    `<div class="chips"><button class="chip ${stil === 'album' ? 'an' : ''}" data-dex-stil="album">Sammelalbum</button><button class="chip ${stil === 'retro' ? 'an' : ''}" data-dex-stil="retro">Feldgerät</button></div>`,
+    `<div class="dex ${stil}"><div class="dex-geraet">${stil === 'retro' ? '<div class="dex-geraet-kopf"><span class="dex-led"></span><span class="dex-led klein"></span><span class="dex-led klein gelb"></span><b>FELDGERÄT BA-1</b></div>' : ''}
+      <div class="dex-schirm"><div id="dex-kopf" class="dex-kopf"><p class="grau">Lade Feldbuch …</p></div>
+      <div class="tabs dex-tabs">${DEX_REITER.map(([id, n]) => `<button class="tab ${id === tab ? 'an' : ''}" data-dex-tab="${id}">${n}</button>`).join('')}</div>
+      <div id="dex-inhalt"></div></div>
+      ${stil === 'retro' ? '<div class="dex-geraet-fuss"><span class="dex-kreuz"></span><span class="dex-knoepfe"><i>A</i><i>B</i></span></div>' : ''}</div></div>`);
+  $$('[data-dex-stil]', el).forEach(b => b.onclick = () => { D.einstellungen.dexStil = b.dataset.dexStil; speichern('einstellungen'); ansichtNeuZeichnen(); });
+  $$('[data-dex-tab]', el).forEach(b => b.onclick = () => { D.einstellungen.dexTab = b.dataset.dexTab; speichern('einstellungen'); ansichtNeuZeichnen(); });
+  const kopf = $('#dex-kopf', el), ziel = $('#dex-inhalt', el);
+  dexGrundlage(t => { const p = kopf.querySelector('p'); if (p) p.textContent = t; })
+    .then(dexEigeneFunde)
+    .then(() => {
+      if (aktuelleAnsicht !== 'feldbuch') return;
+      dexKopfZeichnen(kopf);
+      ({ dex: dexListeZeichnen, abzeichen: dexAbzeichenZeichnen, auftraege: dexAuftraegeZeichnen }[tab] || dexListeZeichnen)(ziel);
+    })
+    .catch(() => { kopf.innerHTML = '<div class="warnung">GBIF ist gerade nicht erreichbar. Das Feldbuch braucht beim ersten Öffnen Internet, danach liegen die Artenlisten 14 Tage auf dem Gerät.</div>'; });
+}
+function dexKopfZeichnen(kopf) {
+  const b = dexBilanz(), gesamt = DEX.liste.length;
+  const anteil = b.naechster ? (b.xp - b.rang[0]) / (b.naechster[0] - b.rang[0]) : 1;
+  kopf.innerHTML = `<div class="dex-rang">
+      <div class="dex-rang-name"><span>Rang</span><b>${b.rang[1]}</b></div>
+      <div class="dex-xp"><div class="dex-xp-balken"><span style="width:${Math.round(anteil * 100)}%"></span></div>
+        <small>${zahl(b.xp)} Punkte${b.naechster ? ` · noch ${zahl(b.naechster[0] - b.xp)} bis „${b.naechster[1]}“` : ' · höchster Rang erreicht'}</small></div>
+    </div>
+    <div class="dex-zahlen">
+      <div><b>${b.dok}</b><span>dokumentiert</span></div>
+      <div><b>${b.beob}</b><span>nur beobachtet</span></div>
+      <div><b>${gesamt.toLocaleString('de-AT')}</b><span>Arten im Feldbuch</span></div>
+      <div><b>${zahl(b.dok / gesamt * 100, 2)} %</b><span>vollständig</span></div>
+      ${b.neu.length ? `<div class="dex-neu"><b>${b.neu.length}</b><span>neu für die Region</span></div>` : ''}
+    </div>
+    <details class="dex-regeln"><summary>Spielregeln</summary>
+      <p><b>Stufen:</b> ◇ in der Region nachgewiesen (GBIF) · ◈ von dir beobachtet · ◆ von dir dokumentiert (Beobachtung mit Foto oder ein Beleg).</p>
+      <p><b>Seltenheit</b> nach Zahl der GBIF-Nachweise im Umkreis: häufig ab 200, verbreitet 20–199, selten 4–19, sehr selten 1–3. Die Schwellen sind eine Festlegung dieses Werkzeugs, keine Rote-Liste-Kategorie. Wenige Nachweise heißen oft auch nur: selten gesucht.</p>
+      <p><b>Punkte:</b> dokumentiert ${SELTEN.map(s => `${s.name} ${s.punkte}`).join(', ')}. Nur beobachtet zählt die Hälfte, bei seltenen und sehr seltenen Arten aber erst mit Foto, weil Wunschbestimmungen dort am häufigsten sind. Eine dokumentierte Art, die im Umkreis noch nie gemeldet wurde, bringt 100 Punkte.</p>
+      <p><b>Fair spielen:</b> „Dokumentieren“ heißt fotografieren und notieren. Keine Tiere fangen, keine geschützten Pflanzen pflücken, Abstand zu Nestern, Bauen und Laichplätzen.</p>
+    </details>
+    ${b.neu.length ? `<div class="hinweis">Neu für die Region: ${b.neu.map(([, f]) => `<b>${esc(f.taxon.deutsch || f.taxon.wiss)}</b>`).join(', ')}. Im Umkreis gibt es dazu keinen GBIF-Nachweis. Prüfe die Bestimmung sorgfältig und melde den Fund mit Foto auf <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist</a>, dann landet er auch in GBIF.</div>` : ''}`;
+}
+
+/* ---------- Reiter Feldbuch (die Einträge) ---------- */
+function dexListeZeichnen(ziel) {
+  const verdeckt = D.einstellungen.dexVerdeckt !== false;
+  const gr = UM_GRUPPEN.filter(g => g.id !== 'alle');
+  const zaehl = gid => { const ks = DEX.liste.filter(k => gid === 'alle' || DEX.gruppeVon.get(k) === gid); return [ks.filter(k => dexStufe(k) === 3).length, ks.length]; };
+  ziel.innerHTML = `<div class="chips dex-gruppen">${[{ id: 'alle', name: 'Alle' }, ...gr].map(g => { const [d, n] = zaehl(g.id); return `<button class="chip ${DEX.gruppe === g.id ? 'an' : ''}" data-dex-gr="${g.id}">${g.name} <span class="grau">${d}/${n.toLocaleString('de-AT')}</span></button>`; }).join('')}</div>
+    <div class="dex-werkzeug">
+      <div class="feld-suche" style="position:relative;flex:1;min-width:200px">${icon('such')}<input id="dex-suche" placeholder="Name oder Nummer (z. B. 42)" value="${esc(DEX.suche)}" style="padding-left:34px"></div>
+      <select id="dex-filter" class="kompakt" style="width:auto">${[['alle', 'Alle Einträge'], ['dok', '◆ Dokumentiert'], ['beob', '◈ Nur beobachtet'], ['offen', '◇ Noch offen']].map(([v, n]) => `<option value="${v}" ${DEX.filter === v ? 'selected' : ''}>${n}</option>`).join('')}</select>
+      <label class="ebene-zeile" style="margin:0"><input type="checkbox" id="dex-verdeckt" ${verdeckt ? 'checked' : ''}> Unentdeckte verdecken</label>
+    </div>
+    <div class="dex-raster" id="dex-raster"></div><div style="text-align:center;margin:14px 0" id="dex-mehr"></div>`;
+  $$('[data-dex-gr]', ziel).forEach(b => b.onclick = () => { DEX.gruppe = b.dataset.dexGr; DEX.mehr = 120; dexListeZeichnen(ziel); });
+  $('#dex-filter', ziel).onchange = e => { DEX.filter = e.target.value; DEX.mehr = 120; dexRasterFuellen(ziel); };
+  $('#dex-verdeckt', ziel).onchange = e => { D.einstellungen.dexVerdeckt = e.target.checked; speichern('einstellungen'); dexRasterFuellen(ziel); };
+  let t; $('#dex-suche', ziel).oninput = e => { clearTimeout(t); t = setTimeout(() => { DEX.suche = e.target.value.trim(); DEX.mehr = 120; dexRasterFuellen(ziel); }, 250); };
+  dexRasterFuellen(ziel);
+}
+function dexSichtbar(k) { return dexStufe(k) > 1 || D.einstellungen.dexVerdeckt === false; }
+function dexRasterFuellen(ziel) {
+  const q = DEX.suche.toLowerCase(), nrSuche = /^#?\d+$/.test(q) ? +q.replace('#', '') : null;
+  let liste = DEX.liste.filter(k => DEX.gruppe === 'alle' || DEX.gruppeVon.get(k) === DEX.gruppe);
+  if (DEX.filter === 'dok') liste = liste.filter(k => dexStufe(k) === 3);
+  if (DEX.filter === 'beob') liste = liste.filter(k => dexStufe(k) === 2);
+  if (DEX.filter === 'offen') liste = liste.filter(k => dexStufe(k) === 1);
+  if (nrSuche) liste = liste.filter(k => DEX.nr.get(k) >= nrSuche);
+  else if (q) liste = liste.filter(k => { if (!dexSichtbar(k)) return false; const n = UM.namen.get(k); return n && ((n.de || '').toLowerCase().includes(q) || n.sci.toLowerCase().includes(q)); });
+  const box = $('#dex-raster', ziel);
+  box.innerHTML = liste.slice(0, DEX.mehr).map(k => dexEintrag(k)).join('')
+    || `<p class="grau">${q && !nrSuche ? 'Keine Treffer unter den aufgedeckten Arten. Die Suche findet nur Namen, die schon geladen sind.' : 'Keine Einträge.'}</p>`;
+  $$('[data-dex]', box).forEach(b => {
+    const k = +b.dataset.dex;
+    b.onclick = () => dexEintragOeffnen(k);
+    if (dexSichtbar(k) && !UM.namen.has(k)) umName(k).then(nm => { if (nm) { const x = $('b', b); if (x) x.textContent = nm.de || nm.sci; const bild = $('.dex-bild', b); if (bild) { bild.dataset.inat = nm.sci; vorschauBeobachter?.observe(bild); } } });
+    const bild = $('.dex-bild[data-inat]', b); if (bild) vorschauBeobachter?.observe(bild);
+  });
+  const mehr = $('#dex-mehr', ziel);
+  mehr.innerHTML = liste.length > DEX.mehr ? `<button class="knopf">Weitere ${Math.min(120, liste.length - DEX.mehr)} von ${(liste.length - DEX.mehr).toLocaleString('de-AT')}</button>` : '';
+  if (mehr.firstChild) mehr.firstChild.onclick = () => { DEX.mehr += 120; dexRasterFuellen(ziel); };
+}
+function dexEintrag(k) {
+  const s = dexStufe(k), sl = seltenheit(DEX.zahl.get(k) || 1), sicht = dexSichtbar(k), nm = UM.namen.get(k), gid = DEX.gruppeVon.get(k) || '';
+  const name = sicht ? (nm ? esc(nm.de || nm.sci) : '…') : '???';
+  return `<button class="dex-eintrag stufe-${s} ${sicht ? '' : 'verdeckt'}" data-dex="${k}" title="${sl.name}${s === 3 ? ' · dokumentiert' : s === 2 ? ' · beobachtet' : ''}">
+    <span class="dex-nr">${dexNrText(DEX.nr.get(k))}</span><span class="dex-stufe">${s === 3 ? '◆' : s === 2 ? '◈' : '◇'}</span>
+    <span class="dex-bild" ${sicht && nm ? `data-inat="${esc(nm.sci)}"` : ''}>${sicht ? icon('blatt') : `<span class="dex-silhouette">${dexFigur(gid)}</span>`}</span>
+    <b>${name}</b><span class="dex-selten ${sl.id}">${sl.name}</span></button>`;
+}
+async function dexEintragOeffnen(k) {
+  if (dexSichtbar(k)) { umArtDialog(k); return; }
+  const sl = seltenheit(DEX.zahl.get(k)), gid = DEX.gruppeVon.get(k), g = UM_GRUPPEN.find(x => x.id === gid);
+  const d = dialogOeffnen({ titel: `${dexNrText(DEX.nr.get(k))} · noch nicht entdeckt`, groesse: 'schmal', inhalt: `
+    <div class="dex-raetsel"><div class="dex-silhouette gross">${dexFigur(gid)}</div>
+    <p><b>Gruppe:</b> ${g ? g.name : 'sonstige'}<br><b>Seltenheit:</b> ${sl.name} (${DEX.zahl.get(k).toLocaleString('de-AT')} GBIF-Nachweise im Umkreis)</p>
+    <p data-dex-hinweis class="grau">Lade Hinweise …</p></div>`,
+    fuss: `<button class="knopf primaer" data-aufdecken>Aufdecken</button>` });
+  $('[data-aufdecken]', d).onclick = () => { dialogSchliessen(); umArtDialog(k); };
+  try {
+    const [m, nm] = await Promise.all([umJson(`${GBIF}/occurrence/search?${umFilter('&taxonKey=' + k)}&limit=0&facet=month&facetLimit=12`), umName(k)]);
+    const monate = (m.facets?.[0]?.counts || []).map(c => +c.name).sort((a, b) => a - b);
+    const x = $('[data-dex-hinweis]', d); if (!x) return;
+    x.className = '';
+    x.innerHTML = `<b>Gemeldet in:</b> ${monate.length ? monate.map(i => MONATE[i - 1]).join(', ') : 'ohne Monatsangabe'}<br>${nm?.fam ? `<b>Familie:</b> ${esc(nm.fam)}<br>` : ''}${nm?.sci ? `<b>Anfangsbuchstabe:</b> ${esc(nm.sci[0])}…` : ''}`;
+  } catch (e) { const x = $('[data-dex-hinweis]', d); if (x) x.textContent = 'Hinweise brauchen Internet.'; }
+}
+
+/* ---------- Reiter Abzeichen ---------- */
+const ABZEICHEN = [
+  { id: 'erster', name: 'Erster Eintrag', text: 'Eine Art dokumentiert', ziel: 1, wert: b => b.dok, figur: '◆' },
+  { id: 'zehn', name: 'Zehn im Feldbuch', text: '10 Arten dokumentiert', ziel: 10, wert: b => b.dok, figur: 'X' },
+  { id: 'fuenfzig', name: 'Fünfzig im Feldbuch', text: '50 Arten dokumentiert', ziel: 50, wert: b => b.dok, figur: 'L' },
+  { id: 'hundert', name: 'Hundert im Feldbuch', text: '100 Arten dokumentiert', ziel: 100, wert: b => b.dok, figur: 'C' },
+  { id: 'raritaet', name: 'Raritätenjäger', text: 'Eine sehr seltene Art (1–3 Nachweise im Umkreis) dokumentiert', ziel: 1, wert: b => b.sehrSelten, figur: '★' },
+  { id: 'neu', name: 'Neu für die Region', text: 'Eine Art dokumentiert, die im Umkreis noch nie gemeldet wurde', ziel: 1, wert: b => b.neu.length, figur: '!' },
+  { id: 'jahreszeiten', name: 'Vier Jahreszeiten', text: 'Dieselbe Art in Frühling, Sommer, Herbst und Winter beobachtet', ziel: 4, wert: () => dexJahreszeiten(), figur: '☼' },
+  { id: 'nacht', name: 'Nachtschicht', text: 'Eine Beobachtung zwischen 21 und 5 Uhr', ziel: 1, wert: () => D.beobachtungen.some(b => b.zeit && (b.zeit >= '21:00' || b.zeit < '05:00')) ? 1 : 0, figur: '☾' },
+  { id: 'totholz', name: 'Totholz-Kenner', text: '10 Pilzarten auf Holz dokumentiert (liegend, stehend, Stubben)', ziel: 10, wert: () => dexTotholzPilze(), figur: '⌘' },
+  { id: 'amphibien', name: 'Laichzeit', text: '5 Amphibienarten der Region dokumentiert', ziel: 5, taxon: { key: 131 }, figur: '◉' },
+  { id: 'spechte', name: 'Spechtrevier', text: 'Alle Spechtarten der Region dokumentiert', ziel: 'alle', taxon: { name: 'Picidae', rang: 'FAMILY' }, figur: '♠' },
+  { id: 'eulen', name: 'Nachtwache', text: '2 Eulenarten der Region dokumentiert', ziel: 2, taxon: { name: 'Strigidae', rang: 'FAMILY' }, figur: '◎' },
+  { id: 'orchideen', name: 'Orchideenkenner', text: '3 Orchideenarten der Region dokumentiert', ziel: 3, taxon: { name: 'Orchidaceae', rang: 'FAMILY' }, figur: '✿' },
+  { id: 'libellen', name: 'Libellenblick', text: '10 Libellenarten der Region dokumentiert', ziel: 10, taxon: { name: 'Odonata', rang: 'ORDER' }, figur: '✦' },
+  { id: 'ritter', name: 'Ritterschlag', text: 'Alle Ritterfalter der Region dokumentiert (Schwalbenschwanz, Segelfalter …)', ziel: 'alle', taxon: { name: 'Papilionidae', rang: 'FAMILY' }, figur: '♦' },
+  { id: 'roehrlinge', name: 'Röhrlingsrunde', text: '5 Röhrlingsarten der Region dokumentiert', ziel: 5, taxon: { name: 'Boletaceae', rang: 'FAMILY' }, figur: '☂' },
+  { id: 'fledermaus', name: 'Fledermausnacht', text: 'Eine Fledermausart nachgewiesen (Foto, Detektor-Aufnahme als Foto/Spektrogramm)', ziel: 1, taxon: { name: 'Chiroptera', rang: 'ORDER' }, figur: '⋀' }
+];
+function dexJahreszeiten() {
+  const s = m => [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0][m];   // Winter Dez–Feb, Frühling Mär–Mai …
+  let best = 0;
+  for (const f of DEX.eigen.values()) best = Math.max(best, new Set(f.daten.map(d => s(new Date(d.datum).getMonth()))).size);
+  return best;
+}
+function dexTotholzPilze() {
+  let n = 0;
+  for (const f of DEX.eigen.values()) if (f.taxon && gruppe(f.taxon.gruppe).reich === 'Funga' && f.daten.some(d => d.foto && /Holz|Stubben/.test(d.substrat))) n++;
+  return n;
+}
+async function dexAbzeichenTaxa(a) {
+  if (DEX.abz[a.id]) return DEX.abz[a.id];
+  const w = await umZwischen(umSchluessel('abz-' + a.id), 14, async () => {
+    let key = a.taxon.key;
+    if (!key) {
+      const m = await umJson(`${GBIF}/species/match?name=${encodeURIComponent(a.taxon.name)}&rank=${a.taxon.rang}&strict=true`);
+      if (!m.usageKey || m.rank !== a.taxon.rang) throw new Error('Taxon nicht eindeutig');
+      key = m.usageKey;
+    }
+    const r = await umJson(`${GBIF}/occurrence/search?${umFilter('&taxonKey=' + key)}&limit=0&facet=speciesKey&facetLimit=500`);
+    return { arten: (r.facets?.[0]?.counts || []).map(c => +c.name) };
+  });
+  return DEX.abz[a.id] = new Set(w.arten);
+}
+async function dexAbzeichenZeichnen(ziel) {
+  const b = dexBilanz();
+  ziel.innerHTML = `<div class="dex-abzeichen">${ABZEICHEN.map(a => `<div class="dex-abz" data-abz="${a.id}"><div class="dex-abz-figur">${a.figur}</div><b>${a.name}</b><small>${a.text}</small><div class="dex-abz-stand">…</div></div>`).join('')}</div>
+    <p class="grau" style="font-size:12px;margin-top:12px">Gruppen-Abzeichen beziehen sich auf die Arten, die in GBIF für den Umkreis gemeldet sind. Gezählt wird nur Dokumentiertes (Foto oder Beleg).</p>`;
+  for (const a of ABZEICHEN) {
+    const box = $(`[data-abz="${a.id}"]`, ziel);
+    let wert, ziel_ = a.ziel;
+    try {
+      if (a.taxon) {
+        const set = await dexAbzeichenTaxa(a);
+        if (!box.isConnected) return;
+        wert = [...set].filter(k => dexStufe(k) === 3).length;
+        if (ziel_ === 'alle') ziel_ = set.size;
+        if (!set.size) { box.classList.add('leer'); $('.dex-abz-stand', box).textContent = 'im Umkreis nicht gemeldet'; continue; }
+        ziel_ = Math.min(ziel_, set.size);
+      } else wert = a.wert(b);
+      const fertig = wert >= ziel_;
+      box.classList.toggle('erreicht', fertig);
+      $('.dex-abz-stand', box).innerHTML = fertig ? 'erreicht' : `<span class="dex-abz-balken"><span style="width:${Math.round(Math.min(1, wert / ziel_) * 100)}%"></span></span>${wert} / ${ziel_}`;
+    } catch (e) { $('.dex-abz-stand', box).textContent = 'GBIF nicht erreichbar'; }
+  }
+}
+
+/* ---------- Reiter Monatsaufträge ---------- */
+async function dexAuftraegeZeichnen(ziel) {
+  const jetzt = new Date(), m = jetzt.getMonth() + 1, monat = MONATSNAMEN[m - 1];
+  ziel.innerHTML = `<p class="grau">Lade, was im ${monat} in der Region gemeldet wurde …</p>`;
+  let mon;
+  try {
+    mon = await umZwischen(umSchluessel('monat-' + m), 14, async () => {
+      const arten = [];
+      for (let s = 0; s < 5; s++) {
+        const r = await umJson(`${GBIF}/occurrence/search?${umFilter('&month=' + m)}&limit=0&facet=speciesKey&facetLimit=1000&facetOffset=${s * 1000}`);
+        const c = r.facets?.[0]?.counts || []; c.forEach(x => arten.push([+x.name, x.count]));
+        if (c.length < 1000) break;
+      }
+      return { arten };
+    });
+  } catch (e) { ziel.innerHTML = '<div class="warnung">GBIF ist gerade nicht erreichbar.</div>'; return; }
+  if (aktuelleAnsicht !== 'feldbuch') return;
+  const imMonat = new Map(mon.arten);
+  const proGruppe = UM_GRUPPEN.filter(g => g.id !== 'alle').map(g => ({ g, arten: mon.arten.filter(([k]) => DEX.gruppeVon.get(k) === g.id) })).filter(x => x.arten.length);
+  const auftraege = proGruppe.sort((a, b) => b.arten.length - a.arten.length).slice(0, 3).map(({ g, arten }) => {
+    const set = new Set(arten.map(a => a[0])), soll = Math.min(3, set.size);
+    // Fortschritt: in diesem Monat (dieses Jahr) mit Foto dokumentierte Arten aus dieser Menge
+    const ist = [...DEX.eigen.entries()].filter(([k, f]) => set.has(k) && f.daten.some(d => d.foto && d.datum.slice(0, 7) === `${jetzt.getFullYear()}-${String(m).padStart(2, '0')}`)).length;
+    return { g, n: set.size, soll, ist: Math.min(ist, soll) };
+  });
+  const offen = mon.arten.filter(([k]) => DEX.nr.has(k) && dexStufe(k) < 3).slice(0, 24);
+  ziel.innerHTML = `<p style="margin-top:0">Im <b>${monat}</b> wurden im Umkreis bisher <b>${imMonat.size.toLocaleString('de-AT')}</b> Arten gemeldet (alle Jahre zusammen). Daraus entstehen die Aufträge für diesen Monat.</p>
+    <div class="dex-auftraege">${auftraege.map(a => `<div class="dex-auftrag ${a.ist >= a.soll ? 'erreicht' : ''}"><span class="farbpunkt" style="background:${a.g.farbe}"></span>
+      <div><b>${a.g.name}: ${a.soll} von ${a.n} Arten</b><small>Dokumentiere im ${monat} ${a.soll} der ${a.n} ${a.g.name}-Arten, die hier im ${monat} gemeldet wurden.</small>
+      <span class="dex-abz-balken"><span style="width:${Math.round(a.ist / a.soll * 100)}%"></span></span><small>${a.ist >= a.soll ? 'erledigt' : `${a.ist} / ${a.soll}`}</small></div></div>`).join('')}</div>
+    <h3 class="mf-zwischen">Jetzt aktiv und noch nicht dokumentiert</h3>
+    <div class="dex-raster">${offen.map(([k]) => dexEintrag(k)).join('')}</div>
+    <p class="grau" style="font-size:12px">Sortiert nach der Zahl der ${monat}-Meldungen. Viele Meldungen heißen: gut zu finden, oder viel beobachtet (Vögel am Futterplatz zum Beispiel).</p>`;
+  $$('[data-dex]', ziel).forEach(b => {
+    const k = +b.dataset.dex; b.onclick = () => dexEintragOeffnen(k);
+    if (dexSichtbar(k) && !UM.namen.has(k)) umName(k).then(nm => { if (nm) { const x = $('b', b); if (x) x.textContent = nm.de || nm.sci; const bild = $('.dex-bild', b); if (bild) { bild.dataset.inat = nm.sci; vorschauBeobachter?.observe(bild); } } });
+    const bild = $('.dex-bild[data-inat]', b); if (bild) vorschauBeobachter?.observe(bild);
+  });
+}
+const MONATSNAMEN = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
 </script>
 </body>
