@@ -4332,21 +4332,43 @@ function umPolygone(geom) { return !geom ? [] : geom.type === 'Polygon' ? [geom.
 function umPunktImGebiet(lng, lat, f) {
   return umPolygone(f.geometry).some(poly => umPunktImRing(lng, lat, poly[0]) && !poly.slice(1).some(h => umPunktImRing(lng, lat, h)));
 }
-// WKT für GBIF: äußere Ringe, gegen den Uhrzeigersinn, auf höchstens ~240 Punkte ausgedünnt
+// Douglas-Peucker: formtreue Vereinfachung eines Rings ([lng,lat]-Paare)
+function umDP(pkte, tol) {
+  if (pkte.length < 4) return pkte.slice();
+  const behalten = new Uint8Array(pkte.length); behalten[0] = behalten[pkte.length - 1] = 1;
+  const stapel = [[0, pkte.length - 1]];
+  while (stapel.length) {
+    const [a, b] = stapel.pop(); let max = 0, idx = -1;
+    const [x1, y1] = pkte[a], [x2, y2] = pkte[b], dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
+    for (let i = a + 1; i < b; i++) {
+      const [x, y] = pkte[i];
+      let tt = l2 ? ((x - x1) * dx + (y - y1) * dy) / l2 : 0; tt = Math.max(0, Math.min(1, tt));
+      const d = Math.hypot(x - (x1 + tt * dx), y - (y1 + tt * dy));
+      if (d > max) { max = d; idx = i; }
+    }
+    if (max > tol && idx > 0) { behalten[idx] = 1; stapel.push([a, idx], [idx, b]); }
+  }
+  return pkte.filter((_, i) => behalten[i]);
+}
+// WKT für GBIF: äußere Ringe, gegen den Uhrzeigersinn, formtreu auf höchstens ~250 Punkte vereinfacht
 function umWkt(geom) {
-  const polys = umPolygone(geom).map(p => p[0]);
-  const gesamt = polys.reduce((s, r) => s + r.length, 0), schritt = Math.max(1, Math.ceil(gesamt / 240));
-  const ringe = polys.map(r => {
-    let d = r.filter((_, i) => i % schritt === 0);
-    if (d.length < 4) d = r.slice();
+  const polys = umPolygone(geom).map(p => p[0]).filter(r => r.length >= 4);
+  if (!polys.length) return null;
+  let tol = 0.00005, ringe;
+  for (let v = 0; v < 14; v++) {
+    ringe = polys.map(r => umDP(r, tol)).filter(r => r.length >= 4);
+    if (ringe.reduce((s, r) => s + r.length, 0) <= 250) break;
+    tol *= 1.8;
+  }
+  const teile = ringe.map(d => {
     let fl = 0; for (let i = 0; i < d.length; i++) { const [x1, y1] = d[i], [x2, y2] = d[(i + 1) % d.length]; fl += x1 * y2 - x2 * y1; }
-    if (fl < 0) d.reverse();
-    d = d.map(([x, y]) => `${x.toFixed(4)} ${y.toFixed(4)}`);
-    if (d[0] !== d[d.length - 1]) d.push(d[0]);
-    return d.length >= 4 ? `((${d.join(',')}))` : null;
-  }).filter(Boolean);
-  if (!ringe.length) return null;
-  return ringe.length === 1 ? `POLYGON${ringe[0]}` : `MULTIPOLYGON(${ringe.join(',')})`;
+    if (fl < 0) d = d.slice().reverse();
+    const s = d.map(([x, y]) => `${x.toFixed(5)} ${y.toFixed(5)}`);
+    if (s[0] !== s[s.length - 1]) s.push(s[0]);
+    return `((${s.join(',')}))`;
+  });
+  if (!teile.length) return null;
+  return teile.length === 1 ? `POLYGON${teile[0]}` : `MULTIPOLYGON(${teile.join(',')})`;
 }
 
 // Dichtekacheln nur innerhalb des Kreises, mit denselben Filtern wie die Zählungen (GBIF-Maps „adhoc“)
@@ -4534,13 +4556,33 @@ async function umSchutzFokus(siteId) {
     <p style="font-size:12.5px;margin:0 0 8px"><a href="https://www.protectedplanet.net/${p.site_id}" target="_blank" rel="noopener">Eintrag auf Protected Planet</a> · Abgrenzung laut WDPA, amtlich verbindlich ist die Landesverordnung.</p>
     <p class="grau">Lade GBIF-Nachweise im Gebiet …</p>`;
   const wkt = umWkt(f.geometry);
-  if (!wkt) { ziel.querySelector('p.grau').textContent = 'Gebietsform konnte nicht ausgewertet werden.'; return; }
+  const zusatz = `hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT${umTaxon(g)}`;
   try {
-    const r = await umJson(`${GBIF}/occurrence/search?geometry=${encodeURIComponent(wkt)}&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT${umTaxon(g)}&limit=0&facet=speciesKey&facetLimit=300`);
+    if (!wkt) throw new Error('keine Form');
+    const r = await umJson(`${GBIF}/occurrence/search?geometry=${encodeURIComponent(wkt)}&${zusatz}&limit=0&facet=speciesKey&facetLimit=300`);
     if (UMK?.auswahl?.gebiet !== siteId) return;
     const arten = (r.facets?.[0]?.counts || []).map(c => [+c.name, c.count]);
-    umErgebnisListe(ziel, arten, `${r.count.toLocaleString('de-AT')} Nachweise im ganzen Gebiet · ${arten.length >= 300 ? 'über 300' : arten.length} Arten${g.key ? ' · ' + g.name : ''}`);
-  } catch (e) { ziel.querySelector('p.grau').textContent = 'GBIF ist gerade nicht erreichbar (oder die Gebietsform ist zu komplex).'; }
+    umErgebnisListe(ziel, arten, `${r.count.toLocaleString('de-AT')} Nachweise im Gebiet (Umriss vereinfacht) · ${arten.length >= 300 ? 'über 300' : arten.length} Arten${g.key ? ' · ' + g.name : ''}`);
+  } catch (e) {
+    // Rückfall: Nachweise im umschließenden Rechteck holen und selbst gegen den Gebietsumriss prüfen
+    try {
+      const b = L.geoJSON(f).getBounds(), z = {}, MAX = 12;
+      let geholt = 0, drin = 0, gesamt = 0;
+      for (let s = 0; s < MAX; s++) {
+        const r = await umJson(`${GBIF}/occurrence/search?decimalLatitude=${b.getSouth().toFixed(5)},${b.getNorth().toFixed(5)}&decimalLongitude=${b.getWest().toFixed(5)},${b.getEast().toFixed(5)}&${zusatz}&limit=300&offset=${s * 300}`);
+        if (UMK?.auswahl?.gebiet !== siteId) return;
+        gesamt = r.count;
+        for (const o of r.results || []) {
+          geholt++;
+          if (o.speciesKey && umPunktImGebiet(o.decimalLongitude, o.decimalLatitude, f)) { drin++; z[o.speciesKey] = (z[o.speciesKey] || 0) + 1; }
+        }
+        if (r.endOfRecords) break;
+      }
+      const arten = Object.entries(z).map(([k, n]) => [+k, n]).sort((a, b) => b[1] - a[1]);
+      umErgebnisListe(ziel, arten, `${drin.toLocaleString('de-AT')} Nachweise im Gebiet · ${arten.length} Arten${g.key ? ' · ' + g.name : ''}`
+        + (geholt < gesamt ? ` · Stichprobe: ${geholt.toLocaleString('de-AT')} von ${gesamt.toLocaleString('de-AT')} Nachweisen im umgebenden Rechteck geprüft` : ''));
+    } catch (e2) { ziel.querySelector('p.grau').textContent = 'GBIF ist gerade nicht erreichbar.'; }
+  }
 }
 // kompakte Liste im Kartenfeld
 async function umErgebnisListe(ziel, arten, kopf) {
@@ -4693,7 +4735,8 @@ async function umSchutzZeichnen(ziel) {
   ziel.innerHTML = '<p class="grau">Lade Schutzgebiete aus der WDPA …</p>';
   let s; try { s = await umSchutzLaden(); } catch (e) { ziel.innerHTML = '<div class="warnung">Die WDPA (Protected Planet) ist gerade nicht erreichbar.</div>'; return; }
   if (!umNoch()) return;
-  const liste = [...s.features].sort((a, b) => umSchutzArt(a.properties).name.localeCompare(umSchutzArt(b.properties).name) || (b.properties.gis_area || 0) - (a.properties.gis_area || 0));
+  const RANG = ['natura', 'ramsar', 'nsg', 'glt', 'lsg'];
+  const liste = [...s.features].sort((a, b) => RANG.indexOf(umSchutzArt(a.properties).id) - RANG.indexOf(umSchutzArt(b.properties).id) || (b.properties.gis_area || 0) - (a.properties.gis_area || 0));
   ziel.innerHTML = `<div class="tabellen-rahmen"><table class="tabelle"><thead><tr><th>Gebiet</th><th>Art</th><th>Bezeichnung</th><th>Seit</th><th style="text-align:right">Fläche</th><th></th></tr></thead><tbody>
     ${liste.map(f => { const p = f.properties, a = umSchutzArt(p); return `<tr class="klickbar" data-um-zeige="${p.site_id}"><td><b>${esc(p.name)}</b></td>
       <td><span class="etikett"><span class="farbpunkt" style="background:${a.farbe}"></span>${a.name}</span></td><td class="dt">${esc(p.desig || '')}</td>
