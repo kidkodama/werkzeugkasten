@@ -65,6 +65,15 @@ a{color:#2c4d3c}
 <tr><td>Umgebung</td><td>Alle GBIF-Artnachweise im Umkreis von Litzelsdorf (Standard 25 km, auch 5/10/50 km oder um dein Grundstück), Schutzgebiete und Naturelemente. Siehe Abschnitt 5b.</td></tr>
 </table>
 
+<h2>4a. Lebensräume aus Karten vorschlagen</h2>
+<p><b>Lebensräume → „Aus Karten vorschlagen“</b> (oder Karte → Daten). Das Werkzeug liest die OpenStreetMap-Objekte innerhalb deiner Grundstücksgrenze aus, zum Beispiel Bäche und Gräben, Teiche, Feuchtflächen, Wald (Laub, Nadel, Misch), Gebüsch, Wiesen, Hecken, Wege und Gebäude. Es ordnet sie einer Biotoptypengruppe zu und schneidet sie auf die Grenze zu.</p>
+<ul>
+<li>Linien werden zu Streifen: Bach 2,5 m, Graben 1,5 m, Hecke 4 m, Forstweg 3 m (oder die Breite aus OSM). Die Breite kannst du je Vorschlag ändern. Für Bäche gibt es zusätzlich einen <b>Uferstreifen</b> (5 m je Seite, anfangs abgewählt).</li>
+<li>Überlappungen werden aufgelöst: Wasser vor Ufer vor Wegen vor Hecken vor Flächen. Der Bach wird also aus dem Wald ausgeschnitten. Schon kartierte Lebensräume werden ausgespart (abschaltbar).</li>
+<li>Gruppe ändern, an- und abwählen, dann „übernehmen“. Die Flächen landen als Lebensräume mit Quelle und Prüfhinweis in der Beschreibung und lassen sich auf der Karte nachbearbeiten.</li>
+<li>Grenzen: OSM ist von Freiwilligen erfasst, oft grob und manchmal veraltet. Ob ein Wald naturnah oder ein Forst ist, steht dort meist nicht. Aussparungen (z. B. ein Teich im Wald) werden nicht mitgespeichert. Abfragen gehen an öffentliche Overpass-Server. Fallen die deutschen Server aus, wird als letzte Ausweichstelle der Server von mail.ru (Russland) genutzt, der dabei den Kartenausschnitt deines Grundstücks erfährt.</li>
+</ul>
+
 <h2>5a. Bestimmen – so geht es am schnellsten</h2>
 <ol>
 <li><b>Bestimmung → Merkmalsfilter</b>, Gruppe wählen (Bäume &amp; Sträucher, Kräuter &amp; Farne, Großpilze, Tiere).</li>
