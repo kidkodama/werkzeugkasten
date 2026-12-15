@@ -4347,6 +4347,14 @@ function umWkt(geom) {
   return ringe.length === 1 ? `POLYGON${ringe[0]}` : `MULTIPOLYGON(${ringe.join(',')})`;
 }
 
+// Dichtekacheln nur innerhalb des Kreises, mit denselben Filtern wie die Zählungen (GBIF-Maps „adhoc“)
+function umDichteUrl(taxonKey, hex = 28) {
+  const o = umOrt();
+  const wkt = umWkt({ type: 'Polygon', coordinates: [umKreisRing(o.la, o.lo, o.km, 64).map(([la, lo]) => [lo, la])] });
+  return `https://api.gbif.org/v2/map/occurrence/adhoc/{z}/{x}/{y}@1x.png?srs=EPSG:3857&style=green.poly&bin=hex&hexPerTile=${hex}`
+    + `&hasGeospatialIssue=false&occurrenceStatus=PRESENT${taxonKey ? '&taxonKey=' + taxonKey : ''}&geometry=${encodeURIComponent(wkt)}`;
+}
+
 /* ---------- Ansicht ---------- */
 const UM_REITER = [['karte', 'Karte'], ['arten', 'Artenliste'], ['schutz', 'Schutzgebiete'], ['quellen', 'Quellen & Grenzen']];
 function ansichtUmgebung(el) {
@@ -4403,19 +4411,20 @@ function umKarteZeichnen(ziel) {
       <h3>Artengruppe</h3>
       <select id="um-gruppe">${UM_GRUPPEN.map(g => `<option value="${g.id}" ${g.id === gid ? 'selected' : ''}>${g.name}</option>`).join('')}</select>
       <h3>Ebenen</h3>
-      ${[['dichte', 'Nachweisdichte (GBIF, Sechsecke)', '#e8a33b'], ['schutz', 'Schutzgebiete (WDPA)', '#a63d40'], ['natur', 'Naturdenkmäler, Feuchtflächen, Quellen (OSM)', '#b5651d'], ['grenze', 'Dein Grundstück', '#f6d743']]
+      ${[['dichte', 'Nachweisdichte (GBIF, Sechsecke)', '#5b8c4e'], ['schutz', 'Schutzgebiete (WDPA)', '#a63d40'], ['natur', 'Naturdenkmäler, Feuchtflächen, Quellen (OSM)', '#b5651d'], ['grenze', 'Dein Grundstück', '#f6d743']]
         .map(([k, n, c]) => `<label class="ebene-zeile"><input type="checkbox" data-um-ebene="${k}" ${ein[k] ? 'checked' : ''}><span class="farbpunkt" style="background:${c}"></span>${n}</label>`).join('')}
       <div class="um-legende" data-um-legende></div>
       <h3>Grundkarte</h3>
       <select id="um-grundkarte">${Object.entries(GRUNDKARTEN).map(([k, g]) => `<option value="${k}" ${(D.einstellungen.umGrundkarte || 'karte') === k ? 'selected' : ''}>${g.name}</option>`).join('')}</select>
-      <p class="grau" style="font-size:12px;margin-top:14px">Dichte: gelb = wenige, rot = viele Nachweise je Sechseck (alle Jahre). Außerhalb des ${o.km}-km-Kreises abgedunkelt.</p>
+      <p class="grau" style="font-size:12px;margin-top:14px">Sechsecke: hellgrün = wenige, dunkelgrün = viele Nachweise (alle Jahre, gleiche Filter wie die Zahlen oben). Außerhalb des ${o.km}-km-Kreises abgedunkelt.</p>
     </aside></div>`;
   const karte = L.map('um-karte', { zoomControl: true, maxZoom: 19 });
   UMK = { karte, grund: grundkarteHinzufuegen(karte, D.einstellungen.umGrundkarte || 'karte'), ebenen: {}, auswahl: null };
   L.control.scale({ imperial: false }).addTo(karte);
   const ring = umKreisRing(o.la, o.lo, o.km);
   karte.fitBounds(L.latLngBounds(ring), { padding: [10, 10] });
-  L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]], ring], { stroke: false, fillColor: '#1f3a2d', fillOpacity: .38, interactive: false }).addTo(karte);
+  setTimeout(() => { if (UMK?.karte === karte) { karte.invalidateSize(); karte.fitBounds(L.latLngBounds(ring), { padding: [10, 10] }); } }, 60);
+  L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]], ring], { stroke: false, fillColor: '#1f3a2d', fillOpacity: .3, interactive: false }).addTo(karte);
   L.polygon(ring, { color: '#1f3a2d', weight: 2, dashArray: '6 5', fill: false, interactive: false }).addTo(karte);
   L.marker([o.la, o.lo], { icon: L.divIcon({ className: 'um-ortmarke', html: `<span>${esc(o.name)}</span>`, iconSize: null }), interactive: false }).addTo(karte);
   umEbenenZeichnen();
@@ -4431,8 +4440,8 @@ function umEbenenZeichnen() {
   Object.values(ebenen).forEach(l => karte.removeLayer(l)); UMK.ebenen = {};
   const leg = $('[data-um-legende]');
   if (ein.dichte) {
-    UMK.ebenen.dichte = L.tileLayer(`https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?srs=EPSG:3857&style=classic.poly&bin=hex&hexPerTile=48${g.key ? '&taxonKey=' + g.key : ''}`,
-      { opacity: .8, maxZoom: 19, maxNativeZoom: 16, attribution: 'Nachweise: <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a>' }).addTo(karte);
+    UMK.ebenen.dichte = L.tileLayer(umDichteUrl(g.key),
+      { opacity: .85, maxZoom: 19, maxNativeZoom: 16, attribution: 'Nachweise: <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a>' }).addTo(karte);
   }
   if (ein.grenze) {
     const fl = D.flaechen.filter(f => f.typ === 'grenze' && f.geom?.type === 'Polygon');
@@ -4640,7 +4649,7 @@ async function umArtDialog(k) {
   grundkarteHinzufuegen(karte, 'karte');
   const ring = umKreisRing(o.la, o.lo, o.km);
   karte.fitBounds(L.latLngBounds(ring));
-  L.tileLayer(`https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?srs=EPSG:3857&style=classic.poly&bin=hex&hexPerTile=40&taxonKey=${k}`, { opacity: .85, maxNativeZoom: 16, attribution: 'GBIF' }).addTo(karte);
+  L.tileLayer(umDichteUrl(k, 22), { opacity: .9, maxNativeZoom: 16, attribution: 'GBIF' }).addTo(karte);
   L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]], ring], { stroke: false, fillColor: '#1f3a2d', fillOpacity: .38, interactive: false }).addTo(karte);
   L.polygon(ring, { color: '#1f3a2d', weight: 1.5, dashArray: '5 4', fill: false, interactive: false }).addTo(karte);
   const ub = $('[data-um-uebernehmen]', d);
