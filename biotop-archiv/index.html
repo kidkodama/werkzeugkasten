@@ -4355,6 +4355,16 @@ function umDichteUrl(taxonKey, hex = 28) {
     + `&hasGeospatialIssue=false&occurrenceStatus=PRESENT${taxonKey ? '&taxonKey=' + taxonKey : ''}&geometry=${encodeURIComponent(wkt)}`;
 }
 
+// Kacheln, die den Kreis nicht berühren, gar nicht erst anfragen (GBIF liefert dort Fehlerbilder)
+const UM_LEER = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const UmKreisKacheln = L.TileLayer.extend({
+  getTileUrl(c) {
+    const o = umOrt(), b = this._tileCoordsToBounds(c);
+    const nah = [Math.min(Math.max(o.la, b.getSouth()), b.getNorth()), Math.min(Math.max(o.lo, b.getWest()), b.getEast())];
+    return distanzM(nah, [o.la, o.lo]) > o.km * 1000 ? UM_LEER : L.TileLayer.prototype.getTileUrl.call(this, c);
+  }
+});
+
 /* ---------- Ansicht ---------- */
 const UM_REITER = [['karte', 'Karte'], ['arten', 'Artenliste'], ['schutz', 'Schutzgebiete'], ['quellen', 'Quellen & Grenzen']];
 function ansichtUmgebung(el) {
@@ -4440,7 +4450,7 @@ function umEbenenZeichnen() {
   Object.values(ebenen).forEach(l => karte.removeLayer(l)); UMK.ebenen = {};
   const leg = $('[data-um-legende]');
   if (ein.dichte) {
-    UMK.ebenen.dichte = L.tileLayer(umDichteUrl(g.key),
+    UMK.ebenen.dichte = new UmKreisKacheln(umDichteUrl(g.key),
       { opacity: .85, maxZoom: 19, maxNativeZoom: 16, attribution: 'Nachweise: <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a>' }).addTo(karte);
   }
   if (ein.grenze) {
@@ -4649,7 +4659,7 @@ async function umArtDialog(k) {
   grundkarteHinzufuegen(karte, 'karte');
   const ring = umKreisRing(o.la, o.lo, o.km);
   karte.fitBounds(L.latLngBounds(ring));
-  L.tileLayer(umDichteUrl(k, 22), { opacity: .9, maxNativeZoom: 16, attribution: 'GBIF' }).addTo(karte);
+  new UmKreisKacheln(umDichteUrl(k, 22), { opacity: .9, maxNativeZoom: 16, attribution: 'GBIF' }).addTo(karte);
   L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]], ring], { stroke: false, fillColor: '#1f3a2d', fillOpacity: .38, interactive: false }).addTo(karte);
   L.polygon(ring, { color: '#1f3a2d', weight: 1.5, dashArray: '5 4', fill: false, interactive: false }).addTo(karte);
   const ub = $('[data-um-uebernehmen]', d);
