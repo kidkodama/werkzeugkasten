@@ -961,6 +961,28 @@ label.feld small{font-weight:400;color:var(--text-3)}
 .mf-zwischen{font:600 15px var(--serif);margin:20px 0 8px;color:var(--text-2)}
 @media (max-width:1000px){.mf-raster{grid-template-columns:1fr}.mf-merkmale{position:static;max-height:none}}
 
+/* Umgebung (Artnachweise im Umkreis) */
+.um-karte{height:calc(100vh - 290px);min-height:520px;grid-template-columns:1fr 340px;border:1px solid var(--linie);border-radius:var(--radius);overflow:hidden;box-shadow:var(--schatten)}
+#um-karte{height:100%;min-height:400px;background:#dfe5d8}
+.um-karte .karten-panel{padding:14px}
+.um-ortmarke{background:none;border:0}
+.um-ortmarke span{display:inline-block;transform:translate(-50%,-50%);background:var(--moos);color:#fff;font:600 13px var(--serif);padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.3);white-space:nowrap;border:2px solid var(--flechte)}
+.um-flaeche{width:14px;height:10px;border:2px solid;border-radius:3px;flex:none}
+.um-liste{display:flex;flex-direction:column;gap:4px}
+.um-zeile{all:unset;cursor:pointer;display:grid;grid-template-columns:40px 1fr auto;gap:9px;align-items:center;padding:4px;border-radius:10px;border:1px solid transparent}
+.um-zeile:hover{background:var(--flechte-2);border-color:var(--linie)}
+.um-bild{width:40px;height:40px;border-radius:8px;background:var(--flechte-2);display:flex;align-items:center;justify-content:center;color:var(--text-3);overflow:hidden}
+.um-bild svg{width:18px;height:18px}.um-bild img{width:100%;height:100%;object-fit:cover}
+.um-text{min-width:0}.um-text b{display:block;font:600 14px/1.25 var(--serif);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.um-text i{display:block;font-size:12px;color:var(--text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.um-anzahl{font:600 12px var(--mono);color:var(--farn);background:rgba(79,125,90,.12);padding:2px 7px;border-radius:999px}
+.um-gebiet-knopf{justify-content:flex-start}
+.um-jahrzehnte{display:flex;align-items:flex-end;gap:3px;height:92px;border-bottom:1px solid var(--linie-2);padding-bottom:2px}
+.um-jahrzehnte div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0}
+.um-jahrzehnte span{display:block;width:100%;max-width:26px;background:var(--farn);border-radius:3px 3px 0 0}
+.um-jahrzehnte small{font-size:10px;color:var(--text-3)}
+@media (max-width:1000px){.um-karte{height:auto;grid-template-columns:1fr}.um-karte>div:first-child{height:60vh}}
+
 </style>
 </head>
 <body>
@@ -1167,6 +1189,7 @@ const ICON = {
   statistik: '<path d="M5 20V10M10 20V4M15 20v-7M20 20v-12"/>',
   bestimmung: '<path d="M12 3v6M6 9h12M6 9v5M18 9v5M3 14h6M15 14h6M3 14v5M9 14v5M15 14v5M21 14v5"/>',
   fotos: '<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l2-2h4l2 2"/>',
+  umgebung: '<circle cx="12" cy="12" r="9" stroke-dasharray="3 2.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
   daten: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', zu: '<path d="M6 6l12 12M18 6L6 18"/>', such: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
   export: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>', drucken: '<path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/>',
@@ -1932,10 +1955,10 @@ async function geojsonImport() {
 const NAV = [
   ['Erfassen', [['uebersicht', 'Übersicht'], ['karte', 'Karte'], ['beobachtungen', 'Beobachtungen'], ['fotos', 'Fotos']]],
   ['Archive', [['arten', 'Arteninventar'], ['belege', 'Herbar & Fungarium'], ['lebensraeume', 'Lebensräume'], ['aufnahmen', 'Vegetationsaufnahmen'], ['baeume', 'Bäume & Totholz'], ['messungen', 'Messungen']]],
-  ['Auswerten', [['statistik', 'Statistik'], ['bestimmung', 'Bestimmung']]],
+  ['Auswerten', [['statistik', 'Statistik'], ['bestimmung', 'Bestimmung'], ['umgebung', 'Umgebung']]],
   ['System', [['daten', 'Daten & Sicherung']]]
 ];
-const ANSICHTEN = { karte: el => ansichtKarte(el) };
+const ANSICHTEN = { karte: el => ansichtKarte(el), umgebung: el => ansichtUmgebung(el) };
 let aktuelleAnsicht = 'uebersicht';
 const diagramme = [];
 function navZeichnen() {
@@ -1948,6 +1971,7 @@ function navZeichnen() {
 function ansichtNeuZeichnen() {
   diagramme.splice(0).forEach(c => c.destroy());
   if (HK) { HK.karte.remove(); HK = null; }
+  if (UMK) { UMK.karte.remove(); UMK = null; }
   const el = $('#inhalt'); el.style.height = ''; el.scrollTop = 0;
   navZeichnen();
   (ANSICHTEN[aktuelleAnsicht] || ANSICHTEN.uebersicht)(el);
@@ -4126,6 +4150,563 @@ function monatsSpanne(liste) {
   const z = liste.map(Number).sort((a, b) => a - b);
   if (z.length === 12) return 'ganzjährig';
   return z.map(x => MONATE[x - 1]).join(', ');
+}
+
+/* =====================================================================
+   Umgebung – Artnachweise, Schutzgebiete und Naturflächen im Umkreis
+   (Vorbild: Gebietskarten Phong Nha / Huế, hier direkt aus den Diensten)
+   Quellen: GBIF (Nachweise, Dichtekarte), WDPA/UNEP-WCMC (Schutzgebiete),
+            OpenStreetMap/Overpass (Naturdenkmäler, Feuchtflächen),
+            iNaturalist (frei lizenzierte Vorschaubilder)
+   ===================================================================== */
+const UM_STANDARD = { name: 'Litzelsdorf', la: 47.217, lo: 16.167, km: 25 };   // Wikipedia: 47°13′N 16°10′O
+const UM_GRUPPEN = [
+  { id: 'alle', name: 'Alle Gruppen', key: null, farbe: '#1f3a2d' },
+  { id: 'pflanzen', name: 'Gefäßpflanzen', key: 7707728, farbe: '#4f8a4b' },
+  { id: 'moose', name: 'Moose', key: 35, farbe: '#2f7a6a' },
+  { id: 'pilze', name: 'Pilze & Flechten', key: 5, farbe: '#b5651d' },
+  { id: 'voegel', name: 'Vögel', key: 212, farbe: '#2f6f8f' },
+  { id: 'saeuger', name: 'Säugetiere', key: 359, farbe: '#7a5a43' },
+  { id: 'amphibien', name: 'Amphibien', key: 131, farbe: '#3c8d7d' },
+  { id: 'reptilien', name: 'Reptilien (Schuppenkriechtiere)', key: 11592253, farbe: '#6b8f3c' },
+  { id: 'fische', name: 'Fische', key: 204, farbe: '#4d79b5' },
+  { id: 'insekten', name: 'Insekten', key: 216, farbe: '#a63d40' },
+  { id: 'spinnen', name: 'Spinnentiere', key: 367, farbe: '#6d4c7d' },
+  { id: 'weichtiere', name: 'Schnecken & Muscheln', key: 52, farbe: '#b0795b' }
+];
+const umGruppe = id => UM_GRUPPEN.find(g => g.id === id) || UM_GRUPPEN[0];
+const UM = { facetten: {}, zahlen: null, namen: new Map(), namenGeladen: false, schutz: null, natur: null, mehr: 60, suche: '', treffer: null, laden: {} };
+let UMK = null;                                     // Leaflet-Karte dieser Ansicht
+const WDPA = 'https://services5.arcgis.com/Mj0hjvkNtV7NRhA7/arcgis/rest/services/WDPA_v0/FeatureServer/1/query';
+
+function umOrt() { return { ...UM_STANDARD, ...(D.einstellungen.umgebung || {}) }; }
+const umSchluessel = (zusatz) => { const o = umOrt(); return `um1|${o.la.toFixed(3)},${o.lo.toFixed(3)},${o.km}|${zusatz}`; };
+function umFilter(extra = '') {
+  const o = umOrt();
+  return `geoDistance=${o.la},${o.lo},${o.km}km&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT${extra}`;
+}
+const umTaxon = g => g.key ? `&taxonKey=${g.key}` : '';
+async function umJson(url) { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+async function umZwischen(schl, tage, holen) {
+  const g = await dbLesen('zugriffe', schl).catch(() => null);
+  if (g && Date.now() - g.zeit < tage * 864e5) return { ...g.wert, zeit: g.zeit, gespeichert: true };
+  const wert = await holen();
+  await dbSchreiben('zugriffe', schl, { zeit: Date.now(), wert }).catch(() => {});
+  return { ...wert, zeit: Date.now(), gespeichert: false };
+}
+
+/* ---------- Daten: Artenliste je Gruppe (GBIF-Facette, seitenweise) ---------- */
+function umFacetteLaden(gid, fortschritt) {
+  if (UM.facetten[gid]) return Promise.resolve(UM.facetten[gid]);
+  if (UM.laden[gid]) return UM.laden[gid];
+  const g = umGruppe(gid);
+  return UM.laden[gid] = umZwischen(umSchluessel('arten-' + gid), 14, async () => {
+    const arten = []; let gesamt = 0;
+    for (let s = 0; s < 30; s++) {            // GBIF liefert höchstens 1000 Facettenwerte je Abfrage
+      const r = await umJson(`${GBIF}/occurrence/search?${umFilter(umTaxon(g))}&limit=0&facet=speciesKey&facetLimit=1000&facetOffset=${s * 1000}`);
+      const c = r.facets?.[0]?.counts || []; gesamt = r.count;
+      c.forEach(x => arten.push([+x.name, x.count]));
+      if (fortschritt) fortschritt(arten.length);
+      if (c.length < 1000) break;
+    }
+    return { gesamt, arten };
+  }).then(w => (UM.facetten[gid] = w)).finally(() => { delete UM.laden[gid]; });
+}
+function umZahlenLaden() {
+  if (UM.zahlen) return Promise.resolve(UM.zahlen);
+  return umZwischen(umSchluessel('zahlen'), 14, async () => {
+    const z = {};
+    await Promise.all(UM_GRUPPEN.map(async g => { const r = await umJson(`${GBIF}/occurrence/search?${umFilter(umTaxon(g))}&limit=0`); z[g.id] = r.count; }));
+    return { z };
+  }).then(w => (UM.zahlen = w));
+}
+
+/* ---------- Namen (wissenschaftlich + deutsch), auf dem Gerät zwischengespeichert ---------- */
+let umNamenSpeicherTimer = null;
+async function umNamenVorbereiten() {
+  if (UM.namenGeladen) return;
+  const g = await dbLesen('zugriffe', 'umgebungNamen').catch(() => null);
+  if (g) Object.entries(g).forEach(([k, v]) => UM.namen.set(+k, v));
+  UM.namenGeladen = true;
+}
+function umNamenSichern() {
+  clearTimeout(umNamenSpeicherTimer);
+  umNamenSpeicherTimer = setTimeout(() => dbSchreiben('zugriffe', 'umgebungNamen', Object.fromEntries(UM.namen)).catch(() => {}), 1500);
+}
+const umNamenWarte = new Map();
+function umName(k) {
+  if (UM.namen.has(k)) return Promise.resolve(UM.namen.get(k));
+  if (umNamenWarte.has(k)) return umNamenWarte.get(k);
+  const p = umReihe(async () => {
+    const s = await umJson(`${GBIF}/species/${k}`);
+    const vn = await umJson(`${GBIF}/species/${k}/vernacularNames?limit=200`).catch(() => ({ results: [] }));
+    const z = {};
+    (vn.results || []).filter(v => ['deu', 'de'].includes(v.language) && v.vernacularName).forEach(v => { const n = v.vernacularName.trim(); z[n] = (z[n] || 0) + 1; });
+    const de = Object.entries(z).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+    const n = { sci: s.canonicalName || s.species || s.scientificName, de, fam: s.family || '', kl: s.class || '', ord: s.order || '',
+      reich: s.kingdom || '', stamm: s.phylum || '', rang: s.rank || '', gr: gruppeAusGbif(s) };
+    UM.namen.set(k, n); umNamenSichern(); return n;
+  }).catch(() => null).finally(() => umNamenWarte.delete(k));
+  umNamenWarte.set(k, p); return p;
+}
+// höchstens 6 gleichzeitige Anfragen an GBIF
+let umLaufend = 0; const umSchlange = [];
+function umReihe(fn) {
+  return new Promise((ok, nein) => { umSchlange.push({ fn, ok, nein }); umWeiter(); });
+}
+function umWeiter() {
+  while (umLaufend < 6 && umSchlange.length) {
+    const { fn, ok, nein } = umSchlange.shift(); umLaufend++;
+    fn().then(ok, nein).finally(() => { umLaufend--; umWeiter(); });
+  }
+}
+
+/* ---------- Schutzgebiete (WDPA) und OSM-Naturelemente ---------- */
+function umSchutzLaden() {
+  if (UM.schutz) return Promise.resolve(UM.schutz);
+  const o = umOrt();
+  return umZwischen(umSchluessel('schutz'), 30, async () => {
+    const p = new URLSearchParams({ where: '1=1', geometry: `${o.lo},${o.la}`, geometryType: 'esriGeometryPoint', inSR: 4326, distance: o.km * 1000,
+      units: 'esriSRUnit_Meter', spatialRel: 'esriSpatialRelIntersects', outFields: 'site_id,name,desig,desig_eng,desig_type,iucn_cat,status_yr,gis_area',
+      returnGeometry: true, outSR: 4326, geometryPrecision: 5, maxAllowableOffset: 0.0003, f: 'geojson' });
+    const d = await umJson(`${WDPA}?${p}`);
+    if (d.error) throw new Error(d.error.message);
+    return { features: d.features || [] };
+  }).then(w => (UM.schutz = w));
+}
+function umSchutzArt(p) {
+  const d = (p.desig_eng || '') + ' ' + (p.desig || '');
+  if (/Habitats Directive|Birds Directive/.test(d)) return { id: 'natura', name: 'Natura 2000', farbe: '#a63d40', strich: '6 4' };
+  if (/Ramsar/.test(d)) return { id: 'ramsar', name: 'Ramsar-Feuchtgebiet', farbe: '#2f6f8f', strich: '' };
+  if (/Nature Reserve|Naturschutzgebiet|Protected Habitat|Geschützter Lebensraum/.test(d)) return { id: 'nsg', name: 'Naturschutzgebiet / Lebensraum', farbe: '#2c7a3f', strich: '' };
+  if (/Protected Landscape Section|Landschaftsteil/.test(d)) return { id: 'glt', name: 'Geschützter Landschaftsteil', farbe: '#6b4f3a', strich: '' };
+  return { id: 'lsg', name: 'Landschaftsschutzgebiet / Naturpark', farbe: '#8a9a3c', strich: '2 4' };
+}
+function umNaturLaden() {
+  if (UM.natur) return Promise.resolve(UM.natur);
+  const o = umOrt(), A = `around:${o.km * 1000},${o.la},${o.lo}`;
+  const q = `[out:json][timeout:90];(node["denotation"="natural_monument"](${A});way["denotation"="natural_monument"](${A});node["natural"="tree"]["protected"="yes"](${A});`
+    + `way["natural"="wetland"](${A});node["natural"~"^(spring|cave_entrance)$"]["name"](${A}););out geom;`;
+  const server = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+  return umZwischen(umSchluessel('natur'), 30, async () => {
+    let letzter;
+    for (const s of server) {
+      try {
+        const d = await fetch(s, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }).then(r => r.json());
+        if (!d.elements) throw new Error('leer');
+        return { elemente: d.elements.map(e => {
+          const t = e.tags || {};
+          const art = t.natural === 'wetland' ? 'feucht' : t.natural === 'spring' ? 'quelle' : t.natural === 'cave_entrance' ? 'hoehle' : 'denkmal';
+          const x = { art, name: t.name || t['name:de'] || '', info: t['species:de'] || t.species || t.wetland || t.description || '' };
+          if (e.type === 'node') x.p = [e.lat, e.lon];
+          else if (e.geometry) x.g = e.geometry.map(p => [p.lat, p.lon]);
+          return x;
+        }).filter(x => x.p || x.g) };
+      } catch (e) { letzter = e; }
+    }
+    throw letzter || new Error('Overpass nicht erreichbar');
+  }).then(w => (UM.natur = w));
+}
+const UM_NATUR = { denkmal: ['Naturdenkmal', '#b5651d'], feucht: ['Feuchtfläche', '#2f6f8f'], quelle: ['Quelle', '#6aa6c4'], hoehle: ['Höhle', '#56605a'] };
+
+/* ---------- Geometrie-Helfer ---------- */
+function umKreisRing(la, lo, km, n = 96) {
+  const r = [];
+  for (let i = 0; i < n; i++) {
+    const w = 2 * Math.PI * i / n, dla = km / 111.32 * Math.cos(w), dlo = km / (111.32 * Math.cos(rad(la))) * Math.sin(w);
+    r.push([la + dla, lo + dlo]);
+  }
+  return r;
+}
+function umPunktImRing(lng, lat, ring) {        // ring: [[lng,lat],…]
+  let drin = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > lat) !== (yj > lat) && lng < (xj - xi) * (lat - yi) / (yj - yi) + xi) drin = !drin;
+  }
+  return drin;
+}
+function umPolygone(geom) { return !geom ? [] : geom.type === 'Polygon' ? [geom.coordinates] : geom.type === 'MultiPolygon' ? geom.coordinates : []; }
+function umPunktImGebiet(lng, lat, f) {
+  return umPolygone(f.geometry).some(poly => umPunktImRing(lng, lat, poly[0]) && !poly.slice(1).some(h => umPunktImRing(lng, lat, h)));
+}
+// WKT für GBIF: äußere Ringe, gegen den Uhrzeigersinn, auf höchstens ~240 Punkte ausgedünnt
+function umWkt(geom) {
+  const polys = umPolygone(geom).map(p => p[0]);
+  const gesamt = polys.reduce((s, r) => s + r.length, 0), schritt = Math.max(1, Math.ceil(gesamt / 240));
+  const ringe = polys.map(r => {
+    let d = r.filter((_, i) => i % schritt === 0);
+    if (d.length < 4) d = r.slice();
+    let fl = 0; for (let i = 0; i < d.length; i++) { const [x1, y1] = d[i], [x2, y2] = d[(i + 1) % d.length]; fl += x1 * y2 - x2 * y1; }
+    if (fl < 0) d.reverse();
+    d = d.map(([x, y]) => `${x.toFixed(4)} ${y.toFixed(4)}`);
+    if (d[0] !== d[d.length - 1]) d.push(d[0]);
+    return d.length >= 4 ? `((${d.join(',')}))` : null;
+  }).filter(Boolean);
+  if (!ringe.length) return null;
+  return ringe.length === 1 ? `POLYGON${ringe[0]}` : `MULTIPOLYGON(${ringe.join(',')})`;
+}
+
+/* ---------- Ansicht ---------- */
+const UM_REITER = [['karte', 'Karte'], ['arten', 'Artenliste'], ['schutz', 'Schutzgebiete'], ['quellen', 'Quellen & Grenzen']];
+function ansichtUmgebung(el) {
+  const o = umOrt(), tab = D.einstellungen.umTab || 'karte';
+  const grenze = grundstueckMitte();
+  el.innerHTML = seite(`Umgebung ${esc(o.name)}`,
+    `Alle GBIF-Artnachweise im Umkreis von ${o.km} km, dazu Schutzgebiete und Naturelemente. So siehst du, was in der Region vorkommt und auf deinem Grundstück noch zu finden sein könnte.`,
+    `<select class="kompakt" id="um-radius" title="Radius">${[5, 10, 25, 50].map(k => `<option value="${k}" ${k === o.km ? 'selected' : ''}>${k} km</option>`).join('')}</select>
+     ${grenze ? `<button class="knopf klein" data-um-mitte="grundstueck" title="Mittelpunkt auf die Mitte deiner Grundstücksgrenze setzen">${icon('standort')} Grundstück als Mitte</button>` : ''}
+     ${o.name !== UM_STANDARD.name ? `<button class="knopf klein" data-um-mitte="litzelsdorf">Litzelsdorf als Mitte</button>` : ''}`,
+    `<div class="raster r4 um-zahlen" style="margin-bottom:16px">
+       <div class="kachel kennzahl"><b data-um-z="nachweise">…</b><span>GBIF-Nachweise mit Koordinaten</span><i>im Umkreis von ${o.km} km</i></div>
+       <div class="kachel kennzahl"><b data-um-z="arten">…</b><span>Arten (Artrang)</span><i data-um-z="arten-info">wird gezählt</i></div>
+       <div class="kachel kennzahl"><b data-um-z="schutz">…</b><span>Schutzgebiete (WDPA)</span><i>ganz oder teilweise im Umkreis</i></div>
+       <div class="kachel kennzahl"><b data-um-z="archiv">${D.taxa.length}</b><span>Arten in deinem Archiv</span><i data-um-z="archiv-info">${D.taxa.length ? 'Abgleich folgt' : 'noch keine erfasst'}</i></div>
+     </div>
+     <div class="tabs">${UM_REITER.map(([id, n]) => `<button class="tab ${id === tab ? 'an' : ''}" data-um-tab="${id}">${n}</button>`).join('')}</div>
+     <div id="um-inhalt"></div>`);
+  $$('[data-um-tab]', el).forEach(b => b.onclick = () => { D.einstellungen.umTab = b.dataset.umTab; speichern('einstellungen'); ansichtNeuZeichnen(); });
+  $('#um-radius', el).onchange = e => { D.einstellungen.umgebung = { ...umOrt(), km: +e.target.value }; umZuruecksetzen(); speichern('einstellungen'); ansichtNeuZeichnen(); };
+  $$('[data-um-mitte]', el).forEach(b => b.onclick = () => {
+    if (b.dataset.umMitte === 'grundstueck') { const m = grundstueckMitte(); D.einstellungen.umgebung = { ...umOrt(), name: 'deinem Grundstück', la: +m[0].toFixed(4), lo: +m[1].toFixed(4) }; }
+    else D.einstellungen.umgebung = { ...UM_STANDARD, km: umOrt().km };
+    umZuruecksetzen(); speichern('einstellungen'); ansichtNeuZeichnen();
+  });
+  const ziel = $('#um-inhalt', el);
+  ({ karte: umKarteZeichnen, arten: umArtenZeichnen, schutz: umSchutzZeichnen, quellen: umQuellenZeichnen }[tab] || umKarteZeichnen)(ziel);
+  umKennzahlenFuellen(el);
+}
+function umZuruecksetzen() { UM.facetten = {}; UM.zahlen = null; UM.schutz = null; UM.natur = null; UM.treffer = null; UM.mehr = 60; }
+const umNoch = (ansicht = 'umgebung') => aktuelleAnsicht === ansicht;
+async function umKennzahlenFuellen(el) {
+  const setz = (k, v) => { const x = $(`[data-um-z="${k}"]`, el); if (x) x.innerHTML = v; };
+  umZahlenLaden().then(z => setz('nachweise', z.z.alle.toLocaleString('de-AT'))).catch(() => setz('nachweise', '–'));
+  umSchutzLaden().then(s => setz('schutz', s.features.length)).catch(() => setz('schutz', '–'));
+  try {
+    const f = await umFacetteLaden('alle', n => setz('arten-info', `${n.toLocaleString('de-AT')} gezählt …`));
+    if (!umNoch()) return;
+    setz('arten', f.arten.length.toLocaleString('de-AT'));
+    setz('arten-info', `Stand ${new Date(f.zeit).toLocaleDateString('de-AT')}${f.gespeichert ? ' (gespeichert)' : ''}`);
+    const keys = new Set(f.arten.map(a => a[0]));
+    const archiv = D.taxa.filter(t => t.gbifKey);
+    if (archiv.length) setz('archiv-info', `${archiv.filter(t => keys.has(+t.gbifKey)).length} davon auch in GBIF-Nachweisen der Umgebung`);
+  } catch (e) { setz('arten', '–'); setz('arten-info', 'GBIF nicht erreichbar'); }
+}
+
+/* ---------- Reiter Karte ---------- */
+function umKarteZeichnen(ziel) {
+  const o = umOrt(), ein = D.einstellungen.umEbenen = { dichte: true, schutz: true, natur: false, grenze: true, ...(D.einstellungen.umEbenen || {}) };
+  const gid = D.einstellungen.umGruppe || 'alle';
+  ziel.innerHTML = `<div class="karten-seite um-karte"><div style="position:relative;height:100%"><div id="um-karte"></div></div>
+    <aside class="karten-panel">
+      <div id="um-auswahl"><div class="hinweis" style="margin-top:0">Tippe in die Karte: Du siehst die Arten, die rund um diesen Punkt nachgewiesen sind, und in welchem Schutzgebiet er liegt.</div></div>
+      <h3>Artengruppe</h3>
+      <select id="um-gruppe">${UM_GRUPPEN.map(g => `<option value="${g.id}" ${g.id === gid ? 'selected' : ''}>${g.name}</option>`).join('')}</select>
+      <h3>Ebenen</h3>
+      ${[['dichte', 'Nachweisdichte (GBIF, Sechsecke)', '#e8a33b'], ['schutz', 'Schutzgebiete (WDPA)', '#a63d40'], ['natur', 'Naturdenkmäler, Feuchtflächen, Quellen (OSM)', '#b5651d'], ['grenze', 'Dein Grundstück', '#f6d743']]
+        .map(([k, n, c]) => `<label class="ebene-zeile"><input type="checkbox" data-um-ebene="${k}" ${ein[k] ? 'checked' : ''}><span class="farbpunkt" style="background:${c}"></span>${n}</label>`).join('')}
+      <div class="um-legende" data-um-legende></div>
+      <h3>Grundkarte</h3>
+      <select id="um-grundkarte">${Object.entries(GRUNDKARTEN).map(([k, g]) => `<option value="${k}" ${(D.einstellungen.umGrundkarte || 'karte') === k ? 'selected' : ''}>${g.name}</option>`).join('')}</select>
+      <p class="grau" style="font-size:12px;margin-top:14px">Dichte: gelb = wenige, rot = viele Nachweise je Sechseck (alle Jahre). Außerhalb des ${o.km}-km-Kreises abgedunkelt.</p>
+    </aside></div>`;
+  const karte = L.map('um-karte', { zoomControl: true, maxZoom: 19 });
+  UMK = { karte, grund: grundkarteHinzufuegen(karte, D.einstellungen.umGrundkarte || 'karte'), ebenen: {}, auswahl: null };
+  L.control.scale({ imperial: false }).addTo(karte);
+  const ring = umKreisRing(o.la, o.lo, o.km);
+  karte.fitBounds(L.latLngBounds(ring), { padding: [10, 10] });
+  L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]], ring], { stroke: false, fillColor: '#1f3a2d', fillOpacity: .38, interactive: false }).addTo(karte);
+  L.polygon(ring, { color: '#1f3a2d', weight: 2, dashArray: '6 5', fill: false, interactive: false }).addTo(karte);
+  L.marker([o.la, o.lo], { icon: L.divIcon({ className: 'um-ortmarke', html: `<span>${esc(o.name)}</span>`, iconSize: null }), interactive: false }).addTo(karte);
+  umEbenenZeichnen();
+  $('#um-gruppe').onchange = e => { D.einstellungen.umGruppe = e.target.value; speichern('einstellungen'); umEbenenZeichnen(); if (UMK.auswahl) umAuswahlNeu(); };
+  $('#um-grundkarte').onchange = e => { UMK.grund.forEach(g => karte.removeLayer(g)); D.einstellungen.umGrundkarte = e.target.value; UMK.grund = grundkarteHinzufuegen(karte, e.target.value); UMK.grund.forEach(g => g.bringToBack()); speichern('einstellungen'); };
+  $$('[data-um-ebene]').forEach(c => c.onchange = () => { ein[c.dataset.umEbene] = c.checked; speichern('einstellungen'); umEbenenZeichnen(); });
+  karte.on('click', e => umPunktWaehlen(e.latlng.lat, e.latlng.lng));
+  if (D.einstellungen.umFokus) { const f = D.einstellungen.umFokus; delete D.einstellungen.umFokus; setTimeout(() => umSchutzFokus(f), 50); }
+}
+function umEbenenZeichnen() {
+  if (!UMK) return;
+  const { karte, ebenen } = UMK, ein = D.einstellungen.umEbenen, g = umGruppe(D.einstellungen.umGruppe || 'alle');
+  Object.values(ebenen).forEach(l => karte.removeLayer(l)); UMK.ebenen = {};
+  const leg = $('[data-um-legende]');
+  if (ein.dichte) {
+    UMK.ebenen.dichte = L.tileLayer(`https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?srs=EPSG:3857&style=classic.poly&bin=hex&hexPerTile=48${g.key ? '&taxonKey=' + g.key : ''}`,
+      { opacity: .8, maxZoom: 19, maxNativeZoom: 16, attribution: 'Nachweise: <a href="https://www.gbif.org" target="_blank" rel="noopener">GBIF</a>' }).addTo(karte);
+  }
+  if (ein.grenze) {
+    const fl = D.flaechen.filter(f => f.typ === 'grenze' && f.geom?.type === 'Polygon');
+    if (fl.length) UMK.ebenen.grenze = L.layerGroup(fl.map(f => L.polygon(f.geom.coords, { color: '#f6d743', weight: 3, fillOpacity: .15, interactive: false }))).addTo(karte);
+  }
+  let legende = '';
+  if (ein.schutz) {
+    UMK.ebenen.schutz = L.layerGroup().addTo(karte);
+    umSchutzLaden().then(s => {
+      if (!UMK || !UMK.ebenen.schutz) return;
+      // große Flächen zuerst, damit kleine darüber liegen
+      [...s.features].sort((a, b) => (b.properties.gis_area || 0) - (a.properties.gis_area || 0)).forEach(f => {
+        const a = umSchutzArt(f.properties);
+        L.geoJSON(f, { interactive: false, style: { color: a.farbe, weight: 1.6, dashArray: a.strich, fillColor: a.farbe, fillOpacity: a.id === 'lsg' ? .05 : .16 } }).addTo(UMK.ebenen.schutz);
+      });
+    }).catch(() => toast('Schutzgebiete (WDPA) gerade nicht erreichbar', true));
+    legende += [...new Map(['natura', 'nsg', 'ramsar', 'glt', 'lsg'].map(id => [id, umSchutzArt({ desig_eng: { natura: 'Habitats Directive', nsg: 'Nature Reserve', ramsar: 'Ramsar', glt: 'Protected Landscape Section', lsg: '' }[id] })])).values()]
+      .map(a => `<div class="ebene-zeile" style="cursor:default;font-size:12.5px"><span class="um-flaeche" style="border-color:${a.farbe};background:${a.farbe}26;${a.strich ? 'border-style:dashed' : ''}"></span>${a.name}</div>`).join('');
+  }
+  if (ein.natur) {
+    UMK.ebenen.natur = L.layerGroup().addTo(karte);
+    umNaturLaden().then(n => {
+      if (!UMK || !UMK.ebenen.natur) return;
+      n.elemente.forEach(x => {
+        const [name, farbe] = UM_NATUR[x.art];
+        const titel = `<h4>${esc(x.name || name)}</h4><div class="dt">${name}${x.info ? ' · ' + esc(x.info) : ''} · OpenStreetMap</div>`;
+        const l = x.p ? L.circleMarker(x.p, { radius: 5, color: '#fff', weight: 1.5, fillColor: farbe, fillOpacity: 1 }) : L.polygon(x.g, { color: farbe, weight: 1.2, fillOpacity: .25 });
+        l.bindPopup(titel).on('click', e => L.DomEvent.stopPropagation(e)).addTo(UMK.ebenen.natur);
+      });
+    }).catch(() => toast('OpenStreetMap-Abfrage (Overpass) gerade nicht erreichbar', true));
+    legende += Object.values(UM_NATUR).map(([n, c]) => `<div class="ebene-zeile" style="cursor:default;font-size:12.5px"><span class="farbpunkt" style="background:${c}"></span>${n}</div>`).join('');
+  }
+  if (leg) leg.innerHTML = legende ? `<div style="margin:6px 0 0 4px">${legende}</div>` : '';
+  if (UMK.auswahl?.kreis) UMK.auswahl.kreis.bringToFront();
+}
+const umRadiusFuerZoom = z => z >= 16 ? 0.15 : z >= 15 ? 0.3 : z >= 14 ? 0.6 : z >= 13 ? 1 : z >= 12 ? 2 : 3;
+function umPunktWaehlen(la, lo) {
+  const o = umOrt();
+  if (distanzM([la, lo], [o.la, o.lo]) > o.km * 1000) { toast(`Der Punkt liegt außerhalb des ${o.km}-km-Kreises`); return; }
+  const r = umRadiusFuerZoom(UMK.karte.getZoom());
+  if (UMK.auswahl?.kreis) UMK.karte.removeLayer(UMK.auswahl.kreis);
+  UMK.auswahl = { la, lo, r, kreis: L.circle([la, lo], { radius: r * 1000, color: '#fff', weight: 2.5, fillColor: '#1f3a2d', fillOpacity: .12, interactive: false }).addTo(UMK.karte) };
+  umAuswahlNeu();
+}
+async function umAuswahlNeu() {
+  const a = UMK?.auswahl; if (!a) return;
+  const g = umGruppe(D.einstellungen.umGruppe || 'alle'), ziel = $('#um-auswahl');
+  ziel.innerHTML = `<h3 style="margin-top:0">Arten im Umkreis von ${a.r < 1 ? a.r * 1000 + ' m' : a.r + ' km'}</h3><div data-um-gebiete></div><p class="grau">Lade GBIF-Nachweise …</p>`;
+  umSchutzLaden().then(s => {
+    const drin = s.features.filter(f => umPunktImGebiet(a.lo, a.la, f));
+    const x = $('[data-um-gebiete]', ziel);
+    if (x && drin.length) x.innerHTML = `<div style="display:flex;flex-direction:column;gap:4px;margin-bottom:8px">${drin.map(f => {
+      const art = umSchutzArt(f.properties);
+      return `<button class="knopf klein um-gebiet-knopf" data-um-gebiet="${f.properties.site_id}" style="border-left:4px solid ${art.farbe};white-space:normal;text-align:left">Liegt in: ${esc(f.properties.name)} <span class="grau">· ${art.name}</span></button>`;
+    }).join('')}</div>`;
+    $$('[data-um-gebiet]', ziel).forEach(b => b.onclick = () => umSchutzFokus(+b.dataset.umGebiet));
+  }).catch(() => {});
+  try {
+    const r = await umJson(`${GBIF}/occurrence/search?geoDistance=${a.la.toFixed(5)},${a.lo.toFixed(5)},${a.r}km&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT${umTaxon(g)}&limit=0&facet=speciesKey&facetLimit=300`);
+    if (UMK?.auswahl !== a) return;
+    const arten = (r.facets?.[0]?.counts || []).map(c => [+c.name, c.count]);
+    umErgebnisListe(ziel, arten, `${r.count.toLocaleString('de-AT')} Nachweise · ${arten.length >= 300 ? 'über 300' : arten.length} Arten${g.key ? ' · ' + g.name : ''}`);
+  } catch (e) { ziel.querySelector('p.grau').textContent = 'GBIF ist gerade nicht erreichbar.'; }
+}
+async function umSchutzFokus(siteId) {
+  const s = await umSchutzLaden().catch(() => null); if (!s || !UMK) return;
+  const f = s.features.find(x => x.properties.site_id === siteId); if (!f) return;
+  const p = f.properties, art = umSchutzArt(p), g = umGruppe(D.einstellungen.umGruppe || 'alle');
+  if (UMK.auswahl?.kreis) UMK.karte.removeLayer(UMK.auswahl.kreis);
+  const kreis = L.geoJSON(f, { interactive: false, style: { color: '#fff', weight: 3, fillColor: art.farbe, fillOpacity: .22 } }).addTo(UMK.karte);
+  UMK.auswahl = { kreis, gebiet: siteId };
+  UMK.karte.fitBounds(kreis.getBounds(), { padding: [30, 30], maxZoom: 15 });
+  const ziel = $('#um-auswahl');
+  ziel.innerHTML = `<h3 style="margin-top:0">${esc(p.name)}</h3>
+    <div class="treffer-marken" style="margin-bottom:8px"><span class="plakette" style="background:${art.farbe}22;color:${art.farbe}">${art.name}</span>
+      <span class="plakette">${esc(p.desig || p.desig_eng || '')}</span>${p.status_yr ? `<span class="plakette">seit ${p.status_yr}</span>` : ''}
+      ${p.gis_area != null ? `<span class="plakette">${zahl(p.gis_area, p.gis_area < 1 ? 3 : 1)} km²</span>` : ''}${p.iucn_cat && !/Not/.test(p.iucn_cat) ? `<span class="plakette">IUCN-Kategorie ${esc(p.iucn_cat)}</span>` : ''}</div>
+    <p style="font-size:12.5px;margin:0 0 8px"><a href="https://www.protectedplanet.net/${p.site_id}" target="_blank" rel="noopener">Eintrag auf Protected Planet</a> · Abgrenzung laut WDPA, amtlich verbindlich ist die Landesverordnung.</p>
+    <p class="grau">Lade GBIF-Nachweise im Gebiet …</p>`;
+  const wkt = umWkt(f.geometry);
+  if (!wkt) { ziel.querySelector('p.grau').textContent = 'Gebietsform konnte nicht ausgewertet werden.'; return; }
+  try {
+    const r = await umJson(`${GBIF}/occurrence/search?geometry=${encodeURIComponent(wkt)}&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT${umTaxon(g)}&limit=0&facet=speciesKey&facetLimit=300`);
+    if (UMK?.auswahl?.gebiet !== siteId) return;
+    const arten = (r.facets?.[0]?.counts || []).map(c => [+c.name, c.count]);
+    umErgebnisListe(ziel, arten, `${r.count.toLocaleString('de-AT')} Nachweise im ganzen Gebiet · ${arten.length >= 300 ? 'über 300' : arten.length} Arten${g.key ? ' · ' + g.name : ''}`);
+  } catch (e) { ziel.querySelector('p.grau').textContent = 'GBIF ist gerade nicht erreichbar (oder die Gebietsform ist zu komplex).'; }
+}
+// kompakte Liste im Kartenfeld
+async function umErgebnisListe(ziel, arten, kopf) {
+  const p = ziel.querySelector('p.grau'); if (!p) return;
+  if (!arten.length) { p.textContent = 'Hier sind keine Nachweise verzeichnet. Das heißt nur, dass niemand etwas gemeldet hat, nicht dass hier nichts lebt.'; return; }
+  p.outerHTML = `<p class="dt" style="margin:0 0 8px">${kopf}</p><div class="um-liste">${arten.slice(0, 80).map(([k, n]) => umZeile(k, n)).join('')}</div>
+    ${arten.length > 80 ? `<p class="grau" style="font-size:12px">… und ${arten.length - 80} weitere Arten.</p>` : ''}`;
+  umZeilenBeleben(ziel);
+}
+const umImArchiv = (k, sci) => D.taxa.find(t => (t.gbifKey && +t.gbifKey === k) || (sci && t.wiss?.toLowerCase() === sci.toLowerCase()));
+function umZeile(k, n) {
+  const nm = UM.namen.get(k);
+  return `<button class="um-zeile" data-um-art="${k}"><span class="um-bild" ${nm ? `data-inat="${esc(nm.sci)}"` : ''}>${icon('blatt')}</span>
+    <span class="um-text"><b data-um-name="${k}">${nm ? esc(nm.de || nm.sci) : '…'}</b><i data-um-wiss="${k}">${nm && nm.de ? esc(nm.sci) : ''}</i></span>
+    <span class="um-anzahl" title="Nachweise">${n.toLocaleString('de-AT')}</span></button>`;
+}
+function umZeilenBeleben(ziel) {
+  $$('[data-um-art]', ziel).forEach(b => {
+    const k = +b.dataset.umArt;
+    b.onclick = () => umArtDialog(k);
+    if (!UM.namen.has(k)) umName(k).then(nm => {
+      if (!nm) return;
+      const n = $(`[data-um-name="${k}"]`, ziel), w = $(`[data-um-wiss="${k}"]`, ziel), bild = $('.um-bild, .treffer-bild', b);
+      if (n) n.textContent = nm.de || nm.sci; if (w) w.textContent = nm.de ? nm.sci : '';
+      if (bild && !bild.dataset.inat) { bild.dataset.inat = nm.sci; vorschauBeobachter?.observe(bild); }
+      umMarkenSetzen(b, k, nm);
+    });
+    else umMarkenSetzen(b, k, UM.namen.get(k));
+    const bild = $('[data-inat]', b); if (bild) vorschauBeobachter?.observe(bild);
+  });
+}
+function umMarkenSetzen(b, k, nm) {
+  const m = $('[data-um-marken]', b); if (!m || !nm) return;
+  const gr = gruppe(nm.gr), arch = umImArchiv(k, nm.sci);
+  m.innerHTML = `<span class="plakette" style="background:${gr.farbe}1f;color:${gr.farbe}">${esc(gr.name)}</span>${nm.fam ? `<span class="plakette">${esc(nm.fam)}</span>` : ''}${arch ? '<span class="plakette gut">im Archiv</span>' : ''}`;
+}
+
+/* ---------- Reiter Artenliste ---------- */
+function umArtenZeichnen(ziel) {
+  const gid = D.einstellungen.umGruppe || 'alle', ord = D.einstellungen.umOrdnung || 'haeufig';
+  ziel.innerHTML = `<div class="um-chips chips" style="margin-bottom:12px">${UM_GRUPPEN.map(g => `<button class="chip ${g.id === gid ? 'an' : ''}" data-um-gr="${g.id}">${g.id === 'alle' ? '' : `<span class="farbpunkt" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${g.farbe};margin-right:5px"></span>`}${g.name} <span class="grau" data-um-grz="${g.id}"></span></button>`).join('')}</div>
+    <div class="werkzeugleiste" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+      <div class="feld-suche" style="position:relative;flex:1;min-width:220px">${icon('such')}<input id="um-suche" placeholder="Art suchen – deutsch oder wissenschaftlich" value="${esc(UM.suche)}" style="padding-left:34px"></div>
+      <select id="um-ordnung" class="kompakt" style="width:auto">${[['haeufig', 'Häufigste zuerst'], ['selten', 'Seltenste zuerst'], ['archiv', 'Nicht in meinem Archiv']].map(([v, n]) => `<option value="${v}" ${v === ord ? 'selected' : ''}>${n}</option>`).join('')}</select>
+    </div>
+    <div class="dt" id="um-status" style="margin-bottom:10px">Lade Artenliste …</div>
+    <div class="treffer-liste" id="um-treffer"></div>
+    <div style="text-align:center;margin:16px 0" id="um-mehr"></div>
+    <p class="grau" style="font-size:12px">„Seltenste zuerst“ zeigt Arten mit wenigen Nachweisen. Das sind oft echte Raritäten, manchmal aber auch Fehlbestimmungen oder Zufallsfunde. Vor einer Schlussfolgerung den Einzelnachweis auf GBIF prüfen.</p>`;
+  $$('[data-um-gr]', ziel).forEach(b => b.onclick = () => { D.einstellungen.umGruppe = b.dataset.umGr; UM.mehr = 60; speichern('einstellungen'); umArtenZeichnen(ziel); });
+  $('#um-ordnung', ziel).onchange = e => { D.einstellungen.umOrdnung = e.target.value; UM.mehr = 60; speichern('einstellungen'); umListeFuellen(ziel); };
+  let t; $('#um-suche', ziel).oninput = e => { clearTimeout(t); t = setTimeout(() => { UM.suche = e.target.value.trim(); UM.mehr = 60; umSucheAusfuehren(ziel); }, 300); };
+  umZahlenLaden().then(z => UM_GRUPPEN.forEach(g => { const x = $(`[data-um-grz="${g.id}"]`, ziel); if (x) x.textContent = z.z[g.id] != null ? z.z[g.id].toLocaleString('de-AT') : ''; })).catch(() => {});
+  umNamenVorbereiten().then(() => umFacetteLaden(gid, n => { const s = $('#um-status', ziel); if (s) s.textContent = `Lade Artenliste … ${n.toLocaleString('de-AT')} Arten`; }))
+    .then(() => { if (umNoch()) umSucheAusfuehren(ziel); })
+    .catch(() => { const s = $('#um-status', ziel); if (s) s.textContent = 'GBIF ist gerade nicht erreichbar. Bitte später erneut versuchen.'; });
+}
+async function umSucheAusfuehren(ziel) {
+  const f = UM.facetten[D.einstellungen.umGruppe || 'alle']; if (!f) return;
+  const q = UM.suche.toLowerCase();
+  if (!q) { UM.treffer = null; umListeFuellen(ziel); return; }
+  const im = new Map(f.arten);
+  const lokal = f.arten.filter(([k]) => { const n = UM.namen.get(k); return n && ((n.de || '').toLowerCase().includes(q) || (n.sci || '').toLowerCase().includes(q)); }).map(a => a[0]);
+  UM.treffer = lokal; umListeFuellen(ziel);
+  if (q.length < 3) return;
+  try {   // zusätzlich GBIF-Namenssuche, damit auch noch nicht geladene Namen gefunden werden
+    const [a, b] = await Promise.all([
+      umJson(`${GBIF}/species/suggest?q=${encodeURIComponent(UM.suche)}&datasetKey=${GBIF_BACKBONE}&limit=20`),
+      umJson(`${GBIF}/species/search?q=${encodeURIComponent(UM.suche)}&datasetKey=${GBIF_BACKBONE}&qField=VERNACULAR&limit=20`).then(r => r.results || []).catch(() => [])]);
+    if (UM.suche.toLowerCase() !== q) return;
+    const keys = [...a, ...b].map(x => x.speciesKey || (x.rank === 'SPECIES' ? x.key : x.nubKey)).filter(k => k && im.has(+k)).map(Number);
+    UM.treffer = [...new Set([...lokal, ...keys])]; umListeFuellen(ziel);
+  } catch (e) { /* lokale Treffer bleiben */ }
+}
+function umListeFuellen(ziel) {
+  const gid = D.einstellungen.umGruppe || 'alle', f = UM.facetten[gid]; if (!f) return;
+  const ord = D.einstellungen.umOrdnung || 'haeufig', g = umGruppe(gid);
+  let liste = UM.treffer ? f.arten.filter(([k]) => UM.treffer.includes(k)) : f.arten.slice();
+  if (ord === 'selten') liste.reverse();
+  if (ord === 'archiv') liste = liste.filter(([k]) => !umImArchiv(k, UM.namen.get(k)?.sci));
+  const st = $('#um-status', ziel);
+  if (st) st.innerHTML = `<b>${f.arten.length.toLocaleString('de-AT')}</b> Arten · <b>${f.gesamt.toLocaleString('de-AT')}</b> Nachweise${g.key ? ' · ' + g.name : ''}`
+    + `${UM.treffer ? ` · <b>${liste.length}</b> passend zur Suche` : ''} · Stand ${new Date(f.zeit).toLocaleDateString('de-AT')}`;
+  const box = $('#um-treffer', ziel);
+  box.innerHTML = liste.slice(0, UM.mehr).map(([k, n]) => {
+    const nm = UM.namen.get(k);
+    return `<button class="treffer" data-um-art="${k}"><div class="treffer-bild" ${nm ? `data-inat="${esc(nm.sci)}"` : ''}>${icon('blatt')}</div>
+      <div class="treffer-text"><b data-um-name="${k}">${nm ? esc(nm.de || nm.sci) : 'Name wird geladen …'}</b><i data-um-wiss="${k}">${nm && nm.de ? esc(nm.sci) : ''}</i>
+      <div class="treffer-marken"><span class="plakette info">${n.toLocaleString('de-AT')} Nachweis${n === 1 ? '' : 'e'}</span><span data-um-marken style="display:contents"></span></div></div></button>`;
+  }).join('') || '<p class="grau">Keine passenden Arten.</p>';
+  umZeilenBeleben(box);
+  const mehr = $('#um-mehr', ziel);
+  mehr.innerHTML = liste.length > UM.mehr ? `<button class="knopf">Weitere ${Math.min(60, liste.length - UM.mehr)} von ${(liste.length - UM.mehr).toLocaleString('de-AT')} zeigen</button>` : '';
+  if (mehr.firstChild) mehr.firstChild.onclick = () => { UM.mehr += 60; umListeFuellen(ziel); };
+}
+
+/* ---------- Artblatt ---------- */
+async function umArtDialog(k) {
+  const nm = UM.namen.get(k) || await umName(k);
+  if (!nm) { toast('GBIF ist gerade nicht erreichbar', true); return; }
+  const o = umOrt(), gr = gruppe(nm.gr), arch = umImArchiv(k, nm.sci);
+  const gbifLink = `https://www.gbif.org/occurrence/search?taxon_key=${k}&geo_distance=${o.la},${o.lo},${o.km}km&has_coordinate=true&has_geospatial_issue=false`;
+  const d = dialogOeffnen({ titel: esc(nm.de || nm.sci), groesse: 'breit', inhalt: `
+    <div class="wiss" style="font-size:17px;margin-top:-6px">${esc(nm.sci)}</div>
+    <div class="treffer-marken" style="margin:8px 0 12px"><span class="plakette" style="background:${gr.farbe}1f;color:${gr.farbe}">${esc(gr.name)}</span>
+      ${[nm.ord && 'Ordnung ' + nm.ord, nm.fam && 'Familie ' + nm.fam].filter(Boolean).map(x => `<span class="plakette">${esc(x)}</span>`).join('')}
+      <span data-um-iucn></span>${arch ? '<span class="plakette gut">in deinem Archiv</span>' : ''}</div>
+    <div class="raster r2">
+      <div><h3 style="font:600 15px var(--serif);margin:0 0 6px">Nachweise im Umkreis von ${o.km} km</h3><div class="minikarte" id="um-artkarte"></div></div>
+      <div><h3 style="font:600 15px var(--serif);margin:0 0 6px">Zeitraum</h3><div data-um-jahre class="grau">Lade …</div></div>
+    </div>
+    <h3 style="font:600 15px var(--serif);margin:16px 0 6px">Referenzfotos</h3><div data-referenz></div>`,
+    fuss: `<a class="knopf" target="_blank" rel="noopener" href="${gbifLink}">Einzelnachweise auf GBIF</a>
+      <a class="knopf" target="_blank" rel="noopener" href="https://www.inaturalist.org/taxa/search?q=${encodeURIComponent(nm.sci)}">iNaturalist</a>
+      ${arch ? '' : `<button class="knopf primaer" data-um-uebernehmen>${icon('plus')} Ins Arteninventar übernehmen</button>`}` });
+  referenzFotosZeigen($('[data-referenz]', d), nm.sci);
+  const karte = L.map($('#um-artkarte', d), { zoomControl: false, attributionControl: true });
+  grundkarteHinzufuegen(karte, 'karte');
+  const ring = umKreisRing(o.la, o.lo, o.km);
+  karte.fitBounds(L.latLngBounds(ring));
+  L.tileLayer(`https://api.gbif.org/v2/map/occurrence/density/{z}/{x}/{y}@1x.png?srs=EPSG:3857&style=classic.poly&bin=hex&hexPerTile=40&taxonKey=${k}`, { opacity: .85, maxNativeZoom: 16, attribution: 'GBIF' }).addTo(karte);
+  L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]], ring], { stroke: false, fillColor: '#1f3a2d', fillOpacity: .38, interactive: false }).addTo(karte);
+  L.polygon(ring, { color: '#1f3a2d', weight: 1.5, dashArray: '5 4', fill: false, interactive: false }).addTo(karte);
+  const ub = $('[data-um-uebernehmen]', d);
+  if (ub) ub.onclick = async () => {
+    const t = await taxonSicherstellen({ wiss: nm.sci, deutsch: nm.de, gbifKey: k, familie: nm.fam, ordnung: nm.ord, klasse: nm.kl, reich: nm.reich, rang: nm.rang, gruppe: nm.gr });
+    toast(`${nm.de || nm.sci} ist jetzt im Arteninventar`); ub.remove(); navZeichnen();
+    return t;
+  };
+  umJson(`${GBIF}/species/${k}/iucnRedListCategory`).then(i => {
+    const c = i?.category, x = $('[data-um-iucn]', d);
+    const NAMEN = { LC: 'nicht gefährdet', NT: 'potenziell gefährdet', VU: 'gefährdet', EN: 'stark gefährdet', CR: 'vom Aussterben bedroht', DD: 'Daten unzureichend' };
+    if (x && c && NAMEN[c]) x.outerHTML = `<span class="plakette ${['VU', 'EN', 'CR'].includes(c) ? 'gefahr' : c === 'NT' ? 'warn' : ''}" title="Globale Rote Liste der IUCN, nicht die Rote Liste Österreichs">IUCN global: ${c} – ${NAMEN[c]}</span>`;
+  }).catch(() => {});
+  umJson(`${GBIF}/occurrence/search?${umFilter('&taxonKey=' + k)}&limit=0&facet=year&facetLimit=300`).then(r => {
+    const x = $('[data-um-jahre]', d); if (!x) return;
+    const jahre = (r.facets?.[0]?.counts || []).map(c => [+c.name, c.count]).sort((a, b) => a[0] - b[0]);
+    if (!jahre.length) { x.textContent = `${r.count} Nachweise, ohne Jahresangabe.`; return; }
+    const jz = {}; jahre.forEach(([j, n]) => { const z = Math.floor(j / 10) * 10; jz[z] = (jz[z] || 0) + n; });
+    const max = Math.max(...Object.values(jz)), mitJahr = jahre.reduce((s, a) => s + a[1], 0);
+    x.className = '';
+    x.innerHTML = `<p style="margin:0 0 8px"><b>${r.count.toLocaleString('de-AT')}</b> Nachweise · erster ${jahre[0][0]} · letzter ${jahre[jahre.length - 1][0]}${mitJahr < r.count ? ` · ${r.count - mitJahr} ohne Jahr` : ''}</p>
+      <div class="um-jahrzehnte">${Object.entries(jz).map(([z, n]) => `<div title="${z}er: ${n} Nachweise"><span style="height:${Math.max(3, Math.round(n / max * 70))}px"></span><small>${String(z).slice(2)}</small></div>`).join('')}</div>
+      <p class="grau" style="font-size:12px;margin:6px 0 0">Nachweise je Jahrzehnt. Fehlen neuere Jahre, ist die Art vielleicht verschwunden, oder es hat nur niemand mehr gesucht.</p>`;
+  }).catch(() => { const x = $('[data-um-jahre]', d); if (x) x.textContent = 'GBIF nicht erreichbar.'; });
+}
+
+/* ---------- Reiter Schutzgebiete ---------- */
+async function umSchutzZeichnen(ziel) {
+  ziel.innerHTML = '<p class="grau">Lade Schutzgebiete aus der WDPA …</p>';
+  let s; try { s = await umSchutzLaden(); } catch (e) { ziel.innerHTML = '<div class="warnung">Die WDPA (Protected Planet) ist gerade nicht erreichbar.</div>'; return; }
+  if (!umNoch()) return;
+  const liste = [...s.features].sort((a, b) => umSchutzArt(a.properties).name.localeCompare(umSchutzArt(b.properties).name) || (b.properties.gis_area || 0) - (a.properties.gis_area || 0));
+  ziel.innerHTML = `<div class="tabellen-rahmen"><table class="tabelle"><thead><tr><th>Gebiet</th><th>Art</th><th>Bezeichnung</th><th>Seit</th><th style="text-align:right">Fläche</th><th></th></tr></thead><tbody>
+    ${liste.map(f => { const p = f.properties, a = umSchutzArt(p); return `<tr class="klickbar" data-um-zeige="${p.site_id}"><td><b>${esc(p.name)}</b></td>
+      <td><span class="etikett"><span class="farbpunkt" style="background:${a.farbe}"></span>${a.name}</span></td><td class="dt">${esc(p.desig || '')}</td>
+      <td class="dt">${p.status_yr || '–'}</td><td class="dt" style="text-align:right;white-space:nowrap">${p.gis_area != null ? zahl(p.gis_area, p.gis_area < 1 ? 3 : 1) + ' km²' : '–'}</td>
+      <td><button class="knopf klein">Karte & Arten</button></td></tr>`; }).join('')}</tbody></table></div>
+    <p class="grau" style="font-size:12px;margin-top:10px">Quelle: World Database on Protected Areas (UNEP-WCMC & IUCN), abgerufen ${new Date(s.zeit).toLocaleDateString('de-AT')}. Erfasst sind Gebiete, die den Kreis ganz oder teilweise berühren. Natura-2000-Gebiete erscheinen oft doppelt (FFH- und Vogelschutzrichtlinie) und überlagern nationale Schutzgebiete. Rechtlich maßgeblich sind die Verordnungen der Länder Burgenland und Steiermark.</p>`;
+  $$('[data-um-zeige]', ziel).forEach(tr => tr.onclick = () => { D.einstellungen.umTab = 'karte'; D.einstellungen.umFokus = +tr.dataset.umZeige; ansichtNeuZeichnen(); });
+}
+
+/* ---------- Reiter Quellen & Grenzen ---------- */
+async function umQuellenZeichnen(ziel) {
+  ziel.innerHTML = `<div class="raster r2">
+    <div class="kachel"><h3>Wichtigste Datenquellen <small>Anteil an den GBIF-Nachweisen im Umkreis</small></h3><div data-um-ds class="grau">Lade …</div></div>
+    <div class="kachel"><h3>Was die Zahlen bedeuten – und was nicht</h3>
+      <ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.55">
+        <li><b>Nachweis heißt nicht Vorkommen heute.</b> Die Daten reichen teils Jahrzehnte zurück, das Artblatt zeigt das Jahrzehnt jedes Nachweises.</li>
+        <li><b>Meldedichte statt Artendichte.</b> Viele Punkte stehen dort, wo viel beobachtet wird (Wege, Orte, Schutzgebiete), nicht unbedingt dort, wo am meisten lebt.</li>
+        <li><b>Koordinaten sind unterschiedlich genau.</b> Ältere Kartierungen und Rasterdaten verorten auf mehrere hundert Meter bis Kilometer, ein Treffer im 150-m-Kreis ist also eine Spur, kein Beleg.</li>
+        <li><b>Bestimmungen sind ungeprüft.</b> Fotos auf iNaturalist mit dem Status „Forschungsqualität“ sind von mehreren Personen bestätigt, viele andere Meldungen nicht. Seltene Arten im Einzelnachweis prüfen.</li>
+        <li><b>Gefiltert:</b> nur Nachweise mit Koordinaten, ohne von GBIF markierte Ortsfehler, ohne Abwesenheitsmeldungen, nur bis Artrang. Der Kreis wird um den Mittelpunkt gezogen und schließt Teile der Steiermark mit ein.</li>
+        <li><b>Gefährdung:</b> im Artblatt steht die globale IUCN-Einstufung. Die österreichischen Roten Listen weichen davon oft ab.</li>
+      </ul></div></div>`;
+  try {
+    const r = await umZwischen(umSchluessel('quellen'), 14, async () => {
+      const a = await umJson(`${GBIF}/occurrence/search?${umFilter()}&limit=0&facet=datasetKey&facetLimit=15`);
+      const ds = await Promise.all((a.facets?.[0]?.counts || []).map(async c => { const d = await umJson(`${GBIF}/dataset/${c.name}`).catch(() => ({})); return { key: c.name, titel: d.title || c.name, n: c.count }; }));
+      return { gesamt: a.count, ds };
+    });
+    const x = $('[data-um-ds]', ziel); if (!x) return;
+    x.className = '';
+    x.innerHTML = `<table class="tabelle">${r.ds.map(d => `<tr><td><a href="https://www.gbif.org/dataset/${d.key}" target="_blank" rel="noopener">${esc(d.titel)}</a></td>
+      <td class="dt" style="text-align:right;white-space:nowrap">${d.n.toLocaleString('de-AT')} · ${zahl(d.n / r.gesamt * 100, 1)} %</td></tr>`).join('')}</table>
+      <p class="grau" style="font-size:12px;margin:8px 0 0">Bei der Nutzung von Daten aus GBIF verlangt GBIF, die jeweiligen Datensätze zu zitieren. Bei einer Veröffentlichung lädst du dazu einen offiziellen GBIF-Download mit DOI herunter.</p>`;
+  } catch (e) { const x = $('[data-um-ds]', ziel); if (x) x.textContent = 'GBIF ist gerade nicht erreichbar.'; }
 }
 
 </script>
