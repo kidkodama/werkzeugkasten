@@ -4163,29 +4163,31 @@ const UM_STANDARD = { name: 'Litzelsdorf', la: 47.217, lo: 16.167, km: 25 };   /
 const UM_GRUPPEN = [
   { id: 'alle', name: 'Alle Gruppen', key: null, farbe: '#1f3a2d' },
   { id: 'pflanzen', name: 'Gefäßpflanzen', key: 7707728, farbe: '#4f8a4b' },
-  { id: 'moose', name: 'Moose', key: 35, farbe: '#2f7a6a' },
+  { id: 'moose', name: 'Laubmoose', key: 35, farbe: '#2f7a6a' },
   { id: 'pilze', name: 'Pilze & Flechten', key: 5, farbe: '#b5651d' },
   { id: 'voegel', name: 'Vögel', key: 212, farbe: '#2f6f8f' },
   { id: 'saeuger', name: 'Säugetiere', key: 359, farbe: '#7a5a43' },
   { id: 'amphibien', name: 'Amphibien', key: 131, farbe: '#3c8d7d' },
-  { id: 'reptilien', name: 'Reptilien (Schuppenkriechtiere)', key: 11592253, farbe: '#6b8f3c' },
-  { id: 'fische', name: 'Fische', key: 204, farbe: '#4d79b5' },
+  { id: 'reptilien', name: 'Reptilien', key: [11592253, 11418114], farbe: '#6b8f3c' },   // Schuppenkriechtiere + Schildkröten
   { id: 'insekten', name: 'Insekten', key: 216, farbe: '#a63d40' },
   { id: 'spinnen', name: 'Spinnentiere', key: 367, farbe: '#6d4c7d' },
   { id: 'weichtiere', name: 'Schnecken & Muscheln', key: 52, farbe: '#b0795b' }
 ];
+// Fische fehlen bewusst: Knochenfische haben im GBIF-Backbone keine eigene Klasse und lassen sich nicht sauber filtern.
 const umGruppe = id => UM_GRUPPEN.find(g => g.id === id) || UM_GRUPPEN[0];
 const UM = { facetten: {}, zahlen: null, namen: new Map(), namenGeladen: false, schutz: null, natur: null, mehr: 60, suche: '', treffer: null, laden: {} };
 let UMK = null;                                     // Leaflet-Karte dieser Ansicht
 const WDPA = 'https://services5.arcgis.com/Mj0hjvkNtV7NRhA7/arcgis/rest/services/WDPA_v0/FeatureServer/1/query';
 
 function umOrt() { return { ...UM_STANDARD, ...(D.einstellungen.umgebung || {}) }; }
-const umSchluessel = (zusatz) => { const o = umOrt(); return `um1|${o.la.toFixed(3)},${o.lo.toFixed(3)},${o.km}|${zusatz}`; };
+const umSchluessel = (zusatz) => { const o = umOrt(); return `um2|${o.la.toFixed(3)},${o.lo.toFixed(3)},${o.km}|${zusatz}`; };
 function umFilter(extra = '') {
   const o = umOrt();
   return `geoDistance=${o.la},${o.lo},${o.km}km&hasCoordinate=true&hasGeospatialIssue=false&occurrenceStatus=PRESENT${extra}`;
 }
-const umTaxon = g => g.key ? `&taxonKey=${g.key}` : '';
+const umSchluesselListe = k => k == null ? [] : Array.isArray(k) ? k : [k];
+const umTaxonPar = k => umSchluesselListe(k).map(x => `&taxonKey=${x}`).join('');
+const umTaxon = g => umTaxonPar(g.key);
 async function umJson(url) { const r = await fetch(url); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
 async function umZwischen(schl, tage, holen) {
   const g = await dbLesen('zugriffe', schl).catch(() => null);
@@ -4352,7 +4354,7 @@ function umDichteUrl(taxonKey, hex = 28) {
   const o = umOrt();
   const wkt = umWkt({ type: 'Polygon', coordinates: [umKreisRing(o.la, o.lo, o.km, 64).map(([la, lo]) => [lo, la])] });
   return `https://api.gbif.org/v2/map/occurrence/adhoc/{z}/{x}/{y}@1x.png?srs=EPSG:3857&style=green.poly&bin=hex&hexPerTile=${hex}`
-    + `&hasGeospatialIssue=false&occurrenceStatus=PRESENT${taxonKey ? '&taxonKey=' + taxonKey : ''}&geometry=${encodeURIComponent(wkt)}`;
+    + `&hasGeospatialIssue=false&occurrenceStatus=PRESENT${umTaxonPar(taxonKey)}&geometry=${encodeURIComponent(wkt)}`;
 }
 
 // Kacheln, die den Kreis nicht berühren, gar nicht erst anfragen (GBIF liefert dort Fehlerbilder)
@@ -4434,7 +4436,7 @@ function umKarteZeichnen(ziel) {
   const ring = umKreisRing(o.la, o.lo, o.km);
   karte.fitBounds(L.latLngBounds(ring), { padding: [10, 10] });
   setTimeout(() => { if (UMK?.karte === karte) { karte.invalidateSize(); karte.fitBounds(L.latLngBounds(ring), { padding: [10, 10] }); } }, 60);
-  L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]], ring], { stroke: false, fillColor: '#1f3a2d', fillOpacity: .3, interactive: false }).addTo(karte);
+  L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]], ring], { stroke: false, fillColor: '#1f3a2d', fillOpacity: .42, interactive: false }).addTo(karte);
   L.polygon(ring, { color: '#1f3a2d', weight: 2, dashArray: '6 5', fill: false, interactive: false }).addTo(karte);
   L.marker([o.la, o.lo], { icon: L.divIcon({ className: 'um-ortmarke', html: `<span>${esc(o.name)}</span>`, iconSize: null }), interactive: false }).addTo(karte);
   umEbenenZeichnen();
@@ -4660,7 +4662,7 @@ async function umArtDialog(k) {
   const ring = umKreisRing(o.la, o.lo, o.km);
   karte.fitBounds(L.latLngBounds(ring));
   new UmKreisKacheln(umDichteUrl(k, 22), { opacity: .9, maxNativeZoom: 16, attribution: 'GBIF' }).addTo(karte);
-  L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]], ring], { stroke: false, fillColor: '#1f3a2d', fillOpacity: .38, interactive: false }).addTo(karte);
+  L.polygon([[[85, -180], [85, 180], [-85, 180], [-85, -180]], ring], { stroke: false, fillColor: '#1f3a2d', fillOpacity: .42, interactive: false }).addTo(karte);
   L.polygon(ring, { color: '#1f3a2d', weight: 1.5, dashArray: '5 4', fill: false, interactive: false }).addTo(karte);
   const ub = $('[data-um-uebernehmen]', d);
   if (ub) ub.onclick = async () => {
